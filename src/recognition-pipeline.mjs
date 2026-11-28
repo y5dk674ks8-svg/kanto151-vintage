@@ -45,6 +45,16 @@ export function parseCollectorNumber(ocrText) {
 }
 
 /**
+ * Only trust a parsed collector number when OCR reached independent consensus.
+ * Raw text may contain a plausible fraction even when separate OCR passes
+ * conflict, so parsing the joined diagnostic text would be unsafe.
+ */
+export function parseTrustedCollectorNumber(ocr) {
+  if (!ocr || ocr.numberConfidence == null) return null;
+  return parseCollectorNumber(ocr.numberText);
+}
+
+/**
  * End-to-end first-pass pipeline: locate one card, read the name/number, then
  * retrieve ranked local catalog candidates. It never auto-confirms a card.
  */
@@ -81,7 +91,7 @@ export async function recognizeCardPhoto({
       currentLanguage,
       detection.numberCanvas ?? detection.canvas
     );
-    const parsedNumber = parseCollectorNumber(ocr.numberText);
+    const parsedNumber = parseTrustedCollectorNumber(ocr);
     const query = {
       name: ocr.nameText,
       collectorNumber: parsedNumber?.number ?? ""
