@@ -93,24 +93,28 @@ export function selectNameRead(reads) {
 }
 
 export function selectCollectorNumberRead(reads) {
-  // Each crop gets one vote. Multiple patterns inside one OCR string are
+  const isValidFraction = fraction => {
+    const [number, total] = fraction.split("/").map(Number);
+    return number > 0 && number <= 250 && total > number && total <= 250;
+  };
+
+  // Each crop gets one vote. Multiple distinct patterns inside one crop are
   // ambiguous and must not inflate that crop's influence.
   const votes = reads.map(read => {
     const raw = String(read.text ?? "").trim();
     const explicit = [...new Set([...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
       .map(match => match[1] + "/" + match[2]))];
-    if (explicit.length) return explicit.length === 1 ? explicit[0] : null;
+    if (explicit.length) {
+      return explicit.length === 1 && isValidFraction(explicit[0]) ? explicit[0] : null;
+    }
     if (!/^\d{4,6}$/.test(raw)) return null;
 
     // Slash-less reads are repaired only when there is exactly one valid
     // vintage fraction split, e.g. 47102 -> 47/102.
     const splits = [];
     for (let i = 1; i < raw.length; i++) {
-      const number = Number(raw.slice(0, i));
-      const total = Number(raw.slice(i));
-      if (number > 0 && number <= 250 && total > number && total <= 250) {
-        splits.push(number + "/" + total);
-      }
+      const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
+      if (isValidFraction(fraction)) splits.push(fraction);
     }
     const unique = [...new Set(splits)];
     return unique.length === 1 ? unique[0] : null;
@@ -131,9 +135,12 @@ export function selectCollectorNumberRead(reads) {
     (ranked.length > 1 && winner[1].count > ranked[1][1].count);
 
   if (hasIndependentConsensus && clearWinner) {
+    const confidenceValues = winner[1].supporters
+      .map(read => read.confidence)
+      .filter(value => Number.isFinite(value) && value > 0);
     return {
       text: winner[0],
-      confidence: Math.max(...winner[1].supporters.map(read => read.confidence ?? 0))
+      confidence: confidenceValues.length ? Math.max(...confidenceValues) : null
     };
   }
   return {
