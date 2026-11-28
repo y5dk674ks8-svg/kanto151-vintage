@@ -1,6 +1,6 @@
 # Generated catalog audit
 
-Retrieved: 2026-11-28T19:53:24.598Z
+Retrieved: 2026-11-28T19:54:35.034Z
 
 Source: TCGdex REST API v2.
 
