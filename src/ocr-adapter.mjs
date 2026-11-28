@@ -75,10 +75,10 @@ export function selectCollectorNumberRead(reads) {
   // ambiguous and must not inflate that crop's influence.
   const votes = reads.map(read => {
     const raw = String(read.text ?? "").trim();
-    const explicit = [...new Set([...raw.matchAll(/(\\d{1,3})\\s*[\\/|]\\s*(\\d{1,3})/g)]
+    const explicit = [...new Set([...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
       .map(match => match[1] + "/" + match[2]))];
     if (explicit.length) return explicit.length === 1 ? explicit[0] : null;
-    if (!/^\\d{4,6}$/.test(raw)) return null;
+    if (!/^\d{4,6}$/.test(raw)) return null;
 
     // Slash-less reads are repaired only when there is exactly one valid
     // vintage fraction split, e.g. 47102 -> 47/102.
@@ -115,7 +115,7 @@ export function selectCollectorNumberRead(reads) {
     };
   }
   return {
-    text: reads.map(read => read.text).filter(Boolean).join("\\n"),
+    text: reads.map(read => read.text).filter(Boolean).join("\n"),
     confidence: null
   };
 }
