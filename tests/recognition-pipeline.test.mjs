@@ -109,6 +109,17 @@ test("rejects impossible fractions and zero-confidence OCR consensus", () => {
     { text: "47/102", confidence: 0 },
     { text: "47/102", confidence: 0 }
   ]).confidence, null);
+  const threeCropZero = selectCollectorNumberRead([
+    { text: "47/102", confidence: 0 },
+    { text: "471102", confidence: 0 },
+    { text: "471102", confidence: 0 }
+  ]);
+  assert.equal(threeCropZero.text, "47/102");
+  assert.equal(threeCropZero.confidence, 0);
+  assert.deepEqual(parseTrustedCollectorNumber({
+    numberText: threeCropZero.text,
+    numberConfidence: threeCropZero.confidence
+  }), { number: "47", total: "102", repaired: false });
   assert.equal(parseTrustedCollectorNumber({
     numberText: "47/102",
     numberConfidence: null
