@@ -83,6 +83,11 @@ test("candidate list displays canonical species names alongside the source card 
   assert.match(script, /c\.pokemonNames/);
 });
 
+test("visual comparison is bounded to the strongest 12 candidates per language", () => {
+  assert.match(script, /if\(count>=12\)continue/);
+  assert.match(script, /perLanguage\.set\(language,count\+1\)/);
+});
+
 test("scanner visually ranks English candidates without pretending Japanese images exist", () => {
   assert.match(script, /rankVisualCandidates/);
   assert.match(script, /candidate\.record\?\.images\?\.sourceBaseUrl/);
