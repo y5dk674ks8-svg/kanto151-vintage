@@ -45,6 +45,9 @@ test("OCR assets are loaded locally and no OCR CDN is used", () => {
   assert.match(ocr, /\.\.\/assets\/tessdata\//);
   assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "7", scale: 3/);
   assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "8", scale: 3/);
+  assert.match(ocr, /bounds: \[0\.78, 0\.94, 0\.98, 0\.98\], mode: "6", scale: 6/);
+  assert.match(ocr, /bounds: \[0\.78, 0\.945, 0\.96, 0\.975\], mode: "11", scale: 6/);
+  assert.match(ocr, /slashConfusions/);
   assert.match(ocr, /mode: "6", scale: 4/);
   assert.match(ocr, /mode: "11", scale: 4/);
   assert.match(ocr, /selectNameRead\(namePasses\)/);
