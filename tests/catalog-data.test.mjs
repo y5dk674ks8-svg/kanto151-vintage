@@ -1,11 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { rankCatalogCandidates } from "../src/catalog-loader.mjs";
 
 const coverage = JSON.parse(fs.readFileSync("catalog/audit/coverage.json", "utf8"));
 const readSet = (language, setId) => JSON.parse(
   fs.readFileSync(`catalog/cards/${language}/${setId}.json`, "utf8")
 );
+
+test("real catalog ranks the photographed Diglett Base Set 47/102 as the top candidate", () => {
+  const index = JSON.parse(fs.readFileSync("catalog/index.json", "utf8"));
+  const records = index.languages.en.flatMap(set =>
+    readSet("en", set.setId)
+  );
+  const ranked = rankCatalogCandidates(records, {
+    name: "Diglett",
+    collectorNumber: "47"
+  });
+  assert.ok(ranked.length > 0);
+  assert.equal(ranked[0].record.recordId, "en:base1-47");
+  assert.equal(ranked[0].record.cardIdentity.name, "Diglett");
+  assert.equal(ranked[0].record.set.setId, "base1");
+  assert.equal(ranked[0].record.collectorNumber.raw, "47");
+  assert.ok(ranked.findIndex(candidate => candidate.record.recordId === "en:base1-47") < 30);
+});
 
 test("generated catalog covers all 151 Kanto dex IDs in both languages", () => {
   assert.equal(coverage.languages.en.uniqueKantoDexIds.length, 151);
