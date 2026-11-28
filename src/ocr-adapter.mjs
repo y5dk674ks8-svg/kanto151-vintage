@@ -70,6 +70,28 @@ async function recognize(worker, canvas, parameters, label) {
  * Selects a collector-number fraction only when OCR passes agree.
  * Conflicting readings remain raw text so the downstream strict parser fails closed.
  */
+export function selectNameRead(reads) {
+  const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const votes = reads.map(read => ({ key: normalize(read.text), read })).filter(item => item.key);
+  const counts = new Map();
+  for (const item of votes) {
+    const entry = counts.get(item.key) || { count: 0, supporters: [] };
+    entry.count++;
+    entry.supporters.push(item.read);
+    counts.set(item.key, entry);
+  }
+  const ranked = [...counts.entries()].sort((a, b) => b[1].count - a[1].count);
+  if (ranked[0]?.[1].count >= 2 &&
+      (ranked.length === 1 || ranked[0][1].count > ranked[1][1].count)) {
+    const supporters = ranked[0][1].supporters;
+    return {
+      text: supporters.sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0))[0].text,
+      confidence: Math.max(...supporters.map(read => read.confidence ?? 0))
+    };
+  }
+  return { text: "", confidence: null };
+}
+
 export function selectCollectorNumberRead(reads) {
   // Each crop gets one vote. Multiple patterns inside one OCR string are
   // ambiguous and must not inflate that crop's influence.
@@ -137,21 +159,29 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
   const nameBounds = language === "ja"
     ? [0.07, 0.055, 0.46, 0.115]
     : [0.035, 0.06, 0.34, 0.16];
-  const nameCrop = cropRegion(cardCanvas, nameBounds, 4);
-  let name;
-  try {
-    const params = language === "ja"
-      ? { tessedit_pageseg_mode: "7", preserve_interword_spaces: "0" }
-      : {
-          tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'- ",
-          tessedit_pageseg_mode: "7",
-          preserve_interword_spaces: "0"
-        };
-    name = await recognize(nameWorker, nameCrop, params, "Pokémonnaam herkennen");
-  } finally {
-    nameCrop.width = 0;
-    nameCrop.height = 0;
+  const nameAttempts = language === "ja"
+    ? [{ mode: "7", scale: 4 }]
+    : [{ mode: "6", scale: 4 }, { mode: "11", scale: 4 }];
+  const namePasses = [];
+  for (const [index, attempt] of nameAttempts.entries()) {
+    const nameCrop = cropRegion(cardCanvas, nameBounds, attempt.scale);
+    try {
+      const params = language === "ja"
+        ? { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0" }
+        : {
+            tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'- ",
+            tessedit_pageseg_mode: attempt.mode,
+            preserve_interword_spaces: "0"
+          };
+      namePasses.push(await recognize(nameWorker, nameCrop, params, "Pokémonnaam herkennen (" + (index + 1) + ")"));
+    } finally {
+      nameCrop.width = 0;
+      nameCrop.height = 0;
+    }
   }
+  const name = language === "ja"
+    ? (namePasses[0] ?? { text: "", confidence: null })
+    : selectNameRead(namePasses);
 
   // Printed number is absent on many Japanese vintage cards, and is a weak
   // signal when present. OCR failure must not cancel name-based retrieval.
@@ -170,8 +200,8 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
       { bounds: [0.84, 0.965, 0.998, 0.995], mode: "7" },
       // The footer number is tiny. This isolated crop excludes the copyright
       // line; two independent segmentation modes must agree before acceptance.
-      { bounds: [0.82, 0.94, 0.94, 0.97], mode: "8", scale: 8 },
-      { bounds: [0.82, 0.94, 0.94, 0.97], mode: "13", scale: 8 }
+      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "7", scale: 3 },
+      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "8", scale: 3 }
     ];
     for (const [index, attempt] of attempts.entries()) {
       const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5);
@@ -197,6 +227,7 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     language,
     nameText: name.text,
     nameConfidence: name.confidence,
+    namePasses,
     numberText: number.text,
     numberConfidence: number.confidence,
     numberPasses: number.passes,
