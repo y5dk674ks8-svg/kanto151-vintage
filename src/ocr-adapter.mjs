@@ -169,9 +169,18 @@ export function selectCollectorNumberRead(reads) {
     const confidenceValues = winner[1].supporters
       .map(read => read.confidence)
       .filter(value => Number.isFinite(value) && value > 0);
+    const allMeasuredZero = winner[1].supporters.every(read =>
+      Number.isFinite(read.confidence) && read.confidence === 0
+    );
+    // Tiny footer numerals can receive a zero Tesseract confidence despite
+    // repeated exact reads. Permit that only with three independent crop
+    // votes; two zero-confidence reads remain insufficient.
+    const zeroConfidenceConsensus = allMeasuredZero && winner[1].count >= 3;
     return {
       text: winner[0],
-      confidence: confidenceValues.length ? Math.max(...confidenceValues) : null
+      confidence: confidenceValues.length
+        ? Math.max(...confidenceValues)
+        : (zeroConfidenceConsensus ? 0 : null)
     };
   }
   return {
