@@ -3,9 +3,12 @@ import assert from "node:assert/strict";
 import { parseCollectorNumber } from "../src/recognition-pipeline.mjs";
 import { selectCollectorNumberRead } from "../src/ocr-adapter.mjs";
 
-test("parses ordinary vintage collector numbers", () => {
+test("parses ordinary vintage collector numbers including the Diglett acceptance card", () => {
   assert.deepEqual(parseCollectorNumber("4/102"), {
     number: "4", total: "102", repaired: false
+  });
+  assert.deepEqual(parseCollectorNumber("47/102"), {
+    number: "47", total: "102", repaired: false
   });
 });
 
@@ -30,8 +33,13 @@ test("does not invent a collector number from invalid or ambiguous OCR", () => {
   assert.equal(parseCollectorNumber(""), null);
 });
 
-test("accepts a single unambiguous OCR fraction", () => {
-  assert.equal(selectCollectorNumberRead([{ text: "47/102", confidence: 81 }]).text, "47/102");
+test("requires two independent OCR crops to agree on a collector number", () => {
+  assert.equal(selectCollectorNumberRead([
+    { text: "47/102", confidence: 81 },
+    { text: "47/102", confidence: 77 }
+  ]).text, "47/102");
+  const loneRead = selectCollectorNumberRead([{ text: "47/102", confidence: 91 }]);
+  assert.equal(loneRead.confidence, null);
 });
 
 test("uses the majority when OCR passes disagree", () => {
@@ -53,11 +61,13 @@ test("keeps conflicting OCR fractions ambiguous instead of guessing", () => {
 
 test("recovers a missing slash only from one unique valid split", () => {
   assert.equal(selectCollectorNumberRead([
-    { text: "47102", confidence: 83 }
+    { text: "47102", confidence: 83 },
+    { text: "47/102", confidence: 79 }
   ]).text, "47/102");
   assert.equal(selectCollectorNumberRead([
-    { text: "1248", confidence: 80 }
-  ]).text, "1248");
+    { text: "1248", confidence: 80 },
+    { text: "12/48", confidence: 75 }
+  ]).text, "12/48");
 });
 
 test("does not let a digit-only read override a conflicting fraction", () => {
