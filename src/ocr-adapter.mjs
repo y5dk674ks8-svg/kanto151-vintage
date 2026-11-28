@@ -71,7 +71,7 @@ async function recognize(worker, canvas, parameters, label) {
  * Conflicting readings remain raw text so the downstream strict parser fails closed.
  */
 export function selectNameRead(reads) {
-  const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]/gu, "");
+  const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
   const distance = (left, right) => {
     const row = Array.from({ length: right.length + 1 }, (_, i) => i);
     for (let i = 1; i <= left.length; i++) {
