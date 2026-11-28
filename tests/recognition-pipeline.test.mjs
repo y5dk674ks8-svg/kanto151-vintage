@@ -113,7 +113,15 @@ test("requires two independent English name OCR passes to agree", () => {
   assert.equal(selectNameRead([
     { text: "Diglett", confidence: 84 },
     { text: "Diglet", confidence: 79 }
+  ]).text, "Diglett");
+  assert.equal(selectNameRead([
+    { text: "Diglett", confidence: 84 },
+    { text: "Dugtrio", confidence: 79 }
   ]).text, "");
+  assert.equal(selectNameRead([
+    { text: "Diglett", confidence: 0 },
+    { text: "Diglett", confidence: 0 }
+  ]).confidence, null);
   assert.equal(selectNameRead([
     { text: "Diglett", confidence: 84 },
     { text: "", confidence: null }
