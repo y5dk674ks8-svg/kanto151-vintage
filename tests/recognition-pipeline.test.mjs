@@ -64,10 +64,12 @@ test("recovers a missing slash only from one unique valid split", () => {
     { text: "47102", confidence: 83 },
     { text: "47/102", confidence: 79 }
   ]).text, "47/102");
-  assert.equal(selectCollectorNumberRead([
+  const ambiguousDigits = selectCollectorNumberRead([
     { text: "1248", confidence: 80 },
     { text: "12/48", confidence: 75 }
-  ]).text, "12/48");
+  ]);
+  assert.equal(ambiguousDigits.confidence, null);
+  assert.equal(parseCollectorNumber(ambiguousDigits.text), null);
 });
 
 test("does not let a digit-only read override a conflicting fraction", () => {
