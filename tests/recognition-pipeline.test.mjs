@@ -61,8 +61,10 @@ test("keeps conflicting OCR fractions ambiguous instead of guessing", () => {
 
 test("recovers a slash misread as an extra 1 only with one unique fraction", () => {
   const result = selectCollectorNumberRead([
+    { text: "47/102", confidence: 81 },
     { text: "471102", confidence: 82 },
-    { text: "471102", confidence: 79 }
+    { text: "471102", confidence: 79 },
+    { text: "471102", confidence: 80 }
   ]);
   assert.equal(result.text, "47/102");
   assert.equal(result.confidence, 82);
