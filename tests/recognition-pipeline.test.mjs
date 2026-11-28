@@ -50,3 +50,20 @@ test("keeps conflicting OCR fractions ambiguous instead of guessing", () => {
   assert.equal(result.confidence, null);
   assert.equal(parseCollectorNumber(result.text), null);
 });
+
+test("recovers a missing slash only from one unique valid split", () => {
+  assert.equal(selectCollectorNumberRead([
+    { text: "47102", confidence: 83 }
+  ]).text, "47/102");
+  assert.equal(selectCollectorNumberRead([
+    { text: "1248", confidence: 80 }
+  ]).text, "1248");
+});
+
+test("does not let a digit-only read override a conflicting fraction", () => {
+  const result = selectCollectorNumberRead([
+    { text: "47/102", confidence: 80 },
+    { text: "41102", confidence: 78 }
+  ]);
+  assert.equal(result.confidence, null);
+});
