@@ -129,7 +129,26 @@ export function selectCollectorNumberRead(reads) {
       if (isValidFraction(fraction)) splits.push(fraction);
     }
     const unique = [...new Set(splits)];
-    return unique.length === 1 ? unique[0] : null;
+    if (unique.length === 1) return unique[0];
+
+    // On the tiny Base Set footer, Tesseract can read the printed slash as
+    // "1", turning 47/102 into 471102. Only repair a six-digit read when
+    // removing one character from an adjacent "11" pair produces exactly
+    // one valid vintage fraction. Other digit-only strings remain ambiguous.
+    if (raw.length === 6) {
+      const slashConfusions = [];
+      for (let i = 1; i < raw.length; i++) {
+        if (raw[i] !== "1" || raw[i - 1] !== "1") continue;
+        const shortened = raw.slice(0, i) + raw.slice(i + 1);
+        for (let split = 1; split < shortened.length; split++) {
+          const fraction = Number(shortened.slice(0, split)) + "/" + Number(shortened.slice(split));
+          if (isValidFraction(fraction)) slashConfusions.push(fraction);
+        }
+      }
+      const repaired = [...new Set(slashConfusions)];
+      return repaired.length === 1 ? repaired[0] : null;
+    }
+    return null;
   });
 
   const counts = new Map();
@@ -222,7 +241,11 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
       // The footer number is tiny. This isolated crop excludes the copyright
       // line; two independent segmentation modes must agree before acceptance.
       { bounds: [0.82, 0.942, 0.94, 0.968], mode: "7", scale: 3 },
-      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "8", scale: 3 }
+      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "8", scale: 3 },
+      // Slightly different overlapping footer crops: this photo's slash is
+      // read as an extra "1" by some segmentation modes.
+      { bounds: [0.78, 0.94, 0.98, 0.98], mode: "6", scale: 6 },
+      { bounds: [0.78, 0.945, 0.96, 0.975], mode: "11", scale: 6 }
     ];
     for (const [index, attempt] of attempts.entries()) {
       const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5);
