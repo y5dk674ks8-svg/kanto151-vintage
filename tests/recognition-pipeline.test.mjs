@@ -79,6 +79,23 @@ test("recovers a missing slash only from one unique valid split", () => {
   }), { number: "47", total: "102", repaired: false });
 });
 
+test("rejects impossible fractions and zero-confidence OCR consensus", () => {
+  const result = selectCollectorNumberRead([
+    { text: "199/102", confidence: 90 },
+    { text: "47/102", confidence: 78 },
+    { text: "47/102", confidence: 76 }
+  ]);
+  assert.equal(result.text, "47/102");
+  assert.equal(selectCollectorNumberRead([
+    { text: "47/102", confidence: 0 },
+    { text: "47/102", confidence: 0 }
+  ]).confidence, null);
+  assert.equal(parseTrustedCollectorNumber({
+    numberText: "47/102",
+    numberConfidence: null
+  }), null);
+});
+
 test("does not let a digit-only read override a conflicting fraction", () => {
   const result = selectCollectorNumberRead([
     { text: "47/102", confidence: 80 },
