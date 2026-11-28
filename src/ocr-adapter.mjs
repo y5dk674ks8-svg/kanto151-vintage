@@ -181,6 +181,8 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
             preserve_interword_spaces: "0"
           };
       namePasses.push(await recognize(nameWorker, nameCrop, params, "Pokémonnaam herkennen (" + (index + 1) + ")"));
+    } catch (error) {
+      namePasses.push({ text: "", confidence: null, error: error.message });
     } finally {
       nameCrop.width = 0;
       nameCrop.height = 0;
@@ -219,6 +221,8 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
           preserve_interword_spaces: "0"
         }, "Kaartnummer herkennen (" + (index + 1) + ")");
         number.passes.push(read);
+      } catch (error) {
+        number.passes.push({ text: "", confidence: null, error: error.message });
       } finally {
         numberCrop.width = 0;
         numberCrop.height = 0;
