@@ -13,6 +13,10 @@ const vision = fs.readFileSync("src/card-vision.js", "utf8");
 const serviceWorker = fs.readFileSync("sw.js", "utf8");
 const visual = fs.readFileSync("src/visual-match.mjs", "utf8");
 
+test("isolated scanner UI is visibly labeled as a non-production preview", () => {
+  assert.match(html, /ONTWIKKELPREVIEW · NIET PRODUCTIE/);
+});
+
 test("application script parses without syntax errors", () => {
   assert.doesNotThrow(() => new vm.Script(script, { filename: "index.html inline script" }));
 });
