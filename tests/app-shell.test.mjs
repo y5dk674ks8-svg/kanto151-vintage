@@ -83,6 +83,11 @@ test("candidate list displays canonical species names alongside the source card 
   assert.match(script, /c\.pokemonNames/);
 });
 
+test("an OCR crop failure does not abort the remaining independent passes", () => {
+  assert.match(ocr, /namePasses\.push\(\{ text: "", confidence: null, error: error\.message \}\)/);
+  assert.match(ocr, /number\.passes\.push\(\{ text: "", confidence: null, error: error\.message \}\)/);
+});
+
 test("visual comparison is bounded to the strongest 12 candidates per language", () => {
   assert.match(script, /if\(count>=12\)continue/);
   assert.match(script, /perLanguage\.set\(language,count\+1\)/);
