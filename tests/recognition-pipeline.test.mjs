@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCollectorNumber } from "../src/recognition-pipeline.mjs";
+import { parseCollectorNumber, parseTrustedCollectorNumber } from "../src/recognition-pipeline.mjs";
 import { selectCollectorNumberRead, selectNameRead } from "../src/ocr-adapter.mjs";
 
 test("parses ordinary vintage collector numbers including the Diglett acceptance card", () => {
@@ -69,7 +69,14 @@ test("recovers a missing slash only from one unique valid split", () => {
     { text: "12/48", confidence: 75 }
   ]);
   assert.equal(ambiguousDigits.confidence, null);
-  assert.equal(parseCollectorNumber(ambiguousDigits.text), null);
+  assert.equal(parseTrustedCollectorNumber({
+    numberText: ambiguousDigits.text,
+    numberConfidence: ambiguousDigits.confidence
+  }), null);
+  assert.deepEqual(parseTrustedCollectorNumber({
+    numberText: "47/102",
+    numberConfidence: 79
+  }), { number: "47", total: "102", repaired: false });
 });
 
 test("does not let a digit-only read override a conflicting fraction", () => {
