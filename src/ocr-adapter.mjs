@@ -71,14 +71,17 @@ async function recognize(worker, canvas, parameters, label) {
  * Conflicting readings remain raw text so the downstream strict parser fails closed.
  */
 export function selectCollectorNumberRead(reads) {
-  const fractions = reads.flatMap(read => {
+  // Each crop gets one vote. Multiple patterns inside one OCR string are
+  // ambiguous and must not inflate that crop's influence.
+  const votes = reads.map(read => {
     const raw = String(read.text ?? "").trim();
-    const explicit = [...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
-      .map(match => match[1] + "/" + match[2]);
-    if (explicit.length || !/^\d{4,6}$/.test(raw)) return explicit;
+    const explicit = [...new Set([...raw.matchAll(/(\\d{1,3})\\s*[\\/|]\\s*(\\d{1,3})/g)]
+      .map(match => match[1] + "/" + match[2]))];
+    if (explicit.length) return explicit.length === 1 ? explicit[0] : null;
+    if (!/^\\d{4,6}$/.test(raw)) return null;
 
-    // Some card fonts make the slash disappear. Recover it only when the
-    // complete isolated OCR crop has exactly one mathematically valid split.
+    // Slash-less reads are repaired only when there is exactly one valid
+    // vintage fraction split, e.g. 47102 -> 47/102.
     const splits = [];
     for (let i = 1; i < raw.length; i++) {
       const number = Number(raw.slice(0, i));
@@ -87,21 +90,32 @@ export function selectCollectorNumberRead(reads) {
         splits.push(number + "/" + total);
       }
     }
-    return [...new Set(splits)].length === 1 ? [...new Set(splits)] : [];
+    const unique = [...new Set(splits)];
+    return unique.length === 1 ? unique[0] : null;
   });
+
   const counts = new Map();
-  for (const fraction of fractions) counts.set(fraction, (counts.get(fraction) || 0) + 1);
-  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  votes.forEach((vote, index) => {
+    if (!vote) return;
+    const entry = counts.get(vote) || { count: 0, supporters: [] };
+    entry.count++;
+    entry.supporters.push(reads[index]);
+    counts.set(vote, entry);
+  });
+  const ranked = [...counts.entries()].sort((a, b) => b[1].count - a[1].count);
+  const winner = ranked[0];
+  const hasIndependentConsensus = winner?.[1].count >= 2;
   const clearWinner = ranked.length === 1 ||
-    (ranked.length > 1 && ranked[0][1] > ranked[1][1]);
-  if (ranked.length && clearWinner) {
+    (ranked.length > 1 && winner[1].count > ranked[1][1].count);
+
+  if (hasIndependentConsensus && clearWinner) {
     return {
-      text: ranked[0][0],
-      confidence: Math.max(...reads.map(read => read.confidence ?? 0))
+      text: winner[0],
+      confidence: Math.max(...winner[1].supporters.map(read => read.confidence ?? 0))
     };
   }
   return {
-    text: reads.map(read => read.text).filter(Boolean).join("\n"),
+    text: reads.map(read => read.text).filter(Boolean).join("\\n"),
     confidence: null
   };
 }
@@ -153,10 +167,14 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
       { bounds: [0.78, 0.90, 0.998, 0.985], mode: "7" },
       // Tight Base/Jungle/Fossil footer crop: avoids copyright text and
       // often preserves a five-digit number even when OCR drops the slash.
-      { bounds: [0.84, 0.965, 0.998, 0.995], mode: "7" }
+      { bounds: [0.84, 0.965, 0.998, 0.995], mode: "7" },
+      // The footer number is tiny. This isolated crop excludes the copyright
+      // line; two independent segmentation modes must agree before acceptance.
+      { bounds: [0.82, 0.94, 0.94, 0.97], mode: "8", scale: 8 },
+      { bounds: [0.82, 0.94, 0.94, 0.97], mode: "13", scale: 8 }
     ];
     for (const [index, attempt] of attempts.entries()) {
-      const numberCrop = cropRegion(numberCanvas, attempt.bounds, 5);
+      const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5);
       try {
         const read = await recognize(numberWorker, numberCrop, {
           tessedit_char_whitelist: "0123456789/|",
