@@ -137,8 +137,15 @@ async function applyVisualRanking(matches,queryCanvas){
  if(!queryCanvas)return matches;
  const {rankVisualCandidates,hasUserReference}=await import('./src/visual-match.mjs');
  const candidates=[];
+ const perLanguage=new Map();
  for(const candidate of matches){
-  if(candidate.record?.images?.sourceBaseUrl||await hasUserReference(candidate.record?.recordId))candidates.push(candidate);
+  const language=candidate.language||'unknown';
+  const count=perLanguage.get(language)||0;
+  if(count>=12)continue;
+  if(candidate.record?.images?.sourceBaseUrl||await hasUserReference(candidate.record?.recordId)){
+   candidates.push(candidate);
+   perLanguage.set(language,count+1);
+  }
  }
  if(!candidates.length)return matches;
  try{
