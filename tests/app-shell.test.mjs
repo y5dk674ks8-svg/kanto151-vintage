@@ -39,6 +39,9 @@ test("scanner uses local OpenCV and the bilingual recognition pipeline", () => {
 test("OCR assets are loaded locally and no OCR CDN is used", () => {
   assert.match(ocr, /\.\.\/assets\/tesseract\.min\.js/);
   assert.match(ocr, /\.\.\/assets\/tessdata\//);
+  assert.match(ocr, /bounds: \[0\.82, 0\.94, 0\.94, 0\.97\], mode: "8", scale: 8/);
+  assert.match(ocr, /bounds: \[0\.82, 0\.94, 0\.94, 0\.97\], mode: "13", scale: 8/);
+  assert.match(ocr, /hasIndependentConsensus = winner\?\.\[1\]\.count >= 2/);
   assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/tesseract/);
 });
 
