@@ -71,25 +71,37 @@ async function recognize(worker, canvas, parameters, label) {
  * Conflicting readings remain raw text so the downstream strict parser fails closed.
  */
 export function selectNameRead(reads) {
-  const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  const votes = reads.map(read => ({ key: normalize(read.text), read })).filter(item => item.key);
-  const counts = new Map();
-  for (const item of votes) {
-    const entry = counts.get(item.key) || { count: 0, supporters: [] };
-    entry.count++;
-    entry.supporters.push(item.read);
-    counts.set(item.key, entry);
-  }
-  const ranked = [...counts.entries()].sort((a, b) => b[1].count - a[1].count);
-  if (ranked[0]?.[1].count >= 2 &&
-      (ranked.length === 1 || ranked[0][1].count > ranked[1][1].count)) {
-    const supporters = ranked[0][1].supporters;
-    return {
-      text: supporters.sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0))[0].text,
-      confidence: Math.max(...supporters.map(read => read.confidence ?? 0))
-    };
-  }
-  return { text: "", confidence: null };
+  const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]/gu, "");
+  const distance = (left, right) => {
+    const row = Array.from({ length: right.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= left.length; i++) {
+      let diagonal = row[0];
+      row[0] = i;
+      for (let j = 1; j <= right.length; j++) {
+        const above = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (left[i - 1] === right[j - 1] ? 0 : 1));
+        diagonal = above;
+      }
+    }
+    return row[right.length];
+  };
+  const valid = reads.map(read => ({
+    key: normalize(read.text),
+    read
+  })).filter(item => item.key.length >= 4 && Number.isFinite(item.read.confidence) && item.read.confidence > 0);
+  if (valid.length < 2) return { text: "", confidence: null };
+
+  const [first, second] = valid;
+  const similarity = 1 - distance(first.key, second.key) / Math.max(first.key.length, second.key.length);
+  // PSM 6 and 11 inspect the same name crop differently. Permit one minor
+  // OCR character error, but never accept materially different names.
+  if (similarity < 0.85) return { text: "", confidence: null };
+
+  const selected = first.read.confidence >= second.read.confidence ? first.read : second.read;
+  return {
+    text: selected.text,
+    confidence: Math.max(first.read.confidence, second.read.confidence)
+  };
 }
 
 export function selectCollectorNumberRead(reads) {
