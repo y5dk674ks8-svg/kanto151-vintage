@@ -73,3 +73,17 @@ test("loads each set once and searches a local language catalog", async () => {
   assert.equal(calls.filter(url => url.endsWith("base1.json")).length, 1);
   assert.equal(optionsSeen[0]?.cache, "no-cache");
 });
+
+
+test("ranks the photographed Diglett Base Set 47/102 ahead of same-species cards", () => {
+  const records = [
+    { recordId: "en:base1-47", pokemonDexIds: [50], collectorNumber: { raw: "47" }, cardIdentity: { name: "Diglett" }, set: { name: "Base Set", setId: "base1" } },
+    { recordId: "en:base4-71", pokemonDexIds: [50], collectorNumber: { raw: "71" }, cardIdentity: { name: "Diglett" }, set: { name: "Base Set 2", setId: "base4" } },
+    { recordId: "en:base5-52", pokemonDexIds: [50], collectorNumber: { raw: "52" }, cardIdentity: { name: "Diglett" }, set: { name: "Team Rocket", setId: "base5" } },
+    { recordId: "en:gym2-67", pokemonDexIds: [50], collectorNumber: { raw: "67" }, cardIdentity: { name: "Brock's Diglett" }, set: { name: "Gym Challenge", setId: "gym2" } },
+    { recordId: "en:ecard1-106", pokemonDexIds: [50], collectorNumber: { raw: "106" }, cardIdentity: { name: "Diglett" }, set: { name: "Expedition Base Set", setId: "ecard1" } }
+  ];
+  const ranked = rankCatalogCandidates(records, { name: "Diglett", collectorNumber: "47" });
+  assert.equal(ranked[0].record.recordId, "en:base1-47");
+  assert.ok(ranked.findIndex(x => x.record.recordId === "en:base1-47") < 30);
+});
