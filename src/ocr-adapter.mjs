@@ -71,10 +71,24 @@ async function recognize(worker, canvas, parameters, label) {
  * Conflicting readings remain raw text so the downstream strict parser fails closed.
  */
 export function selectCollectorNumberRead(reads) {
-  const fractions = reads.flatMap(read =>
-    [...String(read.text ?? "").matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
-      .map(match => match[1] + "/" + match[2])
-  );
+  const fractions = reads.flatMap(read => {
+    const raw = String(read.text ?? "").trim();
+    const explicit = [...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
+      .map(match => match[1] + "/" + match[2]);
+    if (explicit.length || !/^\d{4,6}$/.test(raw)) return explicit;
+
+    // Some card fonts make the slash disappear. Recover it only when the
+    // complete isolated OCR crop has exactly one mathematically valid split.
+    const splits = [];
+    for (let i = 1; i < raw.length; i++) {
+      const number = Number(raw.slice(0, i));
+      const total = Number(raw.slice(i));
+      if (number > 0 && number <= 250 && total > number && total <= 250) {
+        splits.push(number + "/" + total);
+      }
+    }
+    return [...new Set(splits)].length === 1 ? [...new Set(splits)] : [];
+  });
   const counts = new Map();
   for (const fraction of fractions) counts.set(fraction, (counts.get(fraction) || 0) + 1);
   const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
@@ -102,7 +116,14 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     throw new Error("Geen geldige, rechtgezette kaartafbeelding ontvangen.");
   }
   const nameWorker = await getWorker(language);
-  // Keep the crop tight around the printed name. Including the HP/type area\n  // makes OCR merge unrelated symbols into short names (e.g. Diglett).\n  const nameCrop = cropRegion(cardCanvas, [0.07, 0.055, 0.46, 0.115], 4);
+  // English vintage name sits below "Basic Pokémon". The old crop clipped
+  // the bottom half of the name on Base Set cards, causing "Diglett" to fail.
+  // Keep Japanese on its existing wider crop until Japanese fixtures validate
+  // a tighter language-specific region.
+  const nameBounds = language === "ja"
+    ? [0.07, 0.055, 0.46, 0.115]
+    : [0.035, 0.06, 0.34, 0.16];
+  const nameCrop = cropRegion(cardCanvas, nameBounds, 4);
   let name;
   try {
     const params = language === "ja"
@@ -129,7 +150,10 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     const attempts = [
       { bounds: [0.73, 0.925, 0.985, 0.998], mode: "7" },
       { bounds: [0.62, 0.90, 0.998, 0.998], mode: "6" },
-      { bounds: [0.78, 0.90, 0.998, 0.985], mode: "7" }
+      { bounds: [0.78, 0.90, 0.998, 0.985], mode: "7" },
+      // Tight Base/Jungle/Fossil footer crop: avoids copyright text and
+      // often preserves a five-digit number even when OCR drops the slash.
+      { bounds: [0.84, 0.965, 0.998, 0.995], mode: "7" }
     ];
     for (const [index, attempt] of attempts.entries()) {
       const numberCrop = cropRegion(numberCanvas, attempt.bounds, 5);
