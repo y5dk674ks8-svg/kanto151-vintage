@@ -64,15 +64,15 @@ test("recovers a missing slash only from one unique valid split", () => {
     { text: "47102", confidence: 83 },
     { text: "47/102", confidence: 79 }
   ]).text, "47/102");
-  const ambiguousDigits = selectCollectorNumberRead([
+  const corroboratedDigits = selectCollectorNumberRead([
     { text: "1248", confidence: 80 },
     { text: "12/48", confidence: 75 }
   ]);
-  assert.equal(ambiguousDigits.confidence, null);
-  assert.equal(parseTrustedCollectorNumber({
-    numberText: ambiguousDigits.text,
-    numberConfidence: ambiguousDigits.confidence
-  }), null);
+  assert.equal(corroboratedDigits.text, "12/48");
+  assert.deepEqual(parseTrustedCollectorNumber({
+    numberText: corroboratedDigits.text,
+    numberConfidence: corroboratedDigits.confidence
+  }), { number: "12", total: "48", repaired: false });
   assert.deepEqual(parseTrustedCollectorNumber({
     numberText: "47/102",
     numberConfidence: 79
