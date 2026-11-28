@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseCollectorNumber } from "../src/recognition-pipeline.mjs";
-import { selectCollectorNumberRead } from "../src/ocr-adapter.mjs";
+import { selectCollectorNumberRead, selectNameRead } from "../src/ocr-adapter.mjs";
 
 test("parses ordinary vintage collector numbers including the Diglett acceptance card", () => {
   assert.deepEqual(parseCollectorNumber("4/102"), {
@@ -78,4 +78,20 @@ test("does not let a digit-only read override a conflicting fraction", () => {
     { text: "41102", confidence: 78 }
   ]);
   assert.equal(result.confidence, null);
+});
+
+
+test("requires two independent English name OCR passes to agree", () => {
+  assert.equal(selectNameRead([
+    { text: "Diglett", confidence: 84 },
+    { text: "DIGLETT", confidence: 79 }
+  ]).text, "Diglett");
+  assert.equal(selectNameRead([
+    { text: "Diglett", confidence: 84 },
+    { text: "Diglet", confidence: 79 }
+  ]).text, "");
+  assert.equal(selectNameRead([
+    { text: "Diglett", confidence: 84 },
+    { text: "", confidence: null }
+  ]).text, "");
 });
