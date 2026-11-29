@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-10';
+const SCANNER_BUILD='2026.11.29-11';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -271,6 +271,9 @@ async function applyScanIdentification(result,candidates){
  const pick=printing.printingId||(printing.firstEdition===false?printing.candidates?.[0]:null);
  if(regvariant&&pick&&[...regvariant.options].some(o=>o.value===pick))regvariant.value=pick;
  const printingText=printing.firstEdition===true?'Drukvariant: <b>1st Edition</b> (stempel herkend) — automatisch geselecteerd.':printing.firstEdition===false?(printing.printingId?'Drukvariant: geen 1st Edition-stempel gezien — <b>Unlimited</b> automatisch geselecteerd.'+(printing.misprintAlternatives?.length?' (Een zeldzame misdrukvariant staat ook in de lijst.)':''):'Geen 1st Edition-stempel gezien. Kies zelf of het Unlimited of Shadowless is.'):'Controleer de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited).';
+ // Scanned card next to the catalog example, so the user compares both.
+ let scanThumb='';try{const src=window.lastScanVisualCanvas;if(src){const t=document.createElement('canvas');t.width=250;t.height=Math.round(250*src.height/src.width);t.getContext('2d').drawImage(src,0,0,t.width,t.height);scanThumb=t.toDataURL('image/jpeg',.8)}}catch(e){}
+ const fig=box.querySelector('figure');if(fig&&scanThumb)fig.insertAdjacentHTML('beforebegin','<figure style="float:right;width:125px;margin:0 0 8px 8px"><img src="'+scanThumb+'" style="width:125px;max-height:190px;object-fit:contain" alt="Jouw scan"><figcaption class="muted" style="font-size:11px">Jouw scan</figcaption></figure>');
  box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. '+printingText+' Controleer en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
