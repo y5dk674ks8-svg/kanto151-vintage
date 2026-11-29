@@ -16,6 +16,13 @@ on:
       - "src/ocr-adapter.mjs"
       - "src/card-vision.js"
       - "src/visual-match.mjs"
+      - "src/visual-features.mjs"
+      - "src/visual-index.mjs"
+      - "src/evidence-fusion.mjs"
+      - "src/name-resolver.mjs"
+      - "catalog/set-metadata.json"
+      - "catalog/visual/**"
+      - "tests/**"
       - "tests/catalog-loader.test.mjs"
       - "tests/recognition-pipeline.test.mjs"
       - "tests/catalog-data.test.mjs"
@@ -50,6 +57,14 @@ jobs:
         run: node --test tests/app-shell.test.mjs
       - name: Test visual feature ranking
         run: node --test tests/visual-match.test.mjs
+      - name: Test collector-number interpretation
+        run: node --test tests/collector-number.test.mjs
+      - name: Test catalog-grounded name resolution
+        run: node --test tests/name-resolver.test.mjs
+      - name: Test offline visual descriptors
+        run: node --test tests/visual-features.test.mjs
+      - name: Scanner regression suite (Diglett Base Set 47/102 and others)
+        run: node --test tests/scanner-regression.test.mjs
       - name: Run multilingual catalog audit
         run: node tools/catalog-audit.mjs
       - name: Validate generated catalog data

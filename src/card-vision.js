@@ -39,14 +39,20 @@
   // Prefer the actual yellow card border over a transparent sleeve edge.
   // On a neutral/white background the yellow border is a much stronger,
   // more specific signal than Canny edges, which otherwise select the sleeve.
-  const hsv=new cv.Mat(),yellowMask=new cv.Mat(),yellowClosed=new cv.Mat();
-  const yellowLow=new cv.Mat(1,1,cv.CV_8UC3,new cv.Scalar(8,35,55,0));
-  const yellowHigh=new cv.Mat(1,1,cv.CV_8UC3,new cv.Scalar(48,255,255,0));
+  // OpenCV.js has no COLOR_RGBA2HSV constant (undefined -> no HSV at all)
+  // and inRange needs bounds of the same size as the image; with the former
+  // 1x1 bounds the yellow mask was always empty, so this sleeve-safe path
+  // never ran. Convert RGBA -> RGB -> HSV and use full-size bounds.
+  const rgb=new cv.Mat(),hsv=new cv.Mat(),yellowMask=new cv.Mat(),yellowClosed=new cv.Mat();
+  let yellowLow=null,yellowHigh=null;
   const yellowKernelSize=Math.max(5,(Math.round(Math.min(src.cols,src.rows)*.012)|1));
   const yellowKernel=cv.getStructuringElement(cv.MORPH_RECT,new cv.Size(yellowKernelSize,yellowKernelSize));
   const yellowContours=new cv.MatVector(),yellowHierarchy=new cv.Mat();
   try{
-   cv.cvtColor(src,hsv,cv.COLOR_RGBA2HSV);
+   cv.cvtColor(src,rgb,cv.COLOR_RGBA2RGB);
+   cv.cvtColor(rgb,hsv,cv.COLOR_RGB2HSV);
+   yellowLow=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[8,35,55,0]);
+   yellowHigh=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[48,255,255,0]);
    cv.inRange(hsv,yellowLow,yellowHigh,yellowMask);
    cv.morphologyEx(yellowMask,yellowClosed,cv.MORPH_CLOSE,yellowKernel,new cv.Point(-1,-1),2);
    cv.findContours(yellowClosed,yellowContours,yellowHierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
@@ -59,14 +65,18 @@
     // A large, card-shaped yellow component means the card itself is visible.
     // Never let the transparent sleeve's stronger Canny edge replace it.
     largeYellowComponent=true;
-    const perimeter=cv.arcLength(contour,true);
+    // Approximate the convex hull: glare or a finger can notch the yellow
+    // border, which otherwise prevents a clean 4-corner approximation.
+    const hull=new cv.Mat();cv.convexHull(contour,hull,false,true);
+    const perimeter=cv.arcLength(hull,true);
     let accepted=null;
     for(const eps of [.008,.012,.018,.025,.035,.05,.07,.09]){
      const approx=new cv.Mat();
-     cv.approxPolyDP(contour,approx,perimeter*eps,true);
+     cv.approxPolyDP(hull,approx,perimeter*eps,true);
      if(approx.rows===4&&cv.isContourConvex(approx)){accepted=approx;break}
      approx.delete();
     }
+    hull.delete();
     if(!accepted){contour.delete();continue}
     const data=accepted.data32S,points=[];
     for(let p=0;p<4;p++)points.push({x:data[p*2],y:data[p*2+1]});
@@ -87,7 +97,7 @@
     accepted.delete();contour.delete();
    }
   }finally{
-   [hsv,yellowMask,yellowClosed,yellowLow,yellowHigh,yellowKernel,yellowContours,yellowHierarchy].forEach(m=>{if(m&&m.delete)try{m.delete()}catch(e){}});
+   [rgb,hsv,yellowMask,yellowClosed,yellowLow,yellowHigh,yellowKernel,yellowContours,yellowHierarchy].forEach(m=>{if(m&&m.delete)try{m.delete()}catch(e){}});
   }
   // If a substantial yellow card-shaped component was found but could not be
   // validated, fail closed. Canny would otherwise happily select a larger sleeve edge.

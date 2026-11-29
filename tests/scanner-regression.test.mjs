@@ -143,3 +143,12 @@ test("a confident visual match of the WRONG card cannot override name + number",
   assert.equal(result.identification.status, "conflict");
   assert.ok(result.candidates[0].contradict.includes("visual"));
 });
+
+test("offline visual index matches the current catalog", async () => {
+  const records = await catalog.loadLanguage("en");
+  const ids = new Set(records.map(record => record.recordId));
+  const missingFromCatalog = visualIndex.entries.filter(entry => !ids.has(entry.recordId)).map(entry => entry.recordId);
+  assert.deepEqual(missingFromCatalog, [], "index has records the catalog no longer has: rebuild catalog/visual/en.json");
+  const coverage = visualIndex.entries.length / records.length;
+  assert.ok(coverage > 0.95, "visual index covers only " + Math.round(coverage * 100) + "% of English records");
+});

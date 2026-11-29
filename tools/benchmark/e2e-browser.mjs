@@ -19,7 +19,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, inde
   if (value.startsWith("--")) pairs.push([value.slice(2), all[index + 1]]);
   return pairs;
 }, []));
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const root = args.root ? path.resolve(args.root) : path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const sharp = createRequire(path.resolve(args.sharp) + "/")("sharp");
 const { chromium } = createRequire(import.meta.url)(args.playwright ?? "playwright");
 const queryDir = path.resolve(args.queries);
