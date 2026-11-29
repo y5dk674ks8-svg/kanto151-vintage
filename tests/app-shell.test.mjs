@@ -164,3 +164,13 @@ test("a scan prefills the identified card; the user only checks and saves", () =
   // Saving still requires the explicit button; nothing is stored automatically.
   assert.doesNotMatch(script, /applyScanIdentification[\s\S]{0,1500}commitCard\(/);
 });
+
+test("printings are named explicitly so Unlimited is never shown as bare 'normal'", () => {
+  assert.match(script, /function printingVariantLabel\(record,p\)/);
+  assert.match(script, /v\.edition='Unlimited'/);
+  assert.match(script, /normalizedVariant:printingVariantLabel\(record,p\)/);
+  assert.match(script, /Herkende druk: /);
+  assert.match(script, /Bestaande drukken: /);
+  // The catalog image is one image per card, not per printing.
+  assert.match(script, /kan een andere druk tonen/);
+});

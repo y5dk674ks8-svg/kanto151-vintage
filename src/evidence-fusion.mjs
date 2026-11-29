@@ -145,7 +145,7 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
     if (nameComponent > 0) {
       score += nameComponent;
       if (nameWeight === 1 && nameSim >= 0.8) support.add("name");
-      evidence.push((nameWeight === 1 ? "Naam-OCR" : "Losse naam-OCR-lezing") + " komt overeen (" + Math.round(nameSim * 100) + "%)");
+      evidence.push((nameWeight === 1 ? "Naam gelezen" : "Naam deels gelezen") + ": " + Math.round(nameSim * 100) + "% overeenkomst");
     } else if (nameStrings[0]?.weight === 1 && bestNameSimilarity(nameStrings[0].text, record) < 0.5) {
       score += FUSION_WEIGHTS.nameContradiction;
       contradict.add("name");
