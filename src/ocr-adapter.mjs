@@ -104,52 +104,61 @@ export function selectNameRead(reads) {
   };
 }
 
-export function selectCollectorNumberRead(reads) {
+/**
+ * Interprets one OCR pass as at most one collector-number fraction.
+ *
+ * Digit-only reads are ambiguous: Tesseract may DROP the printed slash
+ * ("47102") or read it as an extra "1" ("471102"). Both hypotheses are
+ * enumerated together and the read only counts when exactly one valid
+ * fraction survives. Example: "11102" can be 11/102 (slash dropped) or
+ * 1/102 (slash read as "1"), so it is rejected instead of guessed.
+ *
+ * `knownTotals` (Map printedTotal -> highest printed number, incl. secret
+ * rares) grounds validity in the catalog: a fraction whose total is not a
+ * printed set total cannot be real.
+ */
+export function interpretCollectorNumberRead(text, { knownTotals = null } = {}) {
   const isValidFraction = fraction => {
     const [number, total] = fraction.split("/").map(Number);
-    return number > 0 && number <= 250 && total > number && total <= 250;
+    if (!(number > 0) || !(total > 0)) return false;
+    if (knownTotals) {
+      const maxNumber = knownTotals.get(total);
+      return maxNumber != null && number <= maxNumber;
+    }
+    return number <= 250 && total > number && total <= 250;
   };
+  const raw = String(text ?? "").trim();
+  const explicit = [...new Set([...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
+    .map(match => Number(match[1]) + "/" + Number(match[2])))];
+  if (explicit.length) {
+    return explicit.length === 1 && isValidFraction(explicit[0])
+      ? { fraction: explicit[0], kind: "explicit" }
+      : null;
+  }
+  if (!/^\d{3,7}$/.test(raw)) return null;
+  const hypotheses = new Map();
+  for (let i = 1; i < raw.length; i++) {
+    const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
+    if (raw.slice(0, i).length <= 3 && raw.slice(i).length <= 3 && isValidFraction(fraction)) {
+      hypotheses.set(fraction, "slash-dropped");
+    }
+  }
+  for (let i = 1; i < raw.length - 1; i++) {
+    if (raw[i] !== "1") continue;
+    const left = raw.slice(0, i), right = raw.slice(i + 1);
+    if (left.length > 3 || right.length > 3) continue;
+    const fraction = Number(left) + "/" + Number(right);
+    if (isValidFraction(fraction) && !hypotheses.has(fraction)) hypotheses.set(fraction, "slash-read-as-one");
+  }
+  if (hypotheses.size !== 1) return null;
+  const [[fraction, kind]] = [...hypotheses.entries()];
+  return { fraction, kind };
+}
 
+export function selectCollectorNumberRead(reads, options = {}) {
   // Each crop gets one vote. Multiple distinct patterns inside one crop are
   // ambiguous and must not inflate that crop's influence.
-  const votes = reads.map(read => {
-    const raw = String(read.text ?? "").trim();
-    const explicit = [...new Set([...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
-      .map(match => match[1] + "/" + match[2]))];
-    if (explicit.length) {
-      return explicit.length === 1 && isValidFraction(explicit[0]) ? explicit[0] : null;
-    }
-    if (!/^\d{4,6}$/.test(raw)) return null;
-
-    // Slash-less reads are repaired only when there is exactly one valid
-    // vintage fraction split, e.g. 47102 -> 47/102.
-    const splits = [];
-    for (let i = 1; i < raw.length; i++) {
-      const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
-      if (isValidFraction(fraction)) splits.push(fraction);
-    }
-    const unique = [...new Set(splits)];
-    if (unique.length === 1) return unique[0];
-
-    // On the tiny Base Set footer, Tesseract can read the printed slash as
-    // "1", turning 47/102 into 471102. Only repair a six-digit read when
-    // removing one character from an adjacent "11" pair produces exactly
-    // one valid vintage fraction. Other digit-only strings remain ambiguous.
-    if (raw.length === 6) {
-      const slashConfusions = [];
-      for (let i = 1; i < raw.length; i++) {
-        if (raw[i] !== "1" || raw[i - 1] !== "1") continue;
-        const shortened = raw.slice(0, i) + raw.slice(i + 1);
-        for (let split = 1; split < shortened.length; split++) {
-          const fraction = Number(shortened.slice(0, split)) + "/" + Number(shortened.slice(split));
-          if (isValidFraction(fraction)) slashConfusions.push(fraction);
-        }
-      }
-      const repaired = [...new Set(slashConfusions)];
-      return repaired.length === 1 ? repaired[0] : null;
-    }
-    return null;
-  });
+  const votes = reads.map(read => interpretCollectorNumberRead(read.text, options)?.fraction ?? null);
 
   const counts = new Map();
   votes.forEach((vote, index) => {
@@ -164,6 +173,7 @@ export function selectCollectorNumberRead(reads) {
   const hasIndependentConsensus = winner?.[1].count >= 2;
   const clearWinner = ranked.length === 1 ||
     (ranked.length > 1 && winner[1].count > ranked[1][1].count);
+  const voteSummary = ranked.map(([fraction, entry]) => ({ fraction, count: entry.count }));
 
   if (hasIndependentConsensus && clearWinner) {
     const confidenceValues = winner[1].supporters
@@ -176,16 +186,21 @@ export function selectCollectorNumberRead(reads) {
     // repeated exact reads. Permit that only with three independent crop
     // votes; two zero-confidence reads remain insufficient.
     const zeroConfidenceConsensus = allMeasuredZero && winner[1].count >= 3;
+    const accepted = confidenceValues.length > 0 || zeroConfidenceConsensus;
     return {
-      text: winner[0],
+      text: accepted ? winner[0] : reads.map(read => read.text).filter(Boolean).join("\n"),
       confidence: confidenceValues.length
         ? Math.max(...confidenceValues)
-        : (zeroConfidenceConsensus ? 0 : null)
+        : (zeroConfidenceConsensus ? 0 : null),
+      votes: voteSummary,
+      dissent: ranked.slice(1).reduce((sum, [, entry]) => sum + entry.count, 0)
     };
   }
   return {
     text: reads.map(read => read.text).filter(Boolean).join("\n"),
-    confidence: null
+    confidence: null,
+    votes: voteSummary,
+    dissent: 0
   };
 }
 
