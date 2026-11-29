@@ -61,7 +61,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <body>
 <header><div class="dexlens" aria-hidden="true"></div><div class="dexlights" aria-hidden="true"><i style="background:#ff5a4d"></i><i style="background:#ffd23f"></i><i style="background:#4ccb6b"></i></div><h1>KANTO 151</h1><p>Je eigen collectie van de originele 151 · 1996–2002</p><span class="preview-badge">ONTWIKKELPREVIEW · NIET PRODUCTIE</span><div id="buildlabel" style="margin-top:6px;font-size:12px;opacity:.85">Scanner-build <b id="buildid"></b></div><div id="updatebanner" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#5a4300;font-size:13px">Er is een nieuwere versie (<b id="newbuildid"></b>). <button class="btn" style="padding:4px 10px;margin-left:6px" onclick="reloadToLatest()">Nu bijwerken</button></div></header>
 <main>
-<section id="home">
+<section id="home"><div id="firstrun" class="notice hidden"><b>Nieuw hier?</b> Lees eerst even hoe scannen het best werkt. <div class="actions"><button class="btn" onclick="localStorage.setItem('kanto151_seenhelp','1');document.getElementById('firstrun').classList.add('hidden');show('help')">Hoe werkt het?</button><button class="btn light" onclick="localStorage.setItem('kanto151_seenhelp','1');document.getElementById('firstrun').classList.add('hidden')">Niet nodig</button></div></div>
 <div class="panel stats"><div class="statrow"><div><div class="muted">KANTO POKÉDEX</div><div class="big"><span id="count">0</span><span class="muted"> / 151</span></div></div><div style="text-align:right"><b id="pct">0%</b><div class="muted">voltooid</div></div></div><div class="track"><div class="fill" id="progress"></div></div><div class="three"><div><b id="owned">0</b><span>Pokémon verzameld</span></div><div><b id="missing">151</b><span>Nog te zoeken</span></div><div><b id="totalcards">0</b><span>Kaarten geregistreerd</span></div></div></div>
 <div class="actions"><button class="btn green" onclick="show('scanner')">📷 Scan kaart</button><button class="btn light" onclick="show('catalog')">Zoek vintage kaarten</button></div>
 <div class="sectiontitle">Nog ontbrekend</div><div class="grid" id="missingPreview"></div>
@@ -86,7 +86,19 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <section id="inventory" class="hidden">
 <div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option></select></div><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
 </section>
+<section id="help" class="hidden">
+<div class="sectiontitle">Hoe werkt het?</div>
+<div class="panel"><h2>1. Zet de app op je beginscherm</h2><p class="muted">Open de link in Safari, tik op het deel-icoon (vierkantje met pijl) en kies <b>Zet op beginscherm</b>. De eerste keer laadt de app ongeveer 60 MB; doe dat liefst via wifi. Daarna werkt hij grotendeels offline.</p></div>
+<div class="panel"><h2>2. Maak een goede foto</h2><p class="muted">• Eén kaart per foto, de hele gele rand in beeld.<br>• Recht van boven, kaart vult ongeveer 70–80% van de foto.<br>• Geen glans of lamp op de kaart; haal hem eventueel even uit de sleeve.<br>• Het kaartnummer rechtsonder (bijv. 47/102) moet scherp zijn: kun jij het lezen, dan meestal de app ook.<br>• Een rustige, lichte achtergrond werkt het best.</p></div>
+<div class="panel"><h2>3. Scannen</h2><p class="muted">Ga naar <b>Scannen</b>. Kies <b>Maak foto</b> of <b>Kies bestaande foto</b> voor één kaart, of <b>Meerdere foto's kiezen</b> om een hele stapel in één keer te verwerken. De app zoekt de kaart, leest naam en nummer en vergelijkt de afbeelding met de catalogus.</p></div>
+<div class="panel"><h2>4. Controleren en bewaren</h2><p class="muted"><b>Herkend</b>: Pokémon, set en nummer zijn ingevuld. Controleer de <b>drukvariant</b> (1st Edition, Unlimited, Shadowless) en tik op <b>Bewaar kaart</b>.<br><b>Onzeker</b>: kies zelf de juiste kaart uit de lijst. Dat gebeurt vooral bij herdrukken met dezelfde tekening (Base Set, Base Set 2, Legendary Collection) als het nummer niet leesbaar is.<br><b>Geen kaart gevonden</b>: maak een nieuwe foto.<br>De app slaat nooit iets op zonder dat jij bevestigt.</p></div>
+<div class="panel"><h2>5. Je verzameling</h2><p class="muted"><b>Pokédex</b>: welke van de 151 je hebt en welke nog ontbreken.<br><b>Mijn kaarten</b>: kies een set om per kaart te zien wat je hebt en mist, met een waarde-indicatie (gemiddelde Cardmarket-prijs over 30 dagen, alle condities; een indicatie, geen taxatie).</p></div>
+<div class="panel"><h2>6. Back-up</h2><p class="muted">Je verzameling staat alleen op deze telefoon. Maak regelmatig een back-up via <b>Mijn kaarten → Back-up maken</b> en bewaar die in Bestanden of iCloud Drive. Terugzetten kan via <b>Meer → Importeer back-up</b> (kies <i>samenvoegen</i> om niets te verliezen).</p></div>
+<div class="panel"><h2>Goed om te weten</h2><p class="muted">• Engelse vintage kaarten (1999–2002) worden het best herkend. Japanse en anderstalige kaarten minder goed.<br>• Foto's verlaten je telefoon niet; alles gebeurt lokaal.<br>• De app is gratis en gebruikt geen betaalde diensten.</p></div>
+<div class="actions"><button class="btn" onclick="show('scanner')">Start met scannen</button></div>
+</section>
 <section id="settings" class="hidden">
+<div class="panel"><h2>Hoe werkt het?</h2><p class="muted">Uitleg over scannen, controleren en back-ups.</p><div class="actions"><button class="btn" onclick="show('help')">Lees de uitleg</button></div></div>
 <div class="sectiontitle">Gegevens & back-up</div>
 <div class="panel"><h2>Lokale opslag</h2><p class="muted">Je verzameling wordt lokaal in Safari opgeslagen. Maak regelmatig een back-up. Bij wissen van browsergegevens kan je collectie verloren gaan.</p><div class="actions"><button class="btn" onclick="exportData()">Exporteer back-up</button><label class="btn light">Importeer back-up<input id="importfile" type="file" accept="application/json" hidden></label></div></div>
 <div class="panel"><h2>Bron & herkenning</h2><p class="muted">Kaartinformatie en afbeeldingen worden opgehaald via de openbare TCGdex API. De catalogus is community-onderhouden; ontbrekende kaarten of afbeeldingen blijven mogelijk. De app controleert setdatum waar beschikbaar.</p><a href="https://tcgdex.dev/" target="_blank" rel="noopener">TCGdex documentatie ↗</a></div>
@@ -98,7 +110,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-26';
+const SCANNER_BUILD='2026.11.29-27';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -123,7 +135,7 @@ if(!Array.isArray(state.cards))state={cards:[]};
 let selectedSet=null, selectedSetLang='en', currentImage=null, ocrText='';
 function save(){localStorage.setItem(DBKEY,JSON.stringify(state));renderAll();renderBackupReminder()}
 function ownedIds(){return new Set(state.cards.map(c=>Number(c.dex)).filter(n=>n>=1&&n<=151))}
-function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
+function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings','help'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'||id==='help'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
 // Dex art feature removed on request; clear any stored images.
 try{indexedDB.deleteDatabase('kanto151-dexart')}catch(e){}
 function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'}</small></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
@@ -542,5 +554,5 @@ document.getElementById('importfile').addEventListener('change',async e=>{try{co
  save();alert('Back-up ingelezen. Je verzameling bevat nu '+state.cards.length+' kaarten.')}catch{alert('Ongeldig back-upbestand.')}finally{e.target.value=''}});
 function resetData(){if(confirm('Weet je zeker dat je alle geregistreerde kaarten wilt verwijderen?')){state={cards:[]};save()}}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-renderQuickSets();renderAll();renderBackupReminder();try{navigator.storage?.persist?.()}catch(e){}
+renderQuickSets();renderAll();renderBackupReminder();try{if(!localStorage.getItem('kanto151_seenhelp'))document.getElementById('firstrun').classList.remove('hidden')}catch(e){}try{navigator.storage?.persist?.()}catch(e){}
 </script></body></html>
