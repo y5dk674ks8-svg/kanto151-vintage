@@ -1,4 +1,4 @@
-const CACHE = "kanto151-v3-3";
+const CACHE = "kanto151-v3-4";
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -28,7 +28,10 @@ self.addEventListener("fetch", event => {
   // language models and lazily loaded card sets remain available offline later.
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      // Revalidate with the server instead of reusing the browser's HTTP
+      // cache (GitHub Pages allows 10 minutes), so a new build is used on the
+      // next load. Unchanged large assets come back as a cheap 304.
+      const response = await fetch(request, { cache: "no-cache" });
       if (response && response.ok) {
         try {
           const cache = await caches.open(CACHE);

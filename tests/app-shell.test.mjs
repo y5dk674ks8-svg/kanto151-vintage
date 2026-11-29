@@ -174,3 +174,7 @@ test("printings are named explicitly so Unlimited is never shown as bare 'normal
   // The catalog image is one image per card, not per printing.
   assert.match(script, /kan een andere druk tonen/);
 });
+
+test("service worker revalidates so a new build is used on the next load", () => {
+  assert.match(serviceWorker, /fetch\(request, \{ cache: "no-cache" \}\)/);
+});
