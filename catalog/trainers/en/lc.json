@@ -6,14 +6,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-102",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pokémon Breeder",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -39,21 +39,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-102:unlimited",
+    "printingId": "en:lc-102:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274867,
+      "tcgplayer": 88207
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.232Z",
+       "unit": "EUR",
+       "idProduct": 274867,
+       "avg": 6.39,
+       "low": 1,
+       "trend": 5.51,
+       "avg1": 2,
+       "avg7": 6.11,
+       "avg30": 5.25,
+       "avg-holo": 26.83,
+       "low-holo": 10,
+       "trend-holo": 78.85,
+       "avg1-holo": 17.95,
+       "avg7-holo": 45.6,
+       "avg30-holo": 52.68
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88207,
+        "lowPrice": 1.51,
+        "midPrice": 4.85,
+        "highPrice": 50.66,
+        "marketPrice": 4.91,
+        "directLowPrice": 50.66
+       },
+       "reverse-holofoil": {
+        "productId": 88207,
+        "lowPrice": 55,
+        "midPrice": 66,
+        "highPrice": 489.56,
+        "marketPrice": 97.95,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-102"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-102:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274867,
+      "tcgplayer": 88207
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.232Z",
+       "unit": "EUR",
+       "idProduct": 274867,
+       "avg": 6.39,
+       "low": 1,
+       "trend": 5.51,
+       "avg1": 2,
+       "avg7": 6.11,
+       "avg30": 5.25,
+       "avg-holo": 26.83,
+       "low-holo": 10,
+       "trend-holo": 78.85,
+       "avg1-holo": 17.95,
+       "avg7-holo": 45.6,
+       "avg30-holo": 52.68
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88207,
+        "lowPrice": 1.51,
+        "midPrice": 4.85,
+        "highPrice": 50.66,
+        "marketPrice": 4.91,
+        "directLowPrice": 50.66
+       },
+       "reverse-holofoil": {
+        "productId": 88207,
+        "lowPrice": 55,
+        "midPrice": 66,
+        "highPrice": 489.56,
+        "marketPrice": 97.95,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-102"
      }
     ]
    }
@@ -61,8 +188,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -73,14 +199,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-103",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pokémon Trader",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -106,21 +232,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-103:unlimited",
+    "printingId": "en:lc-103:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274868,
+      "tcgplayer": 88242
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274868,
+       "avg": 6.16,
+       "low": 1,
+       "trend": 5.89,
+       "avg1": 2.9,
+       "avg7": 5.54,
+       "avg30": 5.25,
+       "avg-holo": 39.28,
+       "low-holo": 29.88,
+       "trend-holo": 44.74,
+       "avg1-holo": 30,
+       "avg7-holo": 37.85,
+       "avg30-holo": 56.81
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88242,
+        "lowPrice": 1.97,
+        "midPrice": 3.7,
+        "highPrice": 96.95,
+        "marketPrice": 4.35,
+        "directLowPrice": 95.68
+       },
+       "reverse-holofoil": {
+        "productId": 88242,
+        "lowPrice": 229.97,
+        "midPrice": 244.99,
+        "highPrice": 475.26,
+        "marketPrice": 51.47,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-103"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-103:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274868,
+      "tcgplayer": 88242
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274868,
+       "avg": 6.16,
+       "low": 1,
+       "trend": 5.89,
+       "avg1": 2.9,
+       "avg7": 5.54,
+       "avg30": 5.25,
+       "avg-holo": 39.28,
+       "low-holo": 29.88,
+       "trend-holo": 44.74,
+       "avg1-holo": 30,
+       "avg7-holo": 37.85,
+       "avg30-holo": 56.81
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88242,
+        "lowPrice": 1.97,
+        "midPrice": 3.7,
+        "highPrice": 96.95,
+        "marketPrice": 4.35,
+        "directLowPrice": 95.68
+       },
+       "reverse-holofoil": {
+        "productId": 88242,
+        "lowPrice": 229.97,
+        "midPrice": 244.99,
+        "highPrice": 475.26,
+        "marketPrice": 51.47,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-103"
      }
     ]
    }
@@ -128,8 +381,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -140,14 +392,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-104",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Scoop Up",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -173,21 +425,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-104:unlimited",
+    "printingId": "en:lc-104:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274869,
+      "tcgplayer": 88973
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274869,
+       "avg": 8.98,
+       "low": 0.9,
+       "trend": 7.15,
+       "avg1": 3.9,
+       "avg7": 5.95,
+       "avg30": 6.33,
+       "avg-holo": 21.4,
+       "low-holo": 22,
+       "trend-holo": 35.48,
+       "avg1-holo": 42,
+       "avg7-holo": 27.5,
+       "avg30-holo": 33.27
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88973,
+        "lowPrice": 4.27,
+        "midPrice": 6.36,
+        "highPrice": 68.06,
+        "marketPrice": 6.52,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 88973,
+        "lowPrice": 200,
+        "midPrice": 395,
+        "highPrice": 659.99,
+        "marketPrice": 66.08,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-104"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-104:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 88973,
+      "cardmarket": 274869
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274869,
+       "avg": 8.98,
+       "low": 0.9,
+       "trend": 7.15,
+       "avg1": 3.9,
+       "avg7": 5.95,
+       "avg30": 6.33,
+       "avg-holo": 21.4,
+       "low-holo": 22,
+       "trend-holo": 35.48,
+       "avg1-holo": 42,
+       "avg7-holo": 27.5,
+       "avg30-holo": 33.27
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88973,
+        "lowPrice": 4.27,
+        "midPrice": 6.36,
+        "highPrice": 68.06,
+        "marketPrice": 6.52,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 88973,
+        "lowPrice": 200,
+        "midPrice": 395,
+        "highPrice": 659.99,
+        "marketPrice": 66.08,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-104"
      }
     ]
    }
@@ -195,8 +574,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -207,14 +585,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-105",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "The Boss's Way",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -240,21 +618,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-105:unlimited",
+    "printingId": "en:lc-105:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274870,
+      "tcgplayer": 89895
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274870,
+       "avg": 0.72,
+       "low": 0.09,
+       "trend": 11.3,
+       "avg1": 0.99,
+       "avg7": 0.75,
+       "avg30": 13.68,
+       "avg-holo": 43.32,
+       "low-holo": 35,
+       "trend-holo": 73.78,
+       "avg1-holo": 34.98,
+       "avg7-holo": 62.92,
+       "avg30-holo": 59.37
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 89895,
+        "lowPrice": 0.25,
+        "midPrice": 0.75,
+        "highPrice": 19.64,
+        "marketPrice": 0.9,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 89895,
+        "lowPrice": 101.48,
+        "midPrice": 366.62,
+        "highPrice": 1054.56,
+        "marketPrice": 105.16,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-105"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-105:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 89895,
+      "cardmarket": 274870
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274870,
+       "avg": 0.72,
+       "low": 0.09,
+       "trend": 11.3,
+       "avg1": 0.99,
+       "avg7": 0.75,
+       "avg30": 13.68,
+       "avg-holo": 43.32,
+       "low-holo": 35,
+       "trend-holo": 73.78,
+       "avg1-holo": 34.98,
+       "avg7-holo": 62.92,
+       "avg30-holo": 59.37
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 89895,
+        "lowPrice": 0.25,
+        "midPrice": 0.75,
+        "highPrice": 19.64,
+        "marketPrice": 0.9,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 89895,
+        "lowPrice": 101.48,
+        "midPrice": 366.62,
+        "highPrice": 1054.56,
+        "marketPrice": 105.16,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-105"
      }
     ]
    }
@@ -262,8 +767,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -274,14 +778,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-106",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-106",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Challenge!",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Kagemaru Himeno",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -307,21 +811,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-106:unlimited",
+    "printingId": "en:lc-106:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274871,
+      "tcgplayer": 84160
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.232Z",
+       "unit": "EUR",
+       "idProduct": 274871,
+       "avg": 1.97,
+       "low": 0.05,
+       "trend": 1.63,
+       "avg1": 2.99,
+       "avg7": 1.16,
+       "avg30": 1.33,
+       "avg-holo": 96.5,
+       "low-holo": 75,
+       "trend-holo": 105.72,
+       "avg1-holo": 130,
+       "avg7-holo": 101.28,
+       "avg30-holo": 74.3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 84160,
+        "lowPrice": 0.75,
+        "midPrice": 1.5,
+        "highPrice": 19.64,
+        "marketPrice": 2.89,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 84160,
+        "lowPrice": 475,
+        "midPrice": 632.49,
+        "highPrice": 949.61,
+        "marketPrice": 118.7,
+        "directLowPrice": 499.99
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-106"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-106:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 84160,
+      "cardmarket": 274871
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.232Z",
+       "unit": "EUR",
+       "idProduct": 274871,
+       "avg": 1.97,
+       "low": 0.05,
+       "trend": 1.63,
+       "avg1": 2.99,
+       "avg7": 1.16,
+       "avg30": 1.33,
+       "avg-holo": 96.5,
+       "low-holo": 75,
+       "trend-holo": 105.72,
+       "avg1-holo": 130,
+       "avg7-holo": 101.28,
+       "avg30-holo": 74.3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 84160,
+        "lowPrice": 0.75,
+        "midPrice": 1.5,
+        "highPrice": 19.64,
+        "marketPrice": 2.89,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 84160,
+        "lowPrice": 475,
+        "midPrice": 632.49,
+        "highPrice": 949.61,
+        "marketPrice": 118.7,
+        "directLowPrice": 499.99
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-106"
      }
     ]
    }
@@ -329,8 +960,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -341,14 +971,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-107",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-107",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Energy Retrieval",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -374,21 +1004,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-107:unlimited",
+    "printingId": "en:lc-107:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274872,
+      "tcgplayer": 85233
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274872,
+       "avg": 0.63,
+       "low": 0.02,
+       "trend": 0.32,
+       "avg1": 0.49,
+       "avg7": 0.57,
+       "avg30": 0.87,
+       "avg-holo": 19.98,
+       "low-holo": 19.9,
+       "trend-holo": 39.21,
+       "avg1-holo": 19.98,
+       "avg7-holo": 44.97,
+       "avg30-holo": 32.26
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 85233,
+        "lowPrice": 0.19,
+        "midPrice": 0.47,
+        "highPrice": 19.64,
+        "marketPrice": 0.53,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 85233,
+        "lowPrice": 74.99,
+        "midPrice": 81.04,
+        "highPrice": 812.66,
+        "marketPrice": 129.98,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-107"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-107:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85233,
+      "cardmarket": 274872
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274872,
+       "avg": 0.63,
+       "low": 0.02,
+       "trend": 0.32,
+       "avg1": 0.49,
+       "avg7": 0.57,
+       "avg30": 0.87,
+       "avg-holo": 19.98,
+       "low-holo": 19.9,
+       "trend-holo": 39.21,
+       "avg1-holo": 19.98,
+       "avg7-holo": 44.97,
+       "avg30-holo": 32.26
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 85233,
+        "lowPrice": 0.19,
+        "midPrice": 0.47,
+        "highPrice": 19.64,
+        "marketPrice": 0.53,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 85233,
+        "lowPrice": 74.99,
+        "midPrice": 81.04,
+        "highPrice": 812.66,
+        "marketPrice": 129.98,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-107"
      }
     ]
    }
@@ -396,8 +1153,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -408,14 +1164,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-108",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-108",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Bill",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -441,21 +1197,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-108:unlimited",
+    "printingId": "en:lc-108:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274873,
+      "tcgplayer": 83836
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274873,
+       "avg": 3.46,
+       "low": 0.02,
+       "trend": 3.33,
+       "avg1": 1,
+       "avg7": 0.24,
+       "avg30": 1.83,
+       "avg-holo": 48,
+       "low-holo": 35,
+       "trend-holo": 55.83,
+       "avg1-holo": 30,
+       "avg7-holo": 49.25,
+       "avg30-holo": 38.74
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 83836,
+        "lowPrice": 0.14,
+        "midPrice": 0.4,
+        "highPrice": 19.64,
+        "marketPrice": 1.16,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 83836,
+        "lowPrice": 100,
+        "midPrice": 375,
+        "highPrice": 599.56,
+        "marketPrice": 89,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-108"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-108:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83836,
+      "cardmarket": 274873
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274873,
+       "avg": 3.46,
+       "low": 0.02,
+       "trend": 3.33,
+       "avg1": 1,
+       "avg7": 0.24,
+       "avg30": 1.83,
+       "avg-holo": 48,
+       "low-holo": 35,
+       "trend-holo": 55.83,
+       "avg1-holo": 30,
+       "avg7-holo": 49.25,
+       "avg30-holo": 38.74
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 83836,
+        "lowPrice": 0.14,
+        "midPrice": 0.4,
+        "highPrice": 19.64,
+        "marketPrice": 1.16,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 83836,
+        "lowPrice": 100,
+        "midPrice": 375,
+        "highPrice": 599.56,
+        "marketPrice": 89,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-108"
      }
     ]
    }
@@ -463,8 +1346,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -475,14 +1357,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-109",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-109",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Mysterious Fossil",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -508,21 +1390,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-109:unlimited",
+    "printingId": "en:lc-109:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274874,
+      "tcgplayer": 87668
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274874,
+       "avg": 0.41,
+       "low": 0.02,
+       "trend": 0.03,
+       "avg1": 0.15,
+       "avg7": 0.38,
+       "avg30": 0.78,
+       "avg-holo": 86.56,
+       "low-holo": 37,
+       "trend-holo": 54.62,
+       "avg1-holo": 29.99,
+       "avg7-holo": 86.56,
+       "avg30-holo": 84.28
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 87668,
+        "lowPrice": 0.3,
+        "midPrice": 0.7,
+        "highPrice": 19.64,
+        "marketPrice": 0.82,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 87668,
+        "lowPrice": 212.22,
+        "midPrice": 635.65,
+        "highPrice": 635.66,
+        "marketPrice": 225,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-109"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-109:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87668,
+      "cardmarket": 274874
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274874,
+       "avg": 0.41,
+       "low": 0.02,
+       "trend": 0.03,
+       "avg1": 0.15,
+       "avg7": 0.38,
+       "avg30": 0.78,
+       "avg-holo": 86.56,
+       "low-holo": 37,
+       "trend-holo": 54.62,
+       "avg1-holo": 29.99,
+       "avg7-holo": 86.56,
+       "avg30-holo": 84.28
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 87668,
+        "lowPrice": 0.3,
+        "midPrice": 0.7,
+        "highPrice": 19.64,
+        "marketPrice": 0.82,
+        "directLowPrice": null
+       },
+       "reverse-holofoil": {
+        "productId": 87668,
+        "lowPrice": 212.22,
+        "midPrice": 635.65,
+        "highPrice": 635.66,
+        "marketPrice": 225,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-109"
      }
     ]
    }
@@ -530,8 +1539,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -542,14 +1550,14 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-110",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-110",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Potion",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -575,21 +1583,148 @@
   },
   "printings": [
    {
-    "printingId": "en:lc-110:unlimited",
+    "printingId": "en:lc-110:cm4kqul3x1bwlz1f",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
+     "shadowless": null,
+     "finish": "reverse",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "reverse",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274875,
+      "tcgplayer": 88332
+     },
+     "variantId": "cm4kqul3x1bwlz1f",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274875,
+       "avg": 0.13,
+       "low": 0.02,
+       "trend": 0.15,
+       "avg1": 0.1,
+       "avg7": 0.13,
+       "avg30": 0.16,
+       "avg-holo": 62.11,
+       "low-holo": 23,
+       "trend-holo": 42.62,
+       "avg1-holo": 26.33,
+       "avg7-holo": 42.23,
+       "avg30-holo": 38.61
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88332,
+        "lowPrice": 0.1,
+        "midPrice": 0.3,
+        "highPrice": 10.69,
+        "marketPrice": 0.33,
+        "directLowPrice": 0.21
+       },
+       "reverse-holofoil": {
+        "productId": 88332,
+        "lowPrice": 47,
+        "midPrice": 88.98,
+        "highPrice": 96.88,
+        "marketPrice": 103.66,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-110"
+     }
+    ]
+   },
+   {
+    "printingId": "en:lc-110:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": true,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 88332,
+      "cardmarket": 274875
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274875,
+       "avg": 0.13,
+       "low": 0.02,
+       "trend": 0.15,
+       "avg1": 0.1,
+       "avg7": 0.13,
+       "avg30": 0.16,
+       "avg-holo": 62.11,
+       "low-holo": 23,
+       "trend-holo": 42.62,
+       "avg1-holo": 26.33,
+       "avg7-holo": 42.23,
+       "avg30-holo": 38.61
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.802Z",
+       "normal": {
+        "productId": 88332,
+        "lowPrice": 0.1,
+        "midPrice": 0.3,
+        "highPrice": 10.69,
+        "marketPrice": 0.33,
+        "directLowPrice": 0.21
+       },
+       "reverse-holofoil": {
+        "productId": 88332,
+        "lowPrice": 47,
+        "midPrice": 88.98,
+        "highPrice": 96.88,
+        "marketPrice": 103.66,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/lc-110"
      }
     ]
    }
@@ -597,8 +1732,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  }

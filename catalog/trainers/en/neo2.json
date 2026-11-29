@@ -1,0 +1,786 @@
+[
+ {
+  "recordId": "en:neo2-72",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "neo2-72",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo2-72",
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
+  },
+  "cardIdentity": {
+   "name": "Fossil Egg",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": "Uncommon"
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "neo2",
+   "name": "Neo Discovery",
+   "releaseDate": "2001-06-01",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "72",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/neo/neo2/72",
+   "lowUrl": "https://assets.tcgdex.net/en/neo/neo2/72/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/neo/neo2/72/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:neo2-72:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274583,
+      "tcgplayer": 85555
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274583,
+       "avg": 0.56,
+       "low": 0.02,
+       "trend": 0.73,
+       "avg1": 0.2,
+       "avg7": 0.69,
+       "avg30": 0.61,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 85555,
+        "lowPrice": 0.9,
+        "midPrice": 1.75,
+        "highPrice": 19.64,
+        "marketPrice": 1.92,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85555,
+        "lowPrice": 0.15,
+        "midPrice": 0.53,
+        "highPrice": 11.66,
+        "marketPrice": 0.52,
+        "directLowPrice": 0.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-72"
+     }
+    ]
+   },
+   {
+    "printingId": "en:neo2-72:2fnyg4g532wu2uft0spaa3eefrz",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274583,
+      "tcgplayer": 85555
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274583,
+       "avg": 0.56,
+       "low": 0.02,
+       "trend": 0.73,
+       "avg1": 0.2,
+       "avg7": 0.69,
+       "avg30": 0.61,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 85555,
+        "lowPrice": 0.9,
+        "midPrice": 1.75,
+        "highPrice": 19.64,
+        "marketPrice": 1.92,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85555,
+        "lowPrice": 0.15,
+        "midPrice": 0.53,
+        "highPrice": 11.66,
+        "marketPrice": 0.52,
+        "directLowPrice": 0.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-72"
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified."
+   ]
+  }
+ },
+ {
+  "recordId": "en:neo2-73",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "neo2-73",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo2-73",
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
+  },
+  "cardIdentity": {
+   "name": "Hyper Devolution Spray",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": "Uncommon"
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "neo2",
+   "name": "Neo Discovery",
+   "releaseDate": "2001-06-01",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "73",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/neo/neo2/73",
+   "lowUrl": "https://assets.tcgdex.net/en/neo/neo2/73/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/neo/neo2/73/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:neo2-73:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274584,
+      "tcgplayer": 86245
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274584,
+       "avg": 0.61,
+       "low": 0.02,
+       "trend": 0.52,
+       "avg1": 0.1,
+       "avg7": 0.62,
+       "avg30": 0.59,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 86245,
+        "lowPrice": 0.7,
+        "midPrice": 1.52,
+        "highPrice": 19.99,
+        "marketPrice": 1.87,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86245,
+        "lowPrice": 0.22,
+        "midPrice": 0.56,
+        "highPrice": 5.07,
+        "marketPrice": 0.62,
+        "directLowPrice": 0.46
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-73"
+     }
+    ]
+   },
+   {
+    "printingId": "en:neo2-73:2fnyg4g532wu2uft0spaa3eefrz",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274584,
+      "tcgplayer": 86245
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274584,
+       "avg": 0.61,
+       "low": 0.02,
+       "trend": 0.52,
+       "avg1": 0.1,
+       "avg7": 0.62,
+       "avg30": 0.59,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 86245,
+        "lowPrice": 0.7,
+        "midPrice": 1.52,
+        "highPrice": 19.99,
+        "marketPrice": 1.87,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86245,
+        "lowPrice": 0.22,
+        "midPrice": 0.56,
+        "highPrice": 5.07,
+        "marketPrice": 0.62,
+        "directLowPrice": 0.46
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-73"
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified."
+   ]
+  }
+ },
+ {
+  "recordId": "en:neo2-74",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "neo2-74",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo2-74",
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
+  },
+  "cardIdentity": {
+   "name": "Ruin Wall",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": "Uncommon"
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "neo2",
+   "name": "Neo Discovery",
+   "releaseDate": "2001-06-01",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "74",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/neo/neo2/74",
+   "lowUrl": "https://assets.tcgdex.net/en/neo/neo2/74/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/neo/neo2/74/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:neo2-74:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274585,
+      "tcgplayer": 88845
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274585,
+       "avg": 0.79,
+       "low": 0.02,
+       "trend": 0.55,
+       "avg1": 2.96,
+       "avg7": 0.77,
+       "avg30": 0.73,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 88845,
+        "lowPrice": 0.98,
+        "midPrice": 2.72,
+        "highPrice": 27.76,
+        "marketPrice": 3.01,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 88845,
+        "lowPrice": 0.15,
+        "midPrice": 0.55,
+        "highPrice": 20,
+        "marketPrice": 0.57,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-74"
+     }
+    ]
+   },
+   {
+    "printingId": "en:neo2-74:2fnyg4g532wu2uft0spaa3eefrz",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274585,
+      "tcgplayer": 88845
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274585,
+       "avg": 0.79,
+       "low": 0.02,
+       "trend": 0.55,
+       "avg1": 2.96,
+       "avg7": 0.77,
+       "avg30": 0.73,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 88845,
+        "lowPrice": 0.98,
+        "midPrice": 2.72,
+        "highPrice": 27.76,
+        "marketPrice": 3.01,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 88845,
+        "lowPrice": 0.15,
+        "midPrice": 0.55,
+        "highPrice": 20,
+        "marketPrice": 0.57,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-74"
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified."
+   ]
+  }
+ },
+ {
+  "recordId": "en:neo2-75",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "neo2-75",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo2-75",
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
+  },
+  "cardIdentity": {
+   "name": "Energy Ark",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": "Common"
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "neo2",
+   "name": "Neo Discovery",
+   "releaseDate": "2001-06-01",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "75",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/neo/neo2/75",
+   "lowUrl": "https://assets.tcgdex.net/en/neo/neo2/75/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/neo/neo2/75/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:neo2-75:endfynwn4n10gzq",
+    "variant": {
+     "edition": null,
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274586,
+      "tcgplayer": 85209
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274586,
+       "avg": 0.3,
+       "low": 0.02,
+       "trend": 0.41,
+       "avg1": 0.11,
+       "avg7": 0.16,
+       "avg30": 0.28,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 85209,
+        "lowPrice": 0.34,
+        "midPrice": 0.77,
+        "highPrice": 19.64,
+        "marketPrice": 0.81,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85209,
+        "lowPrice": 0.1,
+        "midPrice": 0.34,
+        "highPrice": 19.64,
+        "marketPrice": 0.35,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-75"
+     }
+    ]
+   },
+   {
+    "printingId": "en:neo2-75:2fnyg4g532wu2uft0spaa3eefrz",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274586,
+      "tcgplayer": 85209
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274586,
+       "avg": 0.3,
+       "low": 0.02,
+       "trend": 0.41,
+       "avg1": 0.11,
+       "avg7": 0.16,
+       "avg30": 0.28,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.470Z",
+       "1st-edition": {
+        "productId": 85209,
+        "lowPrice": 0.34,
+        "midPrice": 0.77,
+        "highPrice": 19.64,
+        "marketPrice": 0.81,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85209,
+        "lowPrice": 0.1,
+        "midPrice": 0.34,
+        "highPrice": 19.64,
+        "marketPrice": 0.35,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
+    "evidence": [
+     {
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/neo2-75"
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified."
+   ]
+  }
+ }
+]

@@ -6,14 +6,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base2-64",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base2-64",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Poké Ball",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -39,26 +39,60 @@
   },
   "printings": [
    {
-    "printingId": "en:base2-64:unlimited",
+    "printingId": "en:base2-64:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 273861
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 273861,
+       "avg": 1.23,
+       "low": 0.02,
+       "trend": 0.02,
+       "avg1": 0.39,
+       "avg7": 0.43,
+       "avg30": 1.16,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.3,
+       "avg1-holo": 0.3,
+       "avg7-holo": 0.3,
+       "avg30-holo": 0.3
+      },
+      "tcgplayer": null
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base2-64"
      }
     ]
    },
    {
-    "printingId": "en:base2-64:1st-edition",
+    "printingId": "en:base2-64:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -66,13 +100,50 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 273861
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 273861,
+       "avg": 1.23,
+       "low": 0.02,
+       "trend": 0.02,
+       "avg1": 0.39,
+       "avg7": 0.43,
+       "avg30": 1.16,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.3,
+       "avg1-holo": 0.3,
+       "avg7-holo": 0.3,
+       "avg30-holo": 0.3
+      },
+      "tcgplayer": null
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base2-64"
      }
     ]
    }
@@ -80,8 +151,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  }

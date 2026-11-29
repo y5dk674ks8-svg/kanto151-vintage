@@ -6,14 +6,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-101",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-101",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Computer Search",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -39,21 +39,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-101:unlimited",
+    "printingId": "en:base4-101:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274024,
+      "tcgplayer": 42446
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274024,
+       "avg": 1.94,
+       "low": 0.25,
+       "trend": 0.02,
+       "avg1": 2.9,
+       "avg7": 2.08,
+       "avg30": 4.72,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 1.1,
+       "avg1-holo": 1.1,
+       "avg7-holo": 1.1,
+       "avg30-holo": 1.1
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42446,
+        "lowPrice": 0.75,
+        "midPrice": 2.69,
+        "highPrice": 26.78,
+        "marketPrice": 2.93,
+        "directLowPrice": 5.99
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-101"
      }
     ]
    }
@@ -61,8 +107,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -73,14 +118,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-102",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Impostor Professor Oak",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -106,21 +151,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-102:unlimited",
+    "printingId": "en:base4-102:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274025,
+      "tcgplayer": 42552
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274025,
+       "avg": 3.26,
+       "low": 0.99,
+       "trend": 3,
+       "avg1": 4,
+       "avg7": 3.2,
+       "avg30": 2.87,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.75,
+       "avg1-holo": 0.75,
+       "avg7-holo": 0.75,
+       "avg30-holo": 0.75
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42552,
+        "lowPrice": 1,
+        "midPrice": 3,
+        "highPrice": 27.34,
+        "marketPrice": 3.5,
+        "directLowPrice": 4.3
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-102"
      }
     ]
    }
@@ -128,8 +219,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -140,14 +230,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-103",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Item Finder",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -173,21 +263,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-103:unlimited",
+    "printingId": "en:base4-103:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274026,
+      "tcgplayer": 42553
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274026,
+       "avg": 9.76,
+       "low": 4,
+       "trend": 10.59,
+       "avg1": 6.08,
+       "avg7": 10.25,
+       "avg30": 11.37,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42553,
+        "lowPrice": 4.33,
+        "midPrice": 6.6,
+        "highPrice": 96.95,
+        "marketPrice": 6.97,
+        "directLowPrice": 9.98
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-103"
      }
     ]
    }
@@ -195,8 +331,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -207,14 +342,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-104",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Lass",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -240,21 +375,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-104:unlimited",
+    "printingId": "en:base4-104:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274027,
+      "tcgplayer": 42554
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274027,
+       "avg": 3.05,
+       "low": 0.75,
+       "trend": 2.95,
+       "avg1": 2.9,
+       "avg7": 3.26,
+       "avg30": 2.99,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 3.5,
+       "avg1-holo": 3.5,
+       "avg7-holo": 2.73,
+       "avg30-holo": 2.73
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42554,
+        "lowPrice": 1.5,
+        "midPrice": 2.72,
+        "highPrice": 37.76,
+        "marketPrice": 2.98,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-104"
      }
     ]
    }
@@ -262,8 +443,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -274,14 +454,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-105",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pokémon Breeder",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -307,21 +487,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-105:unlimited",
+    "printingId": "en:base4-105:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274028,
+      "tcgplayer": 42555
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274028,
+       "avg": 5.42,
+       "low": 1,
+       "trend": 6.35,
+       "avg1": 9.95,
+       "avg7": 6.21,
+       "avg30": 4.75,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 2.5,
+       "avg1-holo": 2.5,
+       "avg7-holo": 2.5,
+       "avg30-holo": 2.5
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42555,
+        "lowPrice": 2,
+        "midPrice": 4.27,
+        "highPrice": 49.66,
+        "marketPrice": 4.75,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-105"
      }
     ]
    }
@@ -329,8 +555,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -341,14 +566,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-106",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-106",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pokémon Trader",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -374,21 +599,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-106:unlimited",
+    "printingId": "en:base4-106:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274029,
+      "tcgplayer": 106358
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274029,
+       "avg": 3.87,
+       "low": 1,
+       "trend": 3.98,
+       "avg1": 1.05,
+       "avg7": 4.06,
+       "avg30": 3.74,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 1.95,
+       "avg1-holo": 1.95,
+       "avg7-holo": 1.6,
+       "avg30-holo": 1.6
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 106358,
+        "lowPrice": 1,
+        "midPrice": 3.33,
+        "highPrice": 37.54,
+        "marketPrice": 3.43,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-106"
      }
     ]
    }
@@ -396,8 +667,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -408,14 +678,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-107",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-107",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Scoop Up",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -441,21 +711,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-107:unlimited",
+    "printingId": "en:base4-107:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274030,
+      "tcgplayer": 42556
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274030,
+       "avg": 4.78,
+       "low": 1.4,
+       "trend": 5.9,
+       "avg1": 2.99,
+       "avg7": 6.47,
+       "avg30": 6.06,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42556,
+        "lowPrice": 3.4,
+        "midPrice": 5,
+        "highPrice": 96.95,
+        "marketPrice": 5.41,
+        "directLowPrice": 5.06
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-107"
      }
     ]
    }
@@ -463,8 +779,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -475,14 +790,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-108",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-108",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Super Energy Removal",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -508,21 +823,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-108:unlimited",
+    "printingId": "en:base4-108:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274031,
+      "tcgplayer": 42557
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274031,
+       "avg": 2.03,
+       "low": 0.4,
+       "trend": 2.15,
+       "avg1": 1.04,
+       "avg7": 2,
+       "avg30": 2.24,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 1.95,
+       "avg1-holo": 1.95,
+       "avg7-holo": 1.95,
+       "avg30-holo": 1.95
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42557,
+        "lowPrice": 0.96,
+        "midPrice": 2.5,
+        "highPrice": 14.36,
+        "marketPrice": 2.86,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-108"
      }
     ]
    }
@@ -530,8 +891,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -542,14 +902,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-109",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-109",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Defender",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -575,21 +935,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-109:unlimited",
+    "printingId": "en:base4-109:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274032,
+      "tcgplayer": 42447
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274032,
+       "avg": 0.52,
+       "low": 0.02,
+       "trend": 0.29,
+       "avg1": 0.05,
+       "avg7": 0.31,
+       "avg30": 0.49,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.15,
+       "avg1-holo": 0.15,
+       "avg7-holo": 0.15,
+       "avg30-holo": 0.15
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42447,
+        "lowPrice": 0.19,
+        "midPrice": 0.46,
+        "highPrice": 15.31,
+        "marketPrice": 0.47,
+        "directLowPrice": 0.28
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-109"
      }
     ]
    }
@@ -597,8 +1003,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -609,14 +1014,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-110",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-110",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Energy Retrieval",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -642,21 +1047,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-110:unlimited",
+    "printingId": "en:base4-110:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274033,
+      "tcgplayer": 42449
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274033,
+       "avg": 0.62,
+       "low": 0.02,
+       "trend": 0.4,
+       "avg1": 0.18,
+       "avg7": 0.4,
+       "avg30": 0.47,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.1,
+       "avg1-holo": 0.1,
+       "avg7-holo": 0.1,
+       "avg30-holo": 0.1
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42449,
+        "lowPrice": 0.19,
+        "midPrice": 0.41,
+        "highPrice": 16.68,
+        "marketPrice": 0.41,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-110"
      }
     ]
    }
@@ -664,8 +1115,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -676,14 +1126,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-111",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-111",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Full Heal",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -709,21 +1159,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-111:unlimited",
+    "printingId": "en:base4-111:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274034,
+      "tcgplayer": 42450
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274034,
+       "avg": 0.49,
+       "low": 0.02,
+       "trend": 0.54,
+       "avg1": 0.35,
+       "avg7": 0.46,
+       "avg30": 0.56,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.1,
+       "avg1-holo": 0.1,
+       "avg7-holo": 0.1,
+       "avg30-holo": 0.1
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42450,
+        "lowPrice": 0.12,
+        "midPrice": 0.41,
+        "highPrice": 5,
+        "marketPrice": 0.42,
+        "directLowPrice": 0.27
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-111"
      }
     ]
    }
@@ -731,8 +1227,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -743,14 +1238,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-112",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-112",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Maintenance",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -776,21 +1271,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-112:unlimited",
+    "printingId": "en:base4-112:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274035,
+      "tcgplayer": 42558
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274035,
+       "avg": 1.25,
+       "low": 0.15,
+       "trend": 1.09,
+       "avg1": 0.25,
+       "avg7": 1.14,
+       "avg30": 1.19,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.25,
+       "avg1-holo": 0.25,
+       "avg7-holo": 0.32,
+       "avg30-holo": 0.32
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42558,
+        "lowPrice": 0.33,
+        "midPrice": 0.7,
+        "highPrice": 19.64,
+        "marketPrice": 1.23,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-112"
      }
     ]
    }
@@ -798,8 +1339,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -810,14 +1350,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-113",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-113",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "PlusPower",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -843,21 +1383,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-113:unlimited",
+    "printingId": "en:base4-113:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274036,
+      "tcgplayer": 42559
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274036,
+       "avg": 0.49,
+       "low": 0.02,
+       "trend": 0.36,
+       "avg1": 0.1,
+       "avg7": 0.41,
+       "avg30": 0.43,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.2,
+       "avg1-holo": 0.2,
+       "avg7-holo": 0.2,
+       "avg30-holo": 0.2
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42559,
+        "lowPrice": 0.14,
+        "midPrice": 0.5,
+        "highPrice": 11.3,
+        "marketPrice": 0.55,
+        "directLowPrice": 0.23
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-113"
      }
     ]
    }
@@ -865,8 +1451,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -877,14 +1462,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-114",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-114",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pokémon Center",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -910,21 +1495,55 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-114:unlimited",
+    "printingId": "en:base4-114:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274037
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274037,
+       "avg": 0.84,
+       "low": 0.25,
+       "trend": 0.97,
+       "avg1": 0.99,
+       "avg7": 0.99,
+       "avg30": 1.28,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 1,
+       "avg1-holo": 1,
+       "avg7-holo": 0.85,
+       "avg30-holo": 0.85
+      },
+      "tcgplayer": null
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-114"
      }
     ]
    }
@@ -932,8 +1551,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -944,14 +1562,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-115",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-115",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pokédex",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -977,21 +1595,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-115:unlimited",
+    "printingId": "en:base4-115:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274038,
+      "tcgplayer": 106360
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274038,
+       "avg": 0.7,
+       "low": 0.09,
+       "trend": 0.65,
+       "avg1": 0.5,
+       "avg7": 0.68,
+       "avg30": 0.66,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 106360,
+        "lowPrice": 0.15,
+        "midPrice": 0.54,
+        "highPrice": 19.64,
+        "marketPrice": 0.56,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-115"
      }
     ]
    }
@@ -999,8 +1663,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1011,14 +1674,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-116",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-116",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Professor Oak",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1044,21 +1707,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-116:unlimited",
+    "printingId": "en:base4-116:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274039,
+      "tcgplayer": 42560
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274039,
+       "avg": 1.64,
+       "low": 0.19,
+       "trend": 1.22,
+       "avg1": 1.49,
+       "avg7": 0.83,
+       "avg30": 1.69,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 1.95,
+       "avg1-holo": 1.95,
+       "avg7-holo": 1.95,
+       "avg30-holo": 1.95
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42560,
+        "lowPrice": 0.49,
+        "midPrice": 1,
+        "highPrice": 17.84,
+        "marketPrice": 1.44,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-116"
      }
     ]
    }
@@ -1066,8 +1775,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1078,14 +1786,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-117",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-117",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Super Potion",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1111,21 +1819,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-117:unlimited",
+    "printingId": "en:base4-117:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274040,
+      "tcgplayer": 42561
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274040,
+       "avg": 0.35,
+       "low": 0.02,
+       "trend": 0.42,
+       "avg1": 0.53,
+       "avg7": 0.38,
+       "avg30": 0.35,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.1,
+       "avg1-holo": 0.1,
+       "avg7-holo": 0.1,
+       "avg30-holo": 0.1
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42561,
+        "lowPrice": 0.08,
+        "midPrice": 0.37,
+        "highPrice": 17,
+        "marketPrice": 0.4,
+        "directLowPrice": 0.38
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-117"
      }
     ]
    }
@@ -1133,8 +1887,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1145,14 +1898,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-118",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-118",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Bill",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1178,21 +1931,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-118:unlimited",
+    "printingId": "en:base4-118:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274041,
+      "tcgplayer": 42451
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274041,
+       "avg": 0.22,
+       "low": 0.02,
+       "trend": 0.28,
+       "avg1": 0.9,
+       "avg7": 0.2,
+       "avg30": 0.22,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.2,
+       "avg1-holo": 0.2,
+       "avg7-holo": 0.13,
+       "avg30-holo": 0.13
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42451,
+        "lowPrice": 0.09,
+        "midPrice": 0.4,
+        "highPrice": 20,
+        "marketPrice": 0.47,
+        "directLowPrice": 0.09
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-118"
      }
     ]
    }
@@ -1200,8 +1999,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1212,14 +2010,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-119",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-119",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Energy Removal",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1245,21 +2043,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-119:unlimited",
+    "printingId": "en:base4-119:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274042,
+      "tcgplayer": 42452
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274042,
+       "avg": 0.24,
+       "low": 0.02,
+       "trend": 0.33,
+       "avg1": 0.2,
+       "avg7": 0.23,
+       "avg30": 0.24,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.05,
+       "avg1-holo": 0.05,
+       "avg7-holo": 0.05,
+       "avg30-holo": 0.05
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42452,
+        "lowPrice": 0.01,
+        "midPrice": 0.33,
+        "highPrice": 60,
+        "marketPrice": 0.31,
+        "directLowPrice": 0.21
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-119"
      }
     ]
    }
@@ -1267,8 +2111,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1279,14 +2122,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-120",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-120",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Gust of Wind",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1312,21 +2155,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-120:unlimited",
+    "printingId": "en:base4-120:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274043,
+      "tcgplayer": 42562
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274043,
+       "avg": 0.19,
+       "low": 0.02,
+       "trend": 0.05,
+       "avg1": 0.13,
+       "avg7": 0.13,
+       "avg30": 0.17,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.05,
+       "avg1-holo": 0.05,
+       "avg7-holo": 0.05,
+       "avg30-holo": 0.05
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42562,
+        "lowPrice": 0.04,
+        "midPrice": 0.34,
+        "highPrice": 5,
+        "marketPrice": 0.39,
+        "directLowPrice": 0.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-120"
      }
     ]
    }
@@ -1334,8 +2223,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1346,14 +2234,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-121",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-121",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Poké Ball",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1379,21 +2267,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-121:unlimited",
+    "printingId": "en:base4-121:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274044,
+      "tcgplayer": 106361
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274044,
+       "avg": 0.37,
+       "low": 0.02,
+       "trend": 0.34,
+       "avg1": 0.2,
+       "avg7": 0.32,
+       "avg30": 0.33,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.1,
+       "avg1-holo": 0.1,
+       "avg7-holo": 0.1,
+       "avg30-holo": 0.1
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 106361,
+        "lowPrice": 0.1,
+        "midPrice": 0.37,
+        "highPrice": 19.64,
+        "marketPrice": 0.37,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-121"
      }
     ]
    }
@@ -1401,8 +2335,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1413,14 +2346,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-122",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-122",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Potion",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1446,21 +2379,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-122:unlimited",
+    "printingId": "en:base4-122:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274045,
+      "tcgplayer": 42563
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274045,
+       "avg": 0.16,
+       "low": 0.02,
+       "trend": 0.07,
+       "avg1": 0.04,
+       "avg7": 0.08,
+       "avg30": 0.14,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.05,
+       "avg1-holo": 0.05,
+       "avg7-holo": 0.05,
+       "avg30-holo": 0.05
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42563,
+        "lowPrice": 0.01,
+        "midPrice": 0.25,
+        "highPrice": 11.72,
+        "marketPrice": 0.23,
+        "directLowPrice": 0.1
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-122"
      }
     ]
    }
@@ -1468,8 +2447,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1480,14 +2458,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base4-123",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-123",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Switch",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1513,21 +2491,67 @@
   },
   "printings": [
    {
-    "printingId": "en:base4-123:unlimited",
+    "printingId": "en:base4-123:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": false,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274046,
+      "tcgplayer": 42564
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274046,
+       "avg": 0.21,
+       "low": 0.02,
+       "trend": 0.11,
+       "avg1": 0.15,
+       "avg7": 0.11,
+       "avg30": 0.18,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.05,
+       "avg1-holo": 0.05,
+       "avg7-holo": 0.05,
+       "avg30-holo": 0.05
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:32.957Z",
+       "normal": {
+        "productId": 42564,
+        "lowPrice": 0.1,
+        "midPrice": 0.32,
+        "highPrice": 17.38,
+        "marketPrice": 0.34,
+        "directLowPrice": 0.24
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base4-123"
      }
     ]
    }
@@ -1535,8 +2559,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  }

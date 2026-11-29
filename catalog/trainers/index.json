@@ -1,55 +1,98 @@
 {
- "generatedAt": "2026-11-29T18:50:39.562Z",
- "source": "TCGdex raw set snapshot (catalog/audit/raw/en-set-details.json)",
+ "generatedAt": "2026-11-29T20:27:45.823Z",
+ "source": "TCGdex card API, raw set snapshot fallback",
  "languages": {
   "en": [
    {
     "setId": "base1",
     "setName": "Base Set",
     "recordCount": 26,
+    "mode": "tcgdex-api",
     "path": "trainers/en/base1.json"
    },
    {
     "setId": "base2",
     "setName": "Jungle",
     "recordCount": 1,
+    "mode": "tcgdex-api",
     "path": "trainers/en/base2.json"
    },
    {
     "setId": "base3",
     "setName": "Fossil",
     "recordCount": 5,
+    "mode": "tcgdex-api",
     "path": "trainers/en/base3.json"
    },
    {
     "setId": "base4",
     "setName": "Base Set 2",
     "recordCount": 23,
+    "mode": "tcgdex-api",
     "path": "trainers/en/base4.json"
    },
    {
     "setId": "base5",
     "setName": "Team Rocket",
     "recordCount": 11,
+    "mode": "tcgdex-api",
     "path": "trainers/en/base5.json"
    },
    {
     "setId": "gym1",
     "setName": "Gym Heroes",
     "recordCount": 35,
+    "mode": "tcgdex-api",
     "path": "trainers/en/gym1.json"
    },
    {
     "setId": "gym2",
     "setName": "Gym Challenge",
     "recordCount": 31,
+    "mode": "tcgdex-api",
     "path": "trainers/en/gym2.json"
+   },
+   {
+    "setId": "neo1",
+    "setName": "Neo Genesis",
+    "recordCount": 21,
+    "mode": "tcgdex-api",
+    "path": "trainers/en/neo1.json"
+   },
+   {
+    "setId": "neo2",
+    "setName": "Neo Discovery",
+    "recordCount": 4,
+    "mode": "tcgdex-api",
+    "path": "trainers/en/neo2.json"
+   },
+   {
+    "setId": "neo3",
+    "setName": "Neo Revelation",
+    "recordCount": 5,
+    "mode": "tcgdex-api",
+    "path": "trainers/en/neo3.json"
+   },
+   {
+    "setId": "neo4",
+    "setName": "Neo Destiny",
+    "recordCount": 14,
+    "mode": "tcgdex-api",
+    "path": "trainers/en/neo4.json"
    },
    {
     "setId": "lc",
     "setName": "Legendary Collection",
     "recordCount": 9,
+    "mode": "tcgdex-api",
     "path": "trainers/en/lc.json"
+   },
+   {
+    "setId": "ecard1",
+    "setName": "Expedition Base Set",
+    "recordCount": 21,
+    "mode": "tcgdex-api",
+    "path": "trainers/en/ecard1.json"
    }
   ]
  }
