@@ -161,7 +161,8 @@
    // Measured: card yellow H 19-21 S 160-185 V 184-232; wood H 13-16 V 68-160.
    // [low, high, closing iterations]: one closing step in the strict pass so
    // the narrow gap to a neighbouring card is not bridged.
-   const yellowRanges=[[[18,120,170,0],[38,255,255,0],1],[[17,90,120,0],[38,255,255,0],2],[[8,35,55,0],[48,255,255,0],2]];
+   // Strictest first (sunlit oak, real photo: wood S 150-190, card S 212-220).
+   const yellowRanges=[[[20,190,150,0],[36,255,255,0],1],[[18,120,170,0],[38,255,255,0],1],[[17,90,120,0],[38,255,255,0],2],[[8,35,55,0],[48,255,255,0],2]];
    for(const [low,high,closeIterations] of yellowRanges){
    if(best)break;
    yellowLow?.delete();yellowHigh?.delete();
