@@ -55,6 +55,8 @@ label{color:#3a3a3a}
 .cardentry{border-bottom:2px solid var(--line)}
 .bottom{background:var(--ink);border-top:none}.bottom button{color:#d8d8d8}.bottom button.active{color:var(--yellow)}
 .preview-badge{border-color:var(--yellow);color:var(--yellow)}
+main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
+.scanpreview{background:var(--lcd);border:3px solid #0f1813;color:var(--lcd-ink)}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=VT323&display=swap" rel="stylesheet"></head>
 <body>
 <header><div class="dexlens" aria-hidden="true"></div><div class="dexlights" aria-hidden="true"><i style="background:#ff5a4d"></i><i style="background:#ffd23f"></i><i style="background:#4ccb6b"></i></div><h1>KANTO 151</h1><p>Je eigen collectie van de originele 151 · 1996–2002</p><span class="preview-badge">ONTWIKKELPREVIEW · NIET PRODUCTIE</span><div id="buildlabel" style="margin-top:6px;font-size:12px;opacity:.85">Scanner-build <b id="buildid"></b></div><div id="updatebanner" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#5a4300;font-size:13px">Er is een nieuwere versie (<b id="newbuildid"></b>). <button class="btn" style="padding:4px 10px;margin-left:6px" onclick="reloadToLatest()">Nu bijwerken</button></div></header>
@@ -96,7 +98,7 @@ label{color:#3a3a3a}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-24';
+const SCANNER_BUILD='2026.11.29-25';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
