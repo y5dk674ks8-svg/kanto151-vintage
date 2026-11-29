@@ -41,21 +41,80 @@ async function getWorker(language) {
   return worker;
 }
 
-function cropRegion(source, [left, top, right, bottom], scale = 3) {
+// Crop scales below were measured on a 744 px wide rectified card. The
+// high-resolution number canvas can be 2400 px wide; normalising keeps the
+// OCR input the same size (sharper pixels, not a 3x larger image).
+const REFERENCE_CARD_WIDTH = 744;
+
+function cropRegion(source, [left, top, right, bottom], scale = 3, { contrast = false } = {}) {
   const x = Math.max(0, Math.floor(source.width * left));
   const y = Math.max(0, Math.floor(source.height * top));
   const width = Math.max(1, Math.min(source.width - x, Math.ceil(source.width * (right - left))));
   const height = Math.max(1, Math.min(source.height - y, Math.ceil(source.height * (bottom - top))));
+  const effectiveScale = scale * REFERENCE_CARD_WIDTH / Math.max(REFERENCE_CARD_WIDTH, source.width);
   const crop = document.createElement("canvas");
-  crop.width = Math.max(1, width * scale);
-  crop.height = Math.max(1, height * scale);
+  crop.width = Math.max(1, Math.round(width * effectiveScale));
+  crop.height = Math.max(1, Math.round(height * effectiveScale));
   const context = crop.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("OCR-uitsnede kon niet worden aangemaakt.");
   context.imageSmoothingEnabled = true;
   context.imageSmoothingQuality = "high";
   context.drawImage(source, x, y, width, height, 0, 0, crop.width, crop.height);
+  if (contrast) stretchContrast(context, crop.width, crop.height);
   return crop;
 }
+
+/** Greyscale + 2nd–98th percentile contrast stretch (glare / dim light). */
+function stretchContrast(context, width, height) {
+  const image = context.getImageData(0, 0, width, height);
+  const data = image.data, count = width * height;
+  const histogram = new Uint32Array(256), grey = new Uint8ClampedArray(count);
+  for (let i = 0; i < count; i++) {
+    grey[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+    histogram[grey[i]]++;
+  }
+  const percentile = fraction => {
+    let seen = 0;
+    for (let v = 0; v < 256; v++) { seen += histogram[v]; if (seen >= count * fraction) return v; }
+    return 255;
+  };
+  const low = percentile(0.02), high = Math.max(low + 1, percentile(0.98));
+  for (let i = 0; i < count; i++) {
+    const value = (grey[i] - low) * 255 / (high - low);
+    data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = value;
+  }
+  context.putImageData(image, 0, 0);
+}
+
+/**
+ * Measured on 40 English vintage card scans (Base–Neo, Gym, LC, Expedition):
+ *   old name crop [0.035,0.06,0.34,0.16] + whitelist: 7/40 names correct
+ *   these three passes + catalog vocabulary (name-resolver.mjs): 40/40
+ * No character whitelist: with the LSTM engine it forces confidence to 0
+ * and bends unrelated glyphs into letters.
+ */
+export const ENGLISH_NAME_PASSES = Object.freeze([
+  { bounds: [0.05, 0.055, 0.68, 0.115], mode: "7", scale: 4, contrast: true },
+  { bounds: [0.03, 0.025, 0.68, 0.13], mode: "6", scale: 4 },
+  { bounds: [0.03, 0.02, 0.68, 0.13], mode: "6", scale: 4, contrast: true }
+]);
+
+/**
+ * Footer collector-number passes, measured on the same 40 scans:
+ *   previous 8 crops + previous consensus rule: 11/40 correct, 0 wrong
+ *   these 6 crops + catalog-total validation:   32/40 correct, 0 wrong
+ * Whitelisted passes read digits well but always report confidence 0;
+ * agreement between crops and the catalog's printed totals is the evidence.
+ */
+export const NUMBER_PASSES = Object.freeze([
+  { bounds: [0.78, 0.94, 0.98, 0.98], mode: "6", scale: 6, whitelist: true },
+  { bounds: [0.78, 0.945, 0.96, 0.975], mode: "11", scale: 6, whitelist: true },
+  { bounds: [0.62, 0.90, 0.998, 0.998], mode: "6", scale: 4, whitelist: false },
+  { bounds: [0.55, 0.945, 0.99, 0.985], mode: "7", scale: 5, whitelist: true },
+  // Expedition (e-Card) prints the number higher, above the e-Reader strip.
+  { bounds: [0.62, 0.905, 0.96, 0.945], mode: "7", scale: 5, whitelist: true },
+  { bounds: [0.6, 0.9, 0.97, 0.95], mode: "7", scale: 4, whitelist: false }
+]);
 
 async function recognize(worker, canvas, parameters, label) {
   if (worker.setParameters) await worker.setParameters(parameters);
@@ -135,7 +194,22 @@ export function interpretCollectorNumberRead(text, { knownTotals = null } = {}) 
       ? { fraction: explicit[0], kind: "explicit" }
       : null;
   }
-  if (!/^\d{3,7}$/.test(raw)) return null;
+  if (!/^\d{3,7}$/.test(raw)) {
+    // Longer footer crops also contain copyright text ("© 1999 Wizards.
+    // 71130 @"). Interpret every isolated digit run; the read only counts
+    // when exactly one run yields exactly one valid fraction. Requires the
+    // catalog totals so years like 1999 cannot pass as fractions.
+    if (!knownTotals) return null;
+    const runs = [...new Set(raw.match(/(?<![\d©])\d{3,7}(?!\d)/g) ?? [])].filter(run => !/^(19|20)\d\d$/.test(run));
+    const fractions = new Map();
+    for (const run of runs) {
+      const result = interpretCollectorNumberRead(run, { knownTotals });
+      if (result) fractions.set(result.fraction, result.kind);
+    }
+    if (fractions.size !== 1) return null;
+    const [[fraction, kind]] = [...fractions.entries()];
+    return { fraction, kind: kind + "-in-text" };
+  }
   const hypotheses = new Map();
   for (let i = 1; i < raw.length; i++) {
     const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
@@ -186,12 +260,17 @@ export function selectCollectorNumberRead(reads, options = {}) {
     // repeated exact reads. Permit that only with three independent crop
     // votes; two zero-confidence reads remain insufficient.
     const zeroConfidenceConsensus = allMeasuredZero && winner[1].count >= 3;
-    const accepted = confidenceValues.length > 0 || zeroConfidenceConsensus;
+    // With a character whitelist Tesseract's LSTM engine reports confidence
+    // 0 for every read (measured: 26/40 correct whitelisted footer reads, all
+    // at confidence 0). When the caller validates against catalog totals,
+    // agreement between independent crops is the evidence, not confidence.
+    const accepted = confidenceValues.length > 0 || zeroConfidenceConsensus || Boolean(options.knownTotals);
     return {
       text: accepted ? winner[0] : reads.map(read => read.text).filter(Boolean).join("\n"),
       confidence: confidenceValues.length
         ? Math.max(...confidenceValues)
-        : (zeroConfidenceConsensus ? 0 : null),
+        : (accepted ? 0 : null),
+      agreement: winner[1].count,
       votes: voteSummary,
       dissent: ranked.slice(1).reduce((sum, [, entry]) => sum + entry.count, 0)
     };
@@ -219,23 +298,14 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
   // the bottom half of the name on Base Set cards, causing "Diglett" to fail.
   // Keep Japanese on its existing wider crop until Japanese fixtures validate
   // a tighter language-specific region.
-  const nameBounds = language === "ja"
-    ? [0.07, 0.055, 0.46, 0.115]
-    : [0.035, 0.06, 0.34, 0.16];
   const nameAttempts = language === "ja"
-    ? [{ mode: "7", scale: 4 }]
-    : [{ mode: "6", scale: 4 }, { mode: "11", scale: 4 }];
+    ? [{ bounds: [0.07, 0.055, 0.46, 0.115], mode: "7", scale: 4 }]
+    : ENGLISH_NAME_PASSES;
   const namePasses = [];
   for (const [index, attempt] of nameAttempts.entries()) {
-    const nameCrop = cropRegion(cardCanvas, nameBounds, attempt.scale);
+    const nameCrop = cropRegion(cardCanvas, attempt.bounds, attempt.scale, { contrast: attempt.contrast });
     try {
-      const params = language === "ja"
-        ? { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0" }
-        : {
-            tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'- ",
-            tessedit_pageseg_mode: attempt.mode,
-            preserve_interword_spaces: "0"
-          };
+      const params = { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0", tessedit_char_whitelist: "" };
       namePasses.push(await recognize(nameWorker, nameCrop, params, "Pokémonnaam herkennen (" + (index + 1) + ")"));
     } catch (error) {
       namePasses.push({ text: "", confidence: null, error: error.message });
@@ -261,27 +331,12 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     number = { ...numberResult, passes: numberResult.passes ?? [], reused: true };
   } else try {
     const numberWorker = await getWorker("en");
-    const attempts = [
-      { bounds: [0.73, 0.925, 0.985, 0.998], mode: "7" },
-      { bounds: [0.62, 0.90, 0.998, 0.998], mode: "6" },
-      { bounds: [0.78, 0.90, 0.998, 0.985], mode: "7" },
-      // Tight Base/Jungle/Fossil footer crop: avoids copyright text and
-      // often preserves a five-digit number even when OCR drops the slash.
-      { bounds: [0.84, 0.965, 0.998, 0.995], mode: "7" },
-      // The footer number is tiny. This isolated crop excludes the copyright
-      // line; two independent segmentation modes must agree before acceptance.
-      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "7", scale: 3 },
-      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "8", scale: 3 },
-      // Slightly different overlapping footer crops: this photo's slash is
-      // read as an extra "1" by some segmentation modes.
-      { bounds: [0.78, 0.94, 0.98, 0.98], mode: "6", scale: 6 },
-      { bounds: [0.78, 0.945, 0.96, 0.975], mode: "11", scale: 6 }
-    ];
+    const attempts = NUMBER_PASSES;
     for (const [index, attempt] of attempts.entries()) {
-      const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5);
+      const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5, { contrast: attempt.contrast });
       try {
         const read = await recognize(numberWorker, numberCrop, {
-          tessedit_char_whitelist: "0123456789/|",
+          tessedit_char_whitelist: attempt.whitelist ? "0123456789/|" : "",
           tessedit_pageseg_mode: attempt.mode,
           preserve_interword_spaces: "0"
         }, "Kaartnummer herkennen (" + (index + 1) + ")");

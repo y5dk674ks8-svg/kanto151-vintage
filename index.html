@@ -116,6 +116,14 @@ function commitCard(id,isVintage){if(!isVintage&&!confirm('Deze set is niet aant
 function removeCard(uid){if(confirm('Deze kaart uit je verzameling verwijderen?')){state.cards=state.cards.filter(c=>c.uid!==uid);save()}}
 let photoFile=null;
 let scanDexGuess=null, scanNumberGuess=null;
+function renderIdentification(id){
+ if(!id)return '';
+ const label={recognized:'herkend',probable:'waarschijnlijk',ambiguous:'niet eenduidig',unknown:'onbekend',read:'gelezen','read-not-matched':'gelezen, niet in catalogus',unreadable:'niet leesbaar'};
+ const head={confirmed:'Sterke match: twee onafhankelijke signalen bevestigen dezelfde kaart. Controleer en bevestig zelf.',ambiguous:'Onzeker: meerdere kaarten blijven mogelijk.',conflict:'Let op: herkenningssignalen spreken elkaar tegen.',unknown:'Kaart niet herkend.'}[id.status]||'';
+ const dex=(id.pokemon?.dexIds||[]).map(n=>'#'+String(n).padStart(3,'0')+' '+(NAMES[n-1]||'')).join(', ');
+ const rows=['Pokémon: '+(label[id.pokemon?.status]||id.pokemon?.status)+(dex?' — '+dex:''),'Set: '+(label[id.set?.status]||id.set?.status)+(id.set?.setName?' — '+id.set.setName:''),'Kaartnummer: '+(label[id.number?.status]||id.number?.status)+(id.number?.value?' — '+id.number.value:''),'Kaartidentiteit: '+(id.status==='confirmed'?'sterk ondersteund (nog niet door jou bevestigd)':'niet bevestigd')];
+ return '<div class="'+(id.status==='confirmed'?'panel':'notice')+'" id="scanidentification"><b>'+esc(head)+'</b><p class="muted" style="white-space:pre-wrap">'+esc(rows.join('\n'))+'</p>'+(id.reasons?.length?'<p class="muted">'+esc(id.reasons.join(' '))+'</p>':'')+'</div>';
+}
 function renderScanCandidateList(matches){
  if(!matches.length)return '<div class="notice">Geen kandidaten gevonden. Bevestig de Pokémon hieronder en zoek opnieuw. Bij oudere Japanse kaarten kan het gedrukte kaartnummer ontbreken.</div>';
  const english=matches.filter(x=>x.language==='en');
@@ -126,10 +134,10 @@ function renderScanCandidateList(matches){
   const variants=(c.printings||[]).map(p=>[p.variant?.edition,p.variant?.finish,p.variant?.promoStamp].filter(Boolean).join(' · ')).filter(Boolean);
   const variantText=[...new Set(variants)].join(' / ')||'Drukvariant niet gespecificeerd';
   const evidence=x.evidence?.length?x.evidence.join(' · '):'Catalogusmatch';
-  const visualLabel=Number.isFinite(x.visualScore)?' · beeldscore '+x.visualScore.toFixed(2)+' ('+(x.visualSource==='personal'?'eigen referentie':'TCGdex')+')':'';
+  const visualLabel=Number.isFinite(x.visualScore)?' · beeldscore '+x.visualScore.toFixed(2)+' ('+(x.visualSource==='personal'?'eigen referentie':x.visualSource==='tcgdex'?'TCGdex':'offline index')+')':'';
   const matchedPrinting=x.visualPrintingIds?.length===1?c.printings?.find(p=>p.printingId===x.visualPrintingIds[0]):null;
   const matchedPrintingLabel=matchedPrinting?' · eigen drukreferentie: '+[matchedPrinting.variant?.edition,matchedPrinting.variant?.finish,matchedPrinting.variant?.promoStamp].filter(Boolean).join(' · '):'';
-  return '<div class="cardentry">'+(image?'<img src="'+esc(image)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'">':'<div style="width:52px;height:70px;background:#f3f5f8;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#8793a5">Geen<br>beeld</div>')+'<div style="flex:1;min-width:0"><b>'+esc(c.cardIdentity?.name||'Naam onbekend')+'</b><small>Pokémon: '+esc(speciesNames||'niet gekoppeld')+'</small><small>'+esc(c.set?.name||c.set?.setId)+' · '+esc(c.collectorNumber?.raw)+' · '+language+'</small><small>'+esc(variantText)+'</small><small>'+esc(evidence)+' · tekstscore '+x.score.toFixed(2)+visualLabel+matchedPrintingLabel+'</small></div><button class="btn" onclick="scanChooseCard(\''+esc(c.set?.setId)+'\',\''+esc(c.source?.sourceCardId)+'\',\''+x.language+'\')">Kies</button></div>';
+  return '<div class="cardentry">'+(image?'<img src="'+esc(image)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'">':'<div style="width:52px;height:70px;background:#f3f5f8;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#8793a5">Geen<br>beeld</div>')+'<div style="flex:1;min-width:0"><b>'+esc(c.cardIdentity?.name||'Naam onbekend')+'</b><small>Pokémon: '+esc(speciesNames||'niet gekoppeld')+'</small><small>'+esc(c.set?.name||c.set?.setId)+' · '+esc(c.collectorNumber?.raw)+' · '+language+'</small><small>'+esc(variantText)+'</small><small>'+esc(evidence)+(Number.isFinite(x.fusedScore)?' · bewijsscore '+x.fusedScore.toFixed(1)+(x.contradict?.length?' · tegenstrijdig: '+x.contradict.join(', '):''):' · tekstscore '+x.score.toFixed(2)+visualLabel)+matchedPrintingLabel+'</small></div><button class="btn" onclick="scanChooseCard(\''+esc(c.set?.setId)+'\',\''+esc(c.source?.sourceCardId)+'\',\''+x.language+'\')">Kies</button></div>';
  }).join('')+'</div>');
  return '<div class="panel"><b>Controleer de mogelijke kaarten</b><p class="muted">De tekst- en beeldscores zijn rangschikkingen, geen kanspercentages. Controleer afbeelding, set en drukvariant zelf.</p></div>'+renderGroup(english,'Engelse kandidaten','Visuele vergelijking met TCGdex-referentieafbeeldingen waar beschikbaar.')+renderGroup(japanese,'Japanse kandidaten','Gerangschikt op kaartnaam, Pokédexnummer en kaartnummer. Na bevestiging kan de scanner een lokale visuele referentie opbouwen; Japanse bronafbeeldingen ontbreken grotendeels.');
 }
@@ -158,9 +166,12 @@ async function applyVisualRanking(matches,queryCanvas){
    const visual=visualMatches.get(x.record.recordId);
    return {...x,visualScore:visual?.visualScore,visualSource:visual?.visualSource,visualPrintingIds:visual?.visualPrintingIds||[]};
   });
-  const byVisualThenText=(a,b)=>(b.visualScore??-1)-(a.visualScore??-1)||b.score-a.score;
-  const en=enriched.filter(x=>x.language==='en').sort(byVisualThenText);
-  const ja=enriched.filter(x=>x.language==='ja').sort(byVisualThenText);
+  // Visual similarity cannot tell reprints with identical artwork apart, so it
+  // must not override text evidence (confirmed Pokémon, number). It only
+  // orders candidates whose text evidence is equal.
+  const byTextThenVisual=(a,b)=>b.score-a.score||(b.visualScore??-1)-(a.visualScore??-1);
+  const en=enriched.filter(x=>x.language==='en').sort(byTextThenVisual);
+  const ja=enriched.filter(x=>x.language==='ja').sort(byTextThenVisual);
   return [...en,...ja];
  }catch(error){
   document.getElementById('scanstatus').textContent='Visuele vergelijking niet beschikbaar; tekstmatches blijven zichtbaar.';
@@ -244,7 +255,12 @@ async function scanPhoto(file){
    return;
   }
   window.lastScanVisualCanvas=result.visualCanvas;
-  let scanCandidates=await applyVisualRanking(result.candidates,result.visualCanvas);
+  // Evidence fusion already combined name, number, set total and the offline
+  // visual index. Re-sorting by visual score alone would let a reprint with
+  // identical artwork outrank the card on the photo, so only the legacy
+  // text ranking still goes through applyVisualRanking.
+  window.lastScanResult=result;
+  let scanCandidates=result.rankingMethod==='evidence-fusion'?result.candidates:await applyVisualRanking(result.candidates,result.visualCanvas);
   const ocrSummary=result.results.map(x=>{
    const nameReads=(x.ocr.namePasses||[]).map((p,i)=>'Naam OCR '+(i+1)+': '+(p.text||'[leeg]')+' ('+Math.round(p.confidence??0)+'%)').join(' | ');
    const reads=(x.ocr.numberPasses||[]).map((p,i)=>'Nummer OCR '+(i+1)+': '+(p.text||'[leeg]')+' ('+Math.round(p.confidence??0)+'%)').join(' | ');
@@ -255,7 +271,7 @@ async function scanPhoto(file){
   scanNumberGuess=result.results.find(x=>x.parsedNumber)?.parsedNumber?.number||'';
   scanDexGuess=null;
   const manual='<div class="panel"><b>Gecontroleerde zoekgegevens</b><p class="muted" style="white-space:pre-wrap">'+esc(ocrSummary)+'</p><label>Bevestig de Pokémon</label><select id="scandex"><option value="">Niet bevestigd — kies Pokémon</option>'+NAMES.map((n,i)=>'<option value="'+(i+1)+'">#'+String(i+1).padStart(3,'0')+' '+n+'</option>').join('')+'</select><label>Kaartnummer (optioneel)</label><input id="scannumber" type="text" inputmode="numeric" value="'+esc(scanNumberGuess)+'" placeholder="Bijvoorbeeld 67"><p class="muted">Bij veel oudere Japanse kaarten ontbreekt een gedrukt kaartnummer. De naamherkenning blijft dan bruikbaar.</p><button class="btn green" onclick="runFreeMatch()">Zoek in beide catalogi</button></div>';
-  document.getElementById('scanresult').innerHTML=manual+renderScanCandidateList(scanCandidates);
+  document.getElementById('scanresult').innerHTML=renderIdentification(result.identification)+manual+renderScanCandidateList(scanCandidates);
   document.getElementById('scanstatus').textContent=result.candidates.length+' kandidaten gevonden. Controleer de kaart en drukvariant voordat je registreert.';
  }catch(e){
   document.getElementById('scanstatus').textContent='Scannen mislukt: '+e.message;

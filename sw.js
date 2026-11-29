@@ -1,4 +1,4 @@
-const CACHE = "kanto151-v3-2";
+const CACHE = "kanto151-v3-3";
 
 self.addEventListener("install", event => {
   event.waitUntil(

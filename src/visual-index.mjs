@@ -27,7 +27,7 @@ export class VisualIndex {
     this.byRecordId = new Map(this.entries.map(entry => [entry.recordId, entry]));
   }
 
-  static async load(language, { baseUrl = "./catalog/", fetchImpl = globalThis.fetch } = {}) {
+  static async load(language, { baseUrl = "./catalog/", fetchImpl = (...args) => globalThis.fetch(...args) } = {}) {
     const response = await fetchImpl(baseUrl.replace(/\/?$/, "/") + "visual/" + language + ".json");
     if (!response.ok) throw new Error("Visuele index niet beschikbaar (HTTP " + response.status + ").");
     return new VisualIndex(await response.json());

@@ -43,16 +43,16 @@ test("scanner uses local OpenCV and the bilingual recognition pipeline", () => {
 test("OCR assets are loaded locally and no OCR CDN is used", () => {
   assert.match(ocr, /\.\.\/assets\/tesseract\.min\.js/);
   assert.match(ocr, /\.\.\/assets\/tessdata\//);
-  assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "7", scale: 3/);
-  assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "8", scale: 3/);
-  assert.match(ocr, /bounds: \[0\.78, 0\.94, 0\.98, 0\.98\], mode: "6", scale: 6/);
-  assert.match(ocr, /bounds: \[0\.78, 0\.945, 0\.96, 0\.975\], mode: "11", scale: 6/);
+  // Measured crop tables replace the single-photo-tuned footer crops.
+  assert.match(ocr, /export const ENGLISH_NAME_PASSES/);
+  assert.match(ocr, /export const NUMBER_PASSES/);
+  assert.match(ocr, /tessedit_char_whitelist: attempt\.whitelist \? "0123456789\/\|" : ""/);
+  // English names are read without a whitelist (it forces confidence 0).
+  assert.doesNotMatch(ocr, /ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz/);
   assert.match(ocr, /slash-read-as-one/);
   assert.match(ocr, /zeroConfidenceConsensus = allMeasuredZero && winner\[1\]\.count >= 3/);
-  assert.match(ocr, /mode: "6", scale: 4/);
-  assert.match(ocr, /mode: "11", scale: 4/);
-  assert.match(ocr, /selectNameRead\(namePasses\)/);
   assert.match(ocr, /hasIndependentConsensus = winner\?\.\[1\]\.count >= 2/);
+  assert.match(pipeline, /resolveNameFromReads\(ocr\.namePasses/);
   assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/tesseract/);
 });
 
@@ -132,5 +132,14 @@ test("locally learned visual references can rank Japanese cards on later scans",
 test("personal visual matches retain the matched printing identity", () => {
   assert.match(script, /visualPrintingIds:visual\?\.visualPrintingIds/);
   assert.match(script, /const matchedPrinting=x\.visualPrintingIds/);
-  assert.match(script, /const ja=enriched\.filter\(x=>x\.language==='ja'\)\.sort\(byVisualThenText\)/);
+  assert.match(script, /const ja=enriched\.filter\(x=>x\.language==='ja'\)\.sort\(byTextThenVisual\)/);
+});
+
+test("fused scans keep the evidence-fusion order and show field-level status", () => {
+  assert.match(script, /result\.rankingMethod==='evidence-fusion'\?result\.candidates:await applyVisualRanking/);
+  assert.match(script, /renderIdentification\(result\.identification\)/);
+  assert.match(script, /Kaartidentiteit: /);
+  // Legacy visual re-ranking may no longer let visual similarity beat text evidence.
+  assert.match(script, /const byTextThenVisual=\(a,b\)=>b\.score-a\.score\|\|/);
+  assert.doesNotMatch(script, /byVisualThenText/);
 });

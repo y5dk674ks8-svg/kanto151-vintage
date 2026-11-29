@@ -117,9 +117,12 @@ export function rankCatalogCandidates(records, query = {}) {
 }
 
 export class KantoCatalog {
-  constructor({ baseUrl = "./catalog/", fetchImpl = globalThis.fetch, onProgress = null } = {}) {
+  constructor({ baseUrl = "./catalog/", fetchImpl = null, onProgress = null } = {}) {
     this.baseUrl = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
-    this.fetchImpl = fetchImpl;
+    // Never store the native fetch as a method: calling it as
+    // this.fetchImpl(...) makes `this` the catalog, and browsers reject that
+    // with "TypeError: Illegal invocation" (the catalog never loaded).
+    this.fetchImpl = fetchImpl ?? ((...args) => globalThis.fetch(...args));
     this.onProgress = onProgress;
     this.index = null;
     this.loadedSets = new Map();

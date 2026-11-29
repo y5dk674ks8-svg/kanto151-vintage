@@ -87,3 +87,21 @@ test("ranks the photographed Diglett Base Set 47/102 ahead of same-species cards
   assert.equal(ranked[0].record.recordId, "en:base1-47");
   assert.ok(ranked.findIndex(x => x.record.recordId === "en:base1-47") < 30);
 });
+
+test("default fetch is called unbound so browsers do not throw Illegal invocation", async () => {
+  const original = globalThis.fetch;
+  let receiver = "unset";
+  globalThis.fetch = function (url) {
+    receiver = this;
+    // Browsers throw when the native fetch is invoked with a foreign receiver.
+    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+    return Promise.resolve({ ok: true, json: async () => ({ languages: { en: [] } }) });
+  };
+  try {
+    const catalog = new KantoCatalog({ baseUrl: "./catalog/" });
+    await catalog.loadIndex();
+    assert.ok(receiver === undefined || receiver === globalThis);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

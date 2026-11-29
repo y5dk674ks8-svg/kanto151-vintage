@@ -171,3 +171,72 @@ export const CONDITIONS = {
   blur_noise: (image, random) => noise(boxBlur(image, Math.max(2, Math.round(image.width / 160))), 9, random),
   hard: (image, random) => noise(boxBlur(sleeve(residualPerspective(lighting(image, { gain: 0.75, gamma: 1.1, tint: [1.08, 1, 0.85] }), 0.02, random), random, { glare: 0.4 }), Math.max(1, Math.round(image.width / 250))), 7, random)
 };
+
+/**
+ * Places a card scan into a larger "photo": textured background, perspective
+ * (tilted phone), optional sleeve margin and glare. Returns the photo and the
+ * card corners. Used by the browser end-to-end benchmark so that OpenCV card
+ * detection and perspective correction are exercised for real.
+ */
+export function placeOnBackground(card, random, {
+  width = 1500, height = 2000, tilt = 0.08, coverage = 0.62,
+  background = "grey", withSleeve = false, glare = 0
+} = {}) {
+  const out = { width, height, data: new Uint8ClampedArray(width * height * 4) };
+  const bg = {
+    grey: [176, 178, 182], white: [232, 232, 228], dark: [48, 50, 56], wood: [150, 104, 62]
+  }[background] ?? [176, 178, 182];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const o = (y * width + x) * 4;
+      const grain = background === "wood" ? 18 * Math.sin(y / 9 + Math.sin(x / 60) * 3) : 0;
+      const shade = 1 - 0.18 * ((x / width - 0.3) ** 2 + (y / height - 0.4) ** 2);
+      const n = (random() - 0.5) * 10;
+      out.data[o] = (bg[0] + grain) * shade + n; out.data[o + 1] = (bg[1] + grain * 0.7) * shade + n;
+      out.data[o + 2] = (bg[2] + grain * 0.4) * shade + n; out.data[o + 3] = 255;
+    }
+  }
+  const cardH = height * coverage, cardW = cardH * 0.716;
+  const cx = width / 2 + (random() - 0.5) * width * 0.1, cy = height / 2 + (random() - 0.5) * height * 0.08;
+  const j = () => (random() * 2 - 1) * tilt;
+  const quad = [
+    [cx - cardW / 2 + j() * cardW, cy - cardH / 2 + j() * cardH],
+    [cx + cardW / 2 + j() * cardW, cy - cardH / 2 + j() * cardH],
+    [cx + cardW / 2 + j() * cardW, cy + cardH / 2 + j() * cardH],
+    [cx - cardW / 2 + j() * cardW, cy + cardH / 2 + j() * cardH]
+  ];
+  const sleeveMargin = withSleeve ? 0.045 : 0;
+  // Map photo pixels -> card pixels (inverse homography over the outer quad).
+  const outer = quad;
+  const H = homography(outer, [[0, 0], [1, 0], [1, 1], [0, 1]]);
+  const minX = Math.max(0, Math.floor(Math.min(...outer.map(p => p[0])))), maxX = Math.min(width - 1, Math.ceil(Math.max(...outer.map(p => p[0]))));
+  const minY = Math.max(0, Math.floor(Math.min(...outer.map(p => p[1])))), maxY = Math.min(height - 1, Math.ceil(Math.max(...outer.map(p => p[1]))));
+  const pixel = new Float32Array(4);
+  const angle = 0.6 + random() * 0.6, offset = (random() - 0.5) * 0.5;
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      const d = H[6] * x + H[7] * y + 1;
+      const u = (H[0] * x + H[1] * y + H[2]) / d, v = (H[3] * x + H[4] * y + H[5]) / d;
+      if (u < 0 || v < 0 || u > 1 || v > 1) continue;
+      const o = (y * width + x) * 4;
+      const cu = (u - sleeveMargin) / (1 - 2 * sleeveMargin), cv = (v - sleeveMargin * 0.75) / (1 - 1.5 * sleeveMargin);
+      if (cu < 0 || cv < 0 || cu > 1 || cv > 1) {
+        // empty sleeve border: background seen through slightly hazy plastic
+        for (let c = 0; c < 3; c++) out.data[o + c] = out.data[o + c] * 0.85 + 34;
+        continue;
+      }
+      sampleBilinear(card, cu * (card.width - 1), cv * (card.height - 1), pixel, 0);
+      for (let c = 0; c < 3; c++) {
+        let value = pixel[c];
+        if (withSleeve) value = value * 0.9 + 20;
+        if (glare) {
+          const t = (u - 0.5) * Math.cos(angle) + (v - 0.5) * Math.sin(angle) - offset;
+          const g = glare * Math.exp(-(t * t) / (2 * 0.07 * 0.07));
+          value = value * (1 - g) + 255 * g;
+        }
+        out.data[o + c] = value;
+      }
+    }
+  }
+  return { image: out, quad };
+}

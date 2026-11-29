@@ -36,7 +36,8 @@ function fakeOcr({ en = {}, ja = {} } = {}) {
       language,
       nameText: spec.name ?? "",
       nameConfidence: spec.name ? 85 : null,
-      namePasses: spec.passes ?? [],
+      // English reads three crops, Japanese one (see ocr-adapter.mjs).
+      namePasses: spec.passes ?? (spec.name ? Array.from({ length: language === "ja" ? 1 : 3 }, () => ({ text: spec.name, confidence: 60 })) : []),
       numberText, numberConfidence, numberPasses: [], numberVotes: [], numberDissent: 0
     };
   };

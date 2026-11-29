@@ -1,5 +1,12 @@
 import { recognizeCardText } from "./ocr-adapter.mjs";
 import { fuseCandidates, decideIdentity, knownPrintedTotals } from "./evidence-fusion.mjs";
+import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
+
+const vocabularyCache = new WeakMap();
+function vocabularyFor(records) {
+  if (!vocabularyCache.has(records)) vocabularyCache.set(records, buildNameVocabulary(records));
+  return vocabularyCache.get(records);
+}
 
 const MAX_VINTAGE_SET_TOTAL = 250;
 
@@ -128,6 +135,15 @@ export async function recognizeCardPhoto({
       detection.numberCanvas ?? detection.canvas,
       { knownTotals: knownTotals.size ? knownTotals : null, numberResult: sharedNumber }
     );
+    // Resolve the name passes against the catalog vocabulary. Only a
+    // multi-pass agreement on one catalog name becomes the name query.
+    const languageRecords = recordsByLanguage.get(currentLanguage);
+    if (languageRecords?.length && Array.isArray(ocr.namePasses)) {
+      const resolution = resolveNameFromReads(ocr.namePasses, vocabularyFor(languageRecords));
+      ocr.rawNameText = ocr.nameText;
+      ocr.nameResolution = resolution;
+      ocr.nameText = resolution.status === "consensus" ? resolution.name : "";
+    }
     sharedNumber ??= {
       text: ocr.numberText, confidence: ocr.numberConfidence, passes: ocr.numberPasses,
       votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError

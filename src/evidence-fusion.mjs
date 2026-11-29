@@ -67,6 +67,14 @@ function bestNameSimilarity(text, record) {
  */
 function nameEvidenceStrings(ocr) {
   const strings = [];
+  if (ocr?.nameResolution) {
+    // Catalog-grounded resolution (name-resolver.mjs): raw OCR text is never
+    // matched directly, so "Evolves from Kadabra" cannot leak in.
+    const resolution = ocr.nameResolution;
+    if (resolution.status === "consensus") strings.push({ text: resolution.name, weight: 1 });
+    else if (resolution.status === "single") strings.push({ text: resolution.name, weight: FUSION_WEIGHTS.nameSingleRead });
+    return strings;
+  }
   if (ocr?.nameText) strings.push({ text: ocr.nameText, weight: 1 });
   else {
     for (const pass of ocr?.namePasses ?? []) {
@@ -138,10 +146,10 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
       score += nameComponent;
       if (nameWeight === 1 && nameSim >= 0.8) support.add("name");
       evidence.push((nameWeight === 1 ? "Naam-OCR" : "Losse naam-OCR-lezing") + " komt overeen (" + Math.round(nameSim * 100) + "%)");
-    } else if (ocr?.nameText && nameStrings[0]?.weight === 1 && bestNameSimilarity(ocr.nameText, record) < 0.5) {
+    } else if (nameStrings[0]?.weight === 1 && bestNameSimilarity(nameStrings[0].text, record) < 0.5) {
       score += FUSION_WEIGHTS.nameContradiction;
       contradict.add("name");
-      evidence.push("Naam-OCR \u201c" + ocr.nameText + "\u201d past niet bij deze kaart");
+      evidence.push("Naam-OCR \u201c" + nameStrings[0].text + "\u201d past niet bij deze kaart");
     }
 
     // ---- collector number + printed total
