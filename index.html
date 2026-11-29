@@ -56,7 +56,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. OpenCV en Engelse/Japanse Tesseract OCR draaien lokaal; kaartgegevens staan in de lokale catalogus. Je foto wordt niet geüpload. Je collectie blijft op je iPhone.</div>
 </section>
 <section id="inventory" class="hidden">
-<div class="sectiontitle">Mijn kaarten</div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
+<div class="sectiontitle">Mijn kaarten</div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option></select></div><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
 </section>
 <section id="settings" class="hidden">
 <div class="sectiontitle">Gegevens & back-up</div>
@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-18';
+const SCANNER_BUILD='2026.11.29-19';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -96,7 +96,48 @@ function ownedIds(){return new Set(state.cards.map(c=>Number(c.dex)).filter(n=>n
 function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
 function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'}</small></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
 function renderDex(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('dexfilter')?.value||'all',own=ownedIds();let ids=NAMES.map((n,i)=>i).filter(i=>(NAMES[i].toLowerCase().includes(q)||String(i+1).includes(q))&&(f==='all'||(f==='owned'?own.has(i+1):!own.has(i+1))));document.getElementById('dex').innerHTML=ids.map(dexCard).join('')||'<p>Geen resultaten.</p>'}
-function renderInventory(){let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>#${String(c.dex).padStart(3,'0')} ${NAMES[c.dex-1]||c.name}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
+// ---- Set overview: owned / missing per set, and a value indication.
+// Prices: TCGdex snapshot of Cardmarket (EUR) stored in the catalog; the
+// 30-day average over all conditions. An indication, not an appraisal.
+const SETVIEW_SETS=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','lc','ecard1','base4','si1','basep'];
+let setViewRecords=null;
+async function loadSetViewRecords(){
+ if(setViewRecords)return setViewRecords;
+ const {KantoCatalog}=await import('./src/catalog-loader.mjs');
+ window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+ setViewRecords=await window.kanto151Catalog.loadLanguage('en');return setViewRecords;
+}
+function printingPrice(record,p){
+ const cm=p?.sourceDetailedVariants?.pricing?.cardmarket;if(!cm)return null;
+ const v=cm.avg30??cm.avg7??cm.avg??cm.trend;if(!Number.isFinite(v)||v<=0)return null;
+ const shared=(record.printings||[]).some(o=>o!==p&&o.sourceDetailedVariants?.pricing?.cardmarket?.idProduct&&o.sourceDetailedVariants.pricing.cardmarket.idProduct===cm.idProduct&&o.variant?.edition!==p.variant?.edition);
+ return {eur:v,shared,updated:cm.updated};
+}
+function ownedEntries(record){return state.cards.filter(c=>(c.lang||'en')==='en'&&c.setId===record.set?.setId&&String(Number(c.cardNo))===String(Number(record.collectorNumber?.raw)))}
+function priceOfOwned(record,c){const p=(record.printings||[]).find(x=>x.printingId===c.printingId)||(record.printings||[]).find(x=>x.variant?.edition!=='1st Edition')||record.printings?.[0];return printingPrice(record,p)}
+const euro=v=>'€ '+v.toFixed(2).replace('.',',');
+async function renderSetView(){
+ const sel=document.getElementById('setview'),box=document.getElementById('setviewbox'),valueEl=document.getElementById('collectionvalue');
+ let records;try{records=await loadSetViewRecords()}catch(e){valueEl.textContent='Catalogus niet beschikbaar: '+e.message;return}
+ if(sel.options.length<=1){const names=new Map(records.map(r=>[r.set.setId,r.set.name]));for(const id of SETVIEW_SETS)if(names.has(id))sel.insertAdjacentHTML('beforeend','<option value="'+id+'">'+esc(names.get(id))+'</option>')}
+ // Collection value over all owned English cards
+ let total=0,priced=0,unpriced=0;const byKey=new Map(records.map(r=>[r.set.setId+'|'+Number(r.collectorNumber?.raw),r]));
+ for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;priced++}else unpriced++}
+ valueEl.innerHTML='Waarde-indicatie verzameling: <b>'+euro(total)+'</b> ('+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'). Cardmarket 30-dagen gemiddelde, alle condities; peildatum catalogus.';
+ const setId=sel.value;
+ if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';return}
+ document.getElementById('inventorylist').style.display='none';box.style.display='';
+ const filter=document.getElementById('setfilter').value;
+ const list=records.filter(r=>r.set.setId===setId).sort((a,b)=>Number(a.collectorNumber?.raw)-Number(b.collectorNumber?.raw));
+ const have=list.filter(r=>ownedEntries(r).length).length;
+ const rows=list.filter(r=>{const o=ownedEntries(r).length>0;return filter==='all'||(filter==='owned'?o:!o)}).map(r=>{
+  const own=ownedEntries(r);
+  const prices=(r.printings||[]).map(p=>{const pr=printingPrice(r,p);return pr?esc(printingLabel(r,p))+': '+euro(pr.eur)+(pr.shared?'*':''):''}).filter(Boolean).join(' · ');
+  return '<div class="cardentry"><div style="width:34px;text-align:center;font-weight:700;color:'+(own.length?'#1d7a3d':'#a33')+'">'+(own.length?'✓':'—')+'</div><div style="flex:1;min-width:0"><b>'+esc(r.collectorNumber?.raw)+' · '+esc(r.cardIdentity?.name)+'</b>'+(own.length?'<small><b>In bezit: '+own.length+'×</b> · '+esc(own.map(c=>c.variant).join(', '))+'</small>':'<small>Mis ik</small>')+(prices?'<small>'+prices+'</small>':'<small>Geen prijsdata</small>')+'</div></div>';
+ }).join('');
+ box.innerHTML='<b>'+esc(list[0]?.set?.name||setId)+'</b><p class="muted">'+have+' van '+list.length+' Kanto-kaarten in bezit. Alleen kaarten van de originele 151 staan in de catalogus. * = prijs geldt voor meerdere drukken (niet apart beschikbaar).</p>'+(rows||'<p class="muted">Geen kaarten in deze selectie.</p>');
+}
+function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>#${String(c.dex).padStart(3,'0')} ${NAMES[c.dex-1]||c.name}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
 function renderAll(){let own=ownedIds(),n=own.size;document.getElementById('count').textContent=n;document.getElementById('owned').textContent=n;document.getElementById('missing').textContent=151-n;document.getElementById('totalcards').textContent=state.cards.length;document.getElementById('pct').textContent=Math.round(n/151*100)+'%';document.getElementById('progress').style.width=(n/151*100)+'%';let miss=NAMES.map((_,i)=>i).filter(i=>!own.has(i+1)).slice(0,8);document.getElementById('missingPreview').innerHTML=miss.map(dexCard).join('')||'<p>Alle 151 verzameld 🎉</p>';let recent=state.cards.slice(-3).reverse();document.getElementById('recent').innerHTML=recent.length?recent.map(c=>`<div style="padding:6px 0;border-bottom:1px solid #eee"><b>${NAMES[c.dex-1]||c.name}</b><div class="muted">${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')}</div></div>`).join(''):'Nog geen kaarten toegevoegd.';renderDex();renderInventory()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function api(url){let r=await fetch(url);if(!r.ok)throw new Error('TCGdex antwoordde met '+r.status);return r.json()}

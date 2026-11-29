@@ -194,3 +194,11 @@ test("batch scan: several photos, one review list, only checked cards are added"
   assert.match(script, /function commitBatch\(\)/);
   assert.match(script, /if\(!row\.include\|\|!rec\)continue;/);
 });
+
+test("collection: per-set owned/missing overview with a Cardmarket value indication", () => {
+  assert.match(html, /id="setview"/);
+  assert.match(html, /<option value="missing">Mis ik<\/option>/);
+  assert.match(script, /async function renderSetView\(\)/);
+  assert.match(script, /cm\.avg30\?\?cm\.avg7\?\?cm\.avg\?\?cm\.trend/);
+  assert.match(script, /prijs geldt voor meerdere drukken/);
+});
