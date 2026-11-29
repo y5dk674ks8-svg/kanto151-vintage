@@ -1,5 +1,5 @@
 {
-  "build": "2026.11.29-13",
+  "build": "2026.11.29-14",
   "date": "2026-11-29",
-  "notes": "Alleen je eigen scan als afbeelding, groter weergegeven."
+  "notes": "Foto zonder gevonden kaart toont de hele foto als thumbnail."
 }

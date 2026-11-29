@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-13';
+const SCANNER_BUILD='2026.11.29-14';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -310,6 +310,8 @@ async function recognizePhotoFile(file){
   const {KantoCatalog}=await import('./src/catalog-loader.mjs');const {recognizeCardPhoto}=await import('./src/recognition-pipeline.mjs');
   window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
   const result=await recognizeCardPhoto({sourceCanvas:canvas,fullResolutionCanvas:full,language:document.getElementById('scanlang')?.value||'auto',catalog:window.kanto151Catalog});
+  // Thumbnail of the whole photo, shown when no card outline was found.
+  result.photoThumb=result.status==='needs-better-photo'?thumbFrom(canvas):'';
   full.width=full.height=canvas.width=canvas.height=0;
   return result;
  }finally{bitmap.close?.()}
@@ -324,7 +326,7 @@ async function batchScan(files){
   const row={name:file.name,thumb:'',status:'error',candidates:[],chosen:0,printingId:null,dex:null,include:false,error:''};
   try{
    const r=await recognizePhotoFile(file);
-   if(r.status==='needs-better-photo'){row.status='nodetect';row.error=r.reason}
+   if(r.status==='needs-better-photo'){row.status='nodetect';row.error=r.reason;row.thumb=r.photoThumb||''}
    else{
     row.thumb=r.visualCanvas?thumbFrom(r.visualCanvas):'';
     const id=r.identification||{};
