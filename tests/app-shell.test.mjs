@@ -188,3 +188,11 @@ test("visible build number matches version.json so testers can see which build t
   assert.match(script, /fetch\('\.\/version\.json',\{cache:'no-store'\}\)/);
   assert.match(script, /function reloadToLatest\(\)/);
 });
+
+test("batch scan: several photos, one review list, only checked cards are added", () => {
+  assert.match(html, /id="uploadbatch" type="file" accept="image\/\*" multiple/);
+  assert.match(script, /async function batchScan\(files\)/);
+  assert.match(script, /row\.include=row\.status==='confirmed'/);
+  assert.match(script, /function commitBatch\(\)/);
+  assert.match(script, /if\(!row\.include\|\|!rec\)continue;/);
+});

@@ -52,7 +52,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <div class="sectiontitle">Kaart scannen</div>
 <div class="panel"><h2>1. Maak een foto</h2><p class="muted">Leg de volledige voorkant recht en scherp vast. OCR leest kaarttekst en kaartnummer uit. Daarna zoeken we lokaal in de Engelse én Japanse vintage catalogus. Jij controleert de match en de drukvariant.</p><label>Kaarttaal op de foto</label><select id="scanlang"><option value="auto">Automatisch (Engels + Japans)</option><option value="en">Engels</option><option value="ja">Japans</option></select>
 <div class="scanpreview" id="preview">📷<br>Kies een foto of maak een foto</div>
-<div class="actions"><label class="btn">Maak foto<input id="camera" type="file" accept="image/*" capture="environment" hidden></label><label class="btn light">Kies bestaande foto<input id="upload" type="file" accept="image/*" hidden></label></div><div id="scanstatus" class="muted">Wacht op foto.</div><div id="scanresult"></div></div>
+<div class="actions"><label class="btn">Maak foto<input id="camera" type="file" accept="image/*" capture="environment" hidden></label><label class="btn light">Kies bestaande foto<input id="upload" type="file" accept="image/*" hidden></label><label class="btn light">Meerdere foto's kiezen<input id="uploadbatch" type="file" accept="image/*" multiple hidden></label></div><div id="scanstatus" class="muted">Wacht op foto.</div><div id="scanresult"></div></div>
 <div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. OpenCV en Engelse/Japanse Tesseract OCR draaien lokaal; kaartgegevens staan in de lokale catalogus. Je foto wordt niet geüpload. Je collectie blijft op je iPhone.</div>
 </section>
 <section id="inventory" class="hidden">
@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-11';
+const SCANNER_BUILD='2026.11.29-12';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -294,6 +294,78 @@ function warmUpScanner(){
  })();
  return scannerWarmUp;
 }
+// ---- Batch scanning: several photos from the library, one card per photo.
+// Each photo goes through the same recognition as a single scan; the user
+// reviews one list and adds the selected cards in one go.
+let batchRows=[];
+function printingLabel(record,p){const v=printingVariantLabel(record,p);return [v.edition,v.finish,v.promoStamp,v.other].filter(Boolean).join(' · ')||'Variant'}
+async function recognizePhotoFile(file){
+ const bitmap=await createImageBitmap(file);
+ try{
+  const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext('2d',{willReadFrequently:true}).drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const full=document.createElement('canvas');full.width=bitmap.width;full.height=bitmap.height;full.getContext('2d').drawImage(bitmap,0,0);
+  const {KantoCatalog}=await import('./src/catalog-loader.mjs');const {recognizeCardPhoto}=await import('./src/recognition-pipeline.mjs');
+  window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+  const result=await recognizeCardPhoto({sourceCanvas:canvas,fullResolutionCanvas:full,language:document.getElementById('scanlang')?.value||'auto',catalog:window.kanto151Catalog});
+  full.width=full.height=canvas.width=canvas.height=0;
+  return result;
+ }finally{bitmap.close?.()}
+}
+function thumbFrom(canvas){try{const t=document.createElement('canvas');t.width=160;t.height=Math.round(160*canvas.height/canvas.width);t.getContext('2d').drawImage(canvas,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}catch(e){return ''}}
+async function batchScan(files){
+ if(!files.length)return;
+ batchRows=[];document.getElementById('preview').innerHTML='';
+ const status=document.getElementById('scanstatus'),out=document.getElementById('scanresult');out.innerHTML='';
+ for(const [i,file] of files.entries()){
+  status.textContent='Kaart '+(i+1)+' van '+files.length+' herkennen…';
+  const row={name:file.name,thumb:'',status:'error',candidates:[],chosen:0,printingId:null,dex:null,include:false,error:''};
+  try{
+   const r=await recognizePhotoFile(file);
+   if(r.status==='needs-better-photo'){row.status='nodetect';row.error=r.reason}
+   else{
+    row.thumb=r.visualCanvas?thumbFrom(r.visualCanvas):'';
+    const id=r.identification||{};
+    row.status=id.status==='confirmed'?'confirmed':r.candidates.length?'uncertain':'none';
+    row.candidates=r.candidates.filter(c=>c.language==='en'||c.language==='ja').slice(0,5).map(c=>c.record);
+    const idx=row.candidates.findIndex(c=>c.recordId===id.candidateRecordId);row.chosen=idx>=0?idx:0;
+    const pr=id.printing||{};row.printingId=pr.printingId||(pr.firstEdition===false?pr.candidates?.[0]:null);
+    row.firstEdition=pr.firstEdition;
+    row.dex=id.pokemon?.dexIds?.length===1?id.pokemon.dexIds[0]:null;
+    row.include=row.status==='confirmed';
+   }
+  }catch(e){row.error=e.message}
+  batchRows.push(row);renderBatch();
+ }
+ status.textContent=files.length+' foto(\'s) verwerkt. Controleer de lijst en voeg de geselecteerde kaarten toe.';
+}
+function batchRecord(row){return row.candidates[row.chosen]||null}
+function renderBatch(){
+ const badge={confirmed:'<b style="color:#1d7a3d">Herkend</b>',uncertain:'<b style="color:#8a5a00">Onzeker — kies zelf</b>',none:'<b style="color:#a33">Niet herkend</b>',nodetect:'<b style="color:#a33">Geen kaart gevonden</b>',error:'<b style="color:#a33">Fout</b>'};
+ const rows=batchRows.map((row,i)=>{
+  const rec=batchRecord(row);
+  const cands=row.status!=='confirmed'&&row.candidates.length?'<select onchange="batchRows['+i+'].chosen=Number(this.value);batchRows['+i+'].printingId=null;renderBatch()">'+row.candidates.map((c,k)=>'<option value="'+k+'"'+(k===row.chosen?' selected':'')+'>'+esc(c.cardIdentity?.name+' · '+(c.set?.name||'')+' · '+(c.collectorNumber?.raw||'–'))+'</option>').join('')+'</select>':'';
+  const prints=rec?'<select onchange="batchRows['+i+'].printingId=this.value">'+(rec.printings||[]).map(p=>'<option value="'+esc(p.printingId)+'"'+(p.printingId===row.printingId?' selected':'')+'>'+esc(printingLabel(rec,p))+'</option>').join('')+'</select>':'';
+  const pNote=row.firstEdition===true?'1st Edition-stempel gezien':row.firstEdition===false?'geen 1st Edition-stempel gezien':'';
+  return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan">':'')+(rec?.images?.lowUrl?'<img src="'+esc(rec.images.lowUrl)+'" alt="" onerror="this.style.display=\'none\'">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
+ }).join('');
+ const count=batchRows.filter(r=>r.status==='confirmed').length;
+ document.getElementById('scanresult').innerHTML='<div class="panel"><b>Meerdere kaarten</b><p class="muted">'+count+' van '+batchRows.length+' automatisch herkend. Controleer per kaart de druk; onzekere kaarten staan uit tot je ze aanvinkt.</p>'+rows+'<div class="actions"><button class="btn green" onclick="commitBatch()">Voeg geselecteerde kaarten toe</button></div></div>';
+}
+function commitBatch(){
+ let added=0;
+ for(const row of batchRows){
+  const rec=batchRecord(row);if(!row.include||!rec)continue;
+  const dex=row.dex&&rec.pokemonDexIds?.includes(row.dex)?row.dex:(rec.pokemonDexIds?.length===1?rec.pokemonDexIds[0]:null);
+  if(!dex)continue;
+  const p=(rec.printings||[]).find(x=>x.printingId===row.printingId)||(rec.printings||[])[0];
+  state.cards.push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),dex,name:rec.cardIdentity?.name,cardName:rec.cardIdentity?.name,cardId:rec.source?.sourceCardId,cardNo:rec.collectorNumber?.raw,setId:rec.set?.setId,setName:rec.set?.name,lang:rec.language||'en',variant:p?printingLabel(rec,p):'',printingId:p?.printingId||null,variantData:p?.variant||null,image:rec.images?.sourceBaseUrl||'',addedAt:new Date().toISOString()});
+  added++;row.include=false;row.added=true;
+ }
+ save();renderBatch();
+ document.getElementById('scanstatus').textContent=added+' kaart(en) toegevoegd aan je verzameling.';
+}
 async function scanPhoto(file){
  if(!file)return;
  photoFile=file;const url=URL.createObjectURL(file);
@@ -361,7 +433,7 @@ async function scanPhoto(file){
 }
 function setManualDex(n){document.getElementById('scandex').value=n}
 function continueScanToCatalog(){let n=Number(document.getElementById('scandex').value);let name=NAMES[n-1];show('catalog');document.getElementById('setquery').value='';document.getElementById('setstatus').textContent='Je bevestigde Pokémon is '+name+'. Kies de juiste taal en vintage set. Filter daarna de kaarten op de Pokémon-naam.';document.getElementById('setquery').focus();}
-document.getElementById('camera').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('upload').addEventListener('change',e=>scanPhoto(e.target.files[0]));
+document.getElementById('camera').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('upload').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('uploadbatch').addEventListener('change',e=>{batchScan([...e.target.files]);e.target.value=''});
 function exportData(){let blob=new Blob([JSON.stringify({app:'Kanto 151 Vintage',version:2,cards:state.cards},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kanto151-backup.json';a.click();URL.revokeObjectURL(a.href)}
 document.getElementById('importfile').addEventListener('change',async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.cards))throw Error();if(confirm('Back-up importeren en huidige collectie vervangen?')){state={cards:x.cards};save();alert('Back-up geïmporteerd.')}}catch{alert('Ongeldig back-upbestand.')}});
 function resetData(){if(confirm('Weet je zeker dat je alle geregistreerde kaarten wilt verwijderen?')){state={cards:[]};save()}}
