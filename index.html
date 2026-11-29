@@ -93,7 +93,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. OpenCV en Engelse/Japanse Tesseract OCR draaien lokaal; kaartgegevens staan in de lokale catalogus. Je foto wordt niet geüpload. Je collectie blijft op je iPhone.</div>
 </section>
 <section id="inventory" class="hidden">
-<div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option></select></div><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
+<div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option><option value="dupes">Dubbelen</option></select></div><input id="invsearch" placeholder="Zoek op naam…" oninput="renderSetView()" style="margin-top:8px"><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
 </section>
 <section id="help" class="hidden">
 <div class="sectiontitle">Hoe werkt het?</div>
@@ -119,7 +119,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-30';
+const SCANNER_BUILD='2026.11.29-31';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -197,6 +197,12 @@ function printingPrice(record,p){
 function ownedEntries(record){return state.cards.filter(c=>(c.lang||'en')==='en'&&c.setId===record.set?.setId&&String(Number(c.cardNo))===String(Number(record.collectorNumber?.raw)))}
 function priceOfOwned(record,c){const p=(record.printings||[]).find(x=>x.printingId===c.printingId)||(record.printings||[]).find(x=>x.variant?.edition!=='1st Edition')||record.printings?.[0];return printingPrice(record,p)}
 const euro=v=>'€ '+v.toFixed(2).replace('.',',');
+async function copySetMissing(){
+ const list=window.lastSetViewMissing||[];const st=document.getElementById('setcopystatus');
+ const set=list[0]?.set?.name||document.getElementById('setview').selectedOptions[0]?.text||'';
+ const text=set+' — nog te zoeken ('+list.length+')\n'+list.map(r=>'#'+r.collectorNumber?.raw+' '+r.cardIdentity?.name+(r.cardIdentity?.category==='Trainer'?' (trainer)':'')).join('\n');
+ try{await navigator.clipboard.writeText(text);st.innerHTML='<b>'+list.length+' kaarten gekopieerd.</b> Tip: plak in Notities, selecteer alles en tik op de checklist-knop voor afvinkbolletjes.'}catch(e){st.textContent='Kopiëren mislukt: '+e.message}
+}
 async function renderSetView(){
  const sel=document.getElementById('setview'),box=document.getElementById('setviewbox'),valueEl=document.getElementById('collectionvalue');
  let records;try{records=await loadSetViewRecords()}catch(e){valueEl.textContent='Catalogus niet beschikbaar: '+e.message;return}
@@ -206,17 +212,28 @@ async function renderSetView(){
  for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;priced++}else unpriced++}
  valueEl.innerHTML='Waarde-indicatie verzameling: <b>'+euro(total)+'</b> ('+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'). Cardmarket 30-dagen gemiddelde, alle condities; peildatum catalogus.';
  const setId=sel.value;
- if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';return}
+ if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';filterInventoryList();return}
  document.getElementById('inventorylist').style.display='none';box.style.display='';
  const filter=document.getElementById('setfilter').value;
  const list=records.filter(r=>r.set.setId===setId).sort((a,b)=>Number(a.collectorNumber?.raw)-Number(b.collectorNumber?.raw));
  const have=list.filter(r=>ownedEntries(r).length).length;
- const rows=list.filter(r=>{const o=ownedEntries(r).length>0;return filter==='all'||(filter==='owned'?o:!o)}).map(r=>{
+ const q=(document.getElementById('invsearch')?.value||'').trim().toLowerCase();
+ const shown=list.filter(r=>{const n=ownedEntries(r).length;const o=n>0;if(q&&!String(r.cardIdentity?.name||'').toLowerCase().includes(q))return false;return filter==='all'||(filter==='owned'?o:filter==='dupes'?n>1:!o)});
+ window.lastSetViewMissing=list.filter(r=>!ownedEntries(r).length);
+ const rows=shown.map(r=>{
   const own=ownedEntries(r);
   const prices=(r.printings||[]).map(p=>{const pr=printingPrice(r,p);return pr?esc(printingLabel(r,p))+': '+euro(pr.eur)+(pr.shared?'*':''):''}).filter(Boolean).join(' · ');
   return '<div class="cardentry"><div style="width:34px;text-align:center;font-weight:700;color:'+(own.length?'#1d7a3d':'#a33')+'">'+(own.length?'✓':'—')+'</div><div style="flex:1;min-width:0"><b>'+esc(r.collectorNumber?.raw)+' · '+esc(r.cardIdentity?.name)+'</b>'+(own.length?'<small><b>In bezit: '+own.length+'×</b> · '+esc(own.map(c=>c.variant).join(', '))+'</small>':'<small>Mis ik</small>')+(prices?'<small>'+prices+'</small>':'<small>Geen prijsdata</small>')+'</div></div>';
  }).join('');
- box.innerHTML='<b>'+esc(list[0]?.set?.name||setId)+'</b><p class="muted">'+have+' van '+list.length+' Kanto-kaarten in bezit. Alleen kaarten van de originele 151 staan in de catalogus. * = prijs geldt voor meerdere drukken (niet apart beschikbaar).</p>'+(rows||'<p class="muted">Geen kaarten in deze selectie.</p>');
+ box.innerHTML='<b>'+esc(list[0]?.set?.name||setId)+'</b><div class="actions"><button class="btn" onclick="copySetMissing()">Kopieer wat ik mis ('+(list.length-have)+')</button></div><div id="setcopystatus" class="muted"></div><p class="muted">'+have+' van '+list.length+' kaarten in bezit (Kanto-Pokémon en trainers; energy telt niet mee). * = prijs geldt voor meerdere drukken (niet apart beschikbaar).</p>'+(rows||'<p class="muted">Geen kaarten in deze selectie.</p>');
+}
+// Search / duplicates filter for the plain card list.
+function filterInventoryList(){
+ const q=(document.getElementById('invsearch')?.value||'').trim().toLowerCase(),f=document.getElementById('setfilter')?.value||'all';
+ const key=c=>(c.setId||'')+'|'+Number(c.cardNo)+'|'+(c.printingId||c.variant||'');
+ const counts=new Map();state.cards.forEach(c=>counts.set(key(c),(counts.get(key(c))||0)+1));
+ const rows=[...document.querySelectorAll('#inventorylist .cardentry')];const cards=state.cards.slice().reverse();
+ rows.forEach((row,i)=>{const c=cards[i];if(!c)return;const text=(c.cardName||c.name||'').toLowerCase()+' '+(c.setName||'').toLowerCase();const dupe=counts.get(key(c))>1;row.style.display=(!q||text.includes(q))&&(f!=='dupes'||dupe)&&f!=='missing'?'':'none'});
 }
 function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>${c.dex?'#'+String(c.dex).padStart(3,'0')+' '+(NAMES[c.dex-1]||c.name):'Trainer · '+esc(c.name||'')}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
 // ---- Home progress per set (Pokémon + Trainers; Energy not in catalog).

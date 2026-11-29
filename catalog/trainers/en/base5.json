@@ -6,14 +6,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-15",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-15",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Here Comes Team Rocket!",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -39,40 +39,151 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-15:unlimited",
+    "printingId": "en:base5-15:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274068,
+      "tcgplayer": 86073
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274068,
+       "avg": 40.27,
+       "low": 5,
+       "trend": 59.19,
+       "avg1": 79,
+       "avg7": 51.52,
+       "avg30": 42.38,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 16.49,
+       "avg1-holo": 17.82,
+       "avg7-holo": 14.96,
+       "avg30-holo": 15.92
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition-holofoil": {
+        "productId": 86073,
+        "lowPrice": 55.55,
+        "midPrice": 67.95,
+        "highPrice": 453.5,
+        "marketPrice": 67.97,
+        "directLowPrice": 55.55
+       },
+       "unlimited-holofoil": {
+        "productId": 86073,
+        "lowPrice": 21.95,
+        "midPrice": 27,
+        "highPrice": 9999,
+        "marketPrice": 26.85,
+        "directLowPrice": 25
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-15"
      }
     ]
    },
    {
-    "printingId": "en:base5-15:1st-edition",
+    "printingId": "en:base5-15:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274068,
+      "tcgplayer": 86073
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274068,
+       "avg": 40.27,
+       "low": 5,
+       "trend": 59.19,
+       "avg1": 79,
+       "avg7": 51.52,
+       "avg30": 42.38,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 16.49,
+       "avg1-holo": 17.82,
+       "avg7-holo": 14.96,
+       "avg30-holo": 15.92
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition-holofoil": {
+        "productId": 86073,
+        "lowPrice": 55.55,
+        "midPrice": 67.95,
+        "highPrice": 453.5,
+        "marketPrice": 67.97,
+        "directLowPrice": 55.55
+       },
+       "unlimited-holofoil": {
+        "productId": 86073,
+        "lowPrice": 21.95,
+        "midPrice": 27,
+        "highPrice": 9999,
+        "marketPrice": 26.85,
+        "directLowPrice": 25
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-15"
      }
     ]
    }
@@ -80,8 +191,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -92,14 +202,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-16",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-16",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Rocket's Sneak Attack",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -125,40 +235,151 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-16:unlimited",
+    "printingId": "en:base5-16:jr7oetx1mqug9",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274069,
+      "tcgplayer": 88791
+     },
+     "variantId": "jr7oetx1mqug9",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274069,
+       "avg": 32.96,
+       "low": 7,
+       "trend": 35.14,
+       "avg1": 24.35,
+       "avg7": 30.71,
+       "avg30": 32,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 13.14,
+       "avg1-holo": 15,
+       "avg7-holo": 13.04,
+       "avg30-holo": 12.75
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition-holofoil": {
+        "productId": 88791,
+        "lowPrice": 28.55,
+        "midPrice": 43,
+        "highPrice": 444.46,
+        "marketPrice": 43.37,
+        "directLowPrice": null
+       },
+       "unlimited-holofoil": {
+        "productId": 88791,
+        "lowPrice": 16.65,
+        "midPrice": 20.8,
+        "highPrice": 218.74,
+        "marketPrice": 23.58,
+        "directLowPrice": 32.4
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-16"
      }
     ]
    },
    {
-    "printingId": "en:base5-16:1st-edition",
+    "printingId": "en:base5-16:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274069,
+      "tcgplayer": 88791
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274069,
+       "avg": 32.96,
+       "low": 7,
+       "trend": 35.14,
+       "avg1": 24.35,
+       "avg7": 30.71,
+       "avg30": 32,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 13.14,
+       "avg1-holo": 15,
+       "avg7-holo": 13.04,
+       "avg30-holo": 12.75
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition-holofoil": {
+        "productId": 88791,
+        "lowPrice": 28.55,
+        "midPrice": 43,
+        "highPrice": 444.46,
+        "marketPrice": 43.37,
+        "directLowPrice": null
+       },
+       "unlimited-holofoil": {
+        "productId": 88791,
+        "lowPrice": 16.65,
+        "midPrice": 20.8,
+        "highPrice": 218.74,
+        "marketPrice": 23.58,
+        "directLowPrice": 32.4
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-16"
      }
     ]
    }
@@ -166,8 +387,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -178,14 +398,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-71",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-71",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Here Comes Team Rocket!",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -211,26 +431,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-71:unlimited",
+    "printingId": "en:base5-71:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274124,
+      "tcgplayer": 86074
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274124,
+       "avg": 19.03,
+       "low": 2.5,
+       "trend": 6.98,
+       "avg1": 20.99,
+       "avg7": 9.81,
+       "avg30": 18.11,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 8.61,
+       "avg1-holo": 3.99,
+       "avg7-holo": 8.94,
+       "avg30-holo": 5.93
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 86074,
+        "lowPrice": 10,
+        "midPrice": 16.85,
+        "highPrice": 196.76,
+        "marketPrice": 18.16,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86074,
+        "lowPrice": 5.5,
+        "midPrice": 9.03,
+        "highPrice": 99.56,
+        "marketPrice": 9.02,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-71"
      }
     ]
    },
    {
-    "printingId": "en:base5-71:1st-edition",
+    "printingId": "en:base5-71:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -238,13 +512,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274068,
+      "tcgplayer": 86074
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274068,
+       "avg": 40.27,
+       "low": 5,
+       "trend": 59.19,
+       "avg1": 79,
+       "avg7": 51.52,
+       "avg30": 42.38,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 16.49,
+       "avg1-holo": 17.82,
+       "avg7-holo": 14.96,
+       "avg30-holo": 15.92
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 86074,
+        "lowPrice": 10,
+        "midPrice": 16.85,
+        "highPrice": 196.76,
+        "marketPrice": 18.16,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86074,
+        "lowPrice": 5.5,
+        "midPrice": 9.03,
+        "highPrice": 99.56,
+        "marketPrice": 9.02,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-71"
      }
     ]
    }
@@ -252,8 +583,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -264,14 +594,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-72",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-72",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Rocket's Sneak Attack",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -297,26 +627,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-72:unlimited",
+    "printingId": "en:base5-72:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274125,
+      "tcgplayer": 88792
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274125,
+       "avg": 12.53,
+       "low": 2.99,
+       "trend": 10.89,
+       "avg1": 11.41,
+       "avg7": 11.68,
+       "avg30": 11.88,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 5.81,
+       "avg1-holo": 4,
+       "avg7-holo": 6.01,
+       "avg30-holo": 3.21
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 88792,
+        "lowPrice": 8.14,
+        "midPrice": 11.99,
+        "highPrice": 184.29,
+        "marketPrice": 11.95,
+        "directLowPrice": 136.7
+       },
+       "unlimited": {
+        "productId": 88792,
+        "lowPrice": 4.3,
+        "midPrice": 8.43,
+        "highPrice": 96.95,
+        "marketPrice": 9.65,
+        "directLowPrice": 8.12
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-72"
      }
     ]
    },
    {
-    "printingId": "en:base5-72:1st-edition",
+    "printingId": "en:base5-72:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -324,13 +708,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274069,
+      "tcgplayer": 88792
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274069,
+       "avg": 32.96,
+       "low": 7,
+       "trend": 35.14,
+       "avg1": 24.35,
+       "avg7": 30.71,
+       "avg30": 32,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 13.14,
+       "avg1-holo": 15,
+       "avg7-holo": 13.04,
+       "avg30-holo": 12.75
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 88792,
+        "lowPrice": 8.14,
+        "midPrice": 11.99,
+        "highPrice": 184.29,
+        "marketPrice": 11.95,
+        "directLowPrice": 136.7
+       },
+       "unlimited": {
+        "productId": 88792,
+        "lowPrice": 4.3,
+        "midPrice": 8.43,
+        "highPrice": 96.95,
+        "marketPrice": 9.65,
+        "directLowPrice": 8.12
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-72"
      }
     ]
    }
@@ -338,8 +779,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -350,14 +790,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-73",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-73",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "The Boss's Way",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -383,26 +823,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-73:unlimited",
+    "printingId": "en:base5-73:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274126,
+      "tcgplayer": 89894
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274126,
+       "avg": 1.69,
+       "low": 0.02,
+       "trend": 1.57,
+       "avg1": 0.67,
+       "avg7": 1.13,
+       "avg30": 1.51,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 2.8,
+       "avg1-holo": 2.8,
+       "avg7-holo": 2.8,
+       "avg30-holo": 2.8
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 89894,
+        "lowPrice": 1,
+        "midPrice": 2.14,
+        "highPrice": 96.95,
+        "marketPrice": 2.49,
+        "directLowPrice": 4.04
+       },
+       "unlimited": {
+        "productId": 89894,
+        "lowPrice": 0.25,
+        "midPrice": 0.89,
+        "highPrice": 96.87,
+        "marketPrice": 0.83,
+        "directLowPrice": 0.25
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-73"
      }
     ]
    },
    {
-    "printingId": "en:base5-73:1st-edition",
+    "printingId": "en:base5-73:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -410,13 +904,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274126,
+      "tcgplayer": 89894
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274126,
+       "avg": 1.69,
+       "low": 0.02,
+       "trend": 1.57,
+       "avg1": 0.67,
+       "avg7": 1.13,
+       "avg30": 1.51,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 2.8,
+       "avg1-holo": 2.8,
+       "avg7-holo": 2.8,
+       "avg30-holo": 2.8
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 89894,
+        "lowPrice": 1,
+        "midPrice": 2.14,
+        "highPrice": 96.95,
+        "marketPrice": 2.49,
+        "directLowPrice": 4.04
+       },
+       "unlimited": {
+        "productId": 89894,
+        "lowPrice": 0.25,
+        "midPrice": 0.89,
+        "highPrice": 96.87,
+        "marketPrice": 0.83,
+        "directLowPrice": 0.25
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-73"
      }
     ]
    }
@@ -424,8 +975,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -436,14 +986,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-74",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-74",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Challenge!",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Kagemaru Himeno",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -469,26 +1019,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-74:unlimited",
+    "printingId": "en:base5-74:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274127,
+      "tcgplayer": 84159
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274127,
+       "avg": 2.79,
+       "low": 0.1,
+       "trend": 2.3,
+       "avg1": 1.1,
+       "avg7": 2.1,
+       "avg30": 2.86,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.17,
+       "avg1-holo": 0.1,
+       "avg7-holo": 0.28,
+       "avg30-holo": 0.28
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 84159,
+        "lowPrice": 2,
+        "midPrice": 5.75,
+        "highPrice": 95.71,
+        "marketPrice": 6.75,
+        "directLowPrice": 13.5
+       },
+       "unlimited": {
+        "productId": 84159,
+        "lowPrice": 0.85,
+        "midPrice": 1.99,
+        "highPrice": 96.95,
+        "marketPrice": 2.57,
+        "directLowPrice": 28.94
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-74"
      }
     ]
    },
    {
-    "printingId": "en:base5-74:1st-edition",
+    "printingId": "en:base5-74:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -496,13 +1100,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274127,
+      "tcgplayer": 84159
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274127,
+       "avg": 2.79,
+       "low": 0.1,
+       "trend": 2.3,
+       "avg1": 1.1,
+       "avg7": 2.1,
+       "avg30": 2.86,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.17,
+       "avg1-holo": 0.1,
+       "avg7-holo": 0.28,
+       "avg30-holo": 0.28
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 84159,
+        "lowPrice": 2,
+        "midPrice": 5.75,
+        "highPrice": 95.71,
+        "marketPrice": 6.75,
+        "directLowPrice": 13.5
+       },
+       "unlimited": {
+        "productId": 84159,
+        "lowPrice": 0.85,
+        "midPrice": 1.99,
+        "highPrice": 96.95,
+        "marketPrice": 2.57,
+        "directLowPrice": 28.94
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-74"
      }
     ]
    }
@@ -510,8 +1171,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -522,14 +1182,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-75",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-75",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Digger",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Sumiyoshi Kizuki",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -555,26 +1215,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-75:unlimited",
+    "printingId": "en:base5-75:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274128,
+      "tcgplayer": 84815
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274128,
+       "avg": 1.61,
+       "low": 0.05,
+       "trend": 0.84,
+       "avg1": 1.37,
+       "avg7": 0.8,
+       "avg30": 1.34,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.15,
+       "avg1-holo": 0.15,
+       "avg7-holo": 0.15,
+       "avg30-holo": 0.15
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 84815,
+        "lowPrice": 0.74,
+        "midPrice": 1.99,
+        "highPrice": 17.7,
+        "marketPrice": 2.48,
+        "directLowPrice": 4.02
+       },
+       "unlimited": {
+        "productId": 84815,
+        "lowPrice": 0.4,
+        "midPrice": 0.99,
+        "highPrice": 6.75,
+        "marketPrice": 1.32,
+        "directLowPrice": 1.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-75"
      }
     ]
    },
    {
-    "printingId": "en:base5-75:1st-edition",
+    "printingId": "en:base5-75:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -582,13 +1296,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274128,
+      "tcgplayer": 84815
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274128,
+       "avg": 1.61,
+       "low": 0.05,
+       "trend": 0.84,
+       "avg1": 1.37,
+       "avg7": 0.8,
+       "avg30": 1.34,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.15,
+       "avg1-holo": 0.15,
+       "avg7-holo": 0.15,
+       "avg30-holo": 0.15
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 84815,
+        "lowPrice": 0.74,
+        "midPrice": 1.99,
+        "highPrice": 17.7,
+        "marketPrice": 2.48,
+        "directLowPrice": 4.02
+       },
+       "unlimited": {
+        "productId": 84815,
+        "lowPrice": 0.4,
+        "midPrice": 0.99,
+        "highPrice": 6.75,
+        "marketPrice": 1.32,
+        "directLowPrice": 1.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-75"
      }
     ]
    }
@@ -596,8 +1367,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -608,14 +1378,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-76",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-76",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Imposter Oak's Revenge",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -641,26 +1411,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-76:unlimited",
+    "printingId": "en:base5-76:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274129,
+      "tcgplayer": 86270
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274129,
+       "avg": 4.29,
+       "low": 0.1,
+       "trend": 3.12,
+       "avg1": 7.25,
+       "avg7": 2.68,
+       "avg30": 4.4,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.83,
+       "avg1-holo": 0.8,
+       "avg7-holo": 0.48,
+       "avg30-holo": 0.48
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 86270,
+        "lowPrice": 3.5,
+        "midPrice": 12.97,
+        "highPrice": 94.65,
+        "marketPrice": 15.06,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86270,
+        "lowPrice": 0.85,
+        "midPrice": 2.69,
+        "highPrice": 83.81,
+        "marketPrice": 4.28,
+        "directLowPrice": 77.95
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-76"
      }
     ]
    },
    {
-    "printingId": "en:base5-76:1st-edition",
+    "printingId": "en:base5-76:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -668,13 +1492,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274129,
+      "tcgplayer": 86270
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274129,
+       "avg": 4.29,
+       "low": 0.1,
+       "trend": 3.12,
+       "avg1": 7.25,
+       "avg7": 2.68,
+       "avg30": 4.4,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.83,
+       "avg1-holo": 0.8,
+       "avg7-holo": 0.48,
+       "avg30-holo": 0.48
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 86270,
+        "lowPrice": 3.5,
+        "midPrice": 12.97,
+        "highPrice": 94.65,
+        "marketPrice": 15.06,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86270,
+        "lowPrice": 0.85,
+        "midPrice": 2.69,
+        "highPrice": 83.81,
+        "marketPrice": 4.28,
+        "directLowPrice": 77.95
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-76"
      }
     ]
    }
@@ -682,8 +1563,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -694,14 +1574,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-77",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-77",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Nightly Garbage Run",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Sumiyoshi Kizuki",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -727,26 +1607,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-77:unlimited",
+    "printingId": "en:base5-77:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274130,
+      "tcgplayer": 87755
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274130,
+       "avg": 1.97,
+       "low": 0.02,
+       "trend": 1.73,
+       "avg1": 2.19,
+       "avg7": 2.28,
+       "avg30": 1.82,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.5,
+       "avg1-holo": 0.5,
+       "avg7-holo": 0.5,
+       "avg30-holo": 0.5
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 87755,
+        "lowPrice": 1.3,
+        "midPrice": 1.98,
+        "highPrice": 31.76,
+        "marketPrice": 2.58,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87755,
+        "lowPrice": 0.8,
+        "midPrice": 1.72,
+        "highPrice": 4321,
+        "marketPrice": 2.03,
+        "directLowPrice": 2.49
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-77"
      }
     ]
    },
    {
-    "printingId": "en:base5-77:1st-edition",
+    "printingId": "en:base5-77:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -754,13 +1688,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274130,
+      "tcgplayer": 87755
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274130,
+       "avg": 1.97,
+       "low": 0.02,
+       "trend": 1.73,
+       "avg1": 2.19,
+       "avg7": 2.28,
+       "avg30": 1.82,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.5,
+       "avg1-holo": 0.5,
+       "avg7-holo": 0.5,
+       "avg30-holo": 0.5
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 87755,
+        "lowPrice": 1.3,
+        "midPrice": 1.98,
+        "highPrice": 31.76,
+        "marketPrice": 2.58,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87755,
+        "lowPrice": 0.8,
+        "midPrice": 1.72,
+        "highPrice": 4321,
+        "marketPrice": 2.03,
+        "directLowPrice": 2.49
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-77"
      }
     ]
    }
@@ -768,8 +1759,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -780,14 +1770,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-78",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-78",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Goop Gas Attack",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Sumiyoshi Kizuki",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -813,26 +1803,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-78:unlimited",
+    "printingId": "en:base5-78:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274131,
+      "tcgplayer": 85841
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274131,
+       "avg": 0.56,
+       "low": 0.02,
+       "trend": 0.37,
+       "avg1": 0.55,
+       "avg7": 0.36,
+       "avg30": 0.5,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 85841,
+        "lowPrice": 0.24,
+        "midPrice": 0.95,
+        "highPrice": 20.25,
+        "marketPrice": 0.92,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85841,
+        "lowPrice": 0.2,
+        "midPrice": 0.48,
+        "highPrice": 5.99,
+        "marketPrice": 0.48,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-78"
      }
     ]
    },
    {
-    "printingId": "en:base5-78:1st-edition",
+    "printingId": "en:base5-78:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -840,13 +1884,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274131,
+      "tcgplayer": 85841
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274131,
+       "avg": 0.56,
+       "low": 0.02,
+       "trend": 0.37,
+       "avg1": 0.55,
+       "avg7": 0.36,
+       "avg30": 0.5,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 85841,
+        "lowPrice": 0.24,
+        "midPrice": 0.95,
+        "highPrice": 20.25,
+        "marketPrice": 0.92,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85841,
+        "lowPrice": 0.2,
+        "midPrice": 0.48,
+        "highPrice": 5.99,
+        "marketPrice": 0.48,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-78"
      }
     ]
    }
@@ -854,8 +1955,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -866,14 +1966,14 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-79",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-79",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Sleep!",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Sumiyoshi Kizuki",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -899,26 +1999,80 @@
   },
   "printings": [
    {
-    "printingId": "en:base5-79:unlimited",
+    "printingId": "en:base5-79:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "cardmarket": 274132,
+      "tcgplayer": 89301
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274132,
+       "avg": 0.84,
+       "low": 0.02,
+       "trend": 0.67,
+       "avg1": 1.67,
+       "avg7": 1.24,
+       "avg30": 0.81,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.2,
+       "avg1-holo": 0.15,
+       "avg7-holo": 0.25,
+       "avg30-holo": 0.25
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 89301,
+        "lowPrice": 0.35,
+        "midPrice": 8.54,
+        "highPrice": 96.72,
+        "marketPrice": 8.63,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89301,
+        "lowPrice": 0.21,
+        "midPrice": 0.65,
+        "highPrice": 19.64,
+        "marketPrice": 0.97,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-79"
      }
     ]
    },
    {
-    "printingId": "en:base5-79:1st-edition",
+    "printingId": "en:base5-79:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -926,13 +2080,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "cardmarket": 274132,
+      "tcgplayer": 89301
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274132,
+       "avg": 0.84,
+       "low": 0.02,
+       "trend": 0.67,
+       "avg1": 1.67,
+       "avg7": 1.24,
+       "avg30": 0.81,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.2,
+       "avg1-holo": 0.15,
+       "avg7-holo": 0.25,
+       "avg30-holo": 0.25
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.044Z",
+       "1st-edition": {
+        "productId": 89301,
+        "lowPrice": 0.35,
+        "midPrice": 8.54,
+        "highPrice": 96.72,
+        "marketPrice": 8.63,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89301,
+        "lowPrice": 0.21,
+        "midPrice": 0.65,
+        "highPrice": 19.64,
+        "marketPrice": 0.97,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/base5-79"
      }
     ]
    }
@@ -940,8 +2151,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  }

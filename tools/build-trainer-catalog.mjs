@@ -33,7 +33,7 @@ async function getJson(url, attempts = 4) {
       last = new Error("HTTP " + response.status);
       if (response.status === 404) break;
     } catch (error) { last = error; }
-    await new Promise(resolve => setTimeout(resolve, 400 * 2 ** i));
+    await new Promise(resolve => setTimeout(resolve, 300 * (i + 1)));
   }
   throw last;
 }
@@ -109,18 +109,41 @@ function derivedRecord(brief, set) {
 const outDir = path.join(root, "catalog/trainers/en");
 fs.mkdirSync(outDir, { recursive: true });
 const summary = [];
+// Vintage sets that print Trainer cards (promo/misc groups have none relevant).
+const TRAINER_SETS = new Set(["base1", "base2", "base3", "base5", "gym1", "gym2", "neo1", "neo2", "neo3", "neo4", "base4", "lc", "ecard1", "si1"]);
 for (const set of index.languages.en) {
-  if (!SAFE_SETS[set.setId]) continue;
+  if (!TRAINER_SETS.has(set.setId)) continue;
   const details = setDetails.get(set.setId);
   if (!details) continue;
   const kanto = new Set(read("catalog/" + set.path).map(r => r.source.sourceCardId));
-  const records = (details.cards ?? [])
-    .filter(card => !kanto.has(card.id) && !isEnergy(card.name ?? ""))
-    .map(card => derivedRecord(card, set))
-    .sort((a, b) => Number(a.collectorNumber.raw) - Number(b.collectorNumber.raw));
+  const others = (details.cards ?? []).filter(card => !kanto.has(card.id) && !isEnergy(card.name ?? ""));
+  // Preferred: TCGdex card API (real category, variants, rarity, prices).
+  let records = [], failures = [], cursor = 0;
+  // Two at a time: the API answers 503 under heavier parallel load.
+  await Promise.all(Array.from({ length: 2 }, async () => {
+    while (cursor < others.length) {
+      const brief = others[cursor++];
+      try {
+        const card = await getJson(`${BASE}/en/cards/${encodeURIComponent(brief.id)}`, 6);
+        if (card?.category === "Trainer") records.push(toRecord(card, set));
+      } catch { failures.push(brief); }
+    }
+  }));
+  // A card whose category is unknown could be a Trainer: never guess. Fall
+  // back to the derived list for safe sets, otherwise skip the whole set.
+  const apiOk = failures.length === 0;
+  if (failures.length) console.log(set.setId, "API failures:", failures.map(f => f.id).join(" "));
+  let mode = "tcgdex-api";
+  if (!apiOk) {
+    // Fallback only where it is safe (sets with Kanto Pokémon only).
+    if (!SAFE_SETS[set.setId]) { console.log(set.setId, "skipped: card API unavailable"); continue; }
+    records = others.map(card => derivedRecord(card, set));
+    mode = "derived";
+  }
+  records.sort((a, b) => Number(a.collectorNumber.raw) - Number(b.collectorNumber.raw) || a.recordId.localeCompare(b.recordId));
   if (!records.length) continue;
   fs.writeFileSync(path.join(outDir, set.setId + ".json"), JSON.stringify(records, null, 1));
-  summary.push({ setId: set.setId, setName: set.setName, recordCount: records.length, path: `trainers/en/${set.setId}.json` });
-  console.log(set.setId, records.length, records.slice(0, 3).map(r => r.cardIdentity.name).join(", "));
+  summary.push({ setId: set.setId, setName: set.setName, recordCount: records.length, mode, path: `trainers/en/${set.setId}.json` });
+  console.log(set.setId, records.length, mode);
 }
-fs.writeFileSync(path.join(root, "catalog/trainers/index.json"), JSON.stringify({ generatedAt: retrievedAt, source: "TCGdex raw set snapshot (catalog/audit/raw/en-set-details.json)", languages: { en: summary } }, null, 1) + "\n");
+fs.writeFileSync(path.join(root, "catalog/trainers/index.json"), JSON.stringify({ generatedAt: retrievedAt, source: "TCGdex card API, raw set snapshot fallback", languages: { en: summary } }, null, 1) + "\n");

@@ -6,14 +6,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-15",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-15",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Brock",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Holo Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -39,40 +39,134 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-15:unlimited",
+    "printingId": "en:gym1-15:jr7oetx1mqug9",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83959
+     },
+     "variantId": "jr7oetx1mqug9",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 83959,
+        "lowPrice": 64.64,
+        "midPrice": 431.99,
+        "highPrice": 812.16,
+        "marketPrice": 107.05,
+        "directLowPrice": 403.99
+       },
+       "unlimited-holofoil": {
+        "productId": 83959,
+        "lowPrice": 29,
+        "midPrice": 49.99,
+        "highPrice": 224.84,
+        "marketPrice": 49.97,
+        "directLowPrice": 99.41
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-15"
      }
     ]
    },
    {
-    "printingId": "en:gym1-15:1st-edition",
+    "printingId": "en:gym1-15:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 83959,
+      "cardmarket": 274151
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274151,
+       "avg": 40.99,
+       "low": 5,
+       "trend": 38.94,
+       "avg1": 18.5,
+       "avg7": 31.49,
+       "avg30": 38.6,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 23.27,
+       "avg1-holo": 29.99,
+       "avg7-holo": 25.93,
+       "avg30-holo": 15.31
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 83959,
+        "lowPrice": 64.64,
+        "midPrice": 431.99,
+        "highPrice": 812.16,
+        "marketPrice": 107.05,
+        "directLowPrice": 403.99
+       },
+       "unlimited-holofoil": {
+        "productId": 83959,
+        "lowPrice": 29,
+        "midPrice": 49.99,
+        "highPrice": 224.84,
+        "marketPrice": 49.97,
+        "directLowPrice": 99.41
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-15"
      }
     ]
    }
@@ -80,8 +174,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -92,14 +185,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-16",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-16",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Erika",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Holo Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -125,40 +218,134 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-16:unlimited",
+    "printingId": "en:gym1-16:jr7oetx1mqug9",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85281
+     },
+     "variantId": "jr7oetx1mqug9",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 85281,
+        "lowPrice": 249.98,
+        "midPrice": 1099.5,
+        "highPrice": 1847.38,
+        "marketPrice": 110.37,
+        "directLowPrice": 1099.5
+       },
+       "unlimited-holofoil": {
+        "productId": 85281,
+        "lowPrice": 28.57,
+        "midPrice": 43.83,
+        "highPrice": 308.38,
+        "marketPrice": 43.15,
+        "directLowPrice": 94.98
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-16"
      }
     ]
    },
    {
-    "printingId": "en:gym1-16:1st-edition",
+    "printingId": "en:gym1-16:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 85281,
+      "cardmarket": 274152
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274152,
+       "avg": 63.89,
+       "low": 15,
+       "trend": 52.18,
+       "avg1": 22,
+       "avg7": 43.14,
+       "avg30": 60.83,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 37.42,
+       "avg1-holo": 54.99,
+       "avg7-holo": 44.56,
+       "avg30-holo": 25.65
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 85281,
+        "lowPrice": 249.98,
+        "midPrice": 1099.5,
+        "highPrice": 1847.38,
+        "marketPrice": 110.37,
+        "directLowPrice": 1099.5
+       },
+       "unlimited-holofoil": {
+        "productId": 85281,
+        "lowPrice": 28.57,
+        "midPrice": 43.83,
+        "highPrice": 308.38,
+        "marketPrice": 43.15,
+        "directLowPrice": 94.98
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-16"
      }
     ]
    }
@@ -166,8 +353,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -178,14 +364,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-17",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-17",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Lt. Surge",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Holo Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -211,40 +397,134 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-17:unlimited",
+    "printingId": "en:gym1-17:jr7oetx1mqug9",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 86848
+     },
+     "variantId": "jr7oetx1mqug9",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 86848,
+        "lowPrice": 70.18,
+        "midPrice": 92,
+        "highPrice": 669.34,
+        "marketPrice": 90.59,
+        "directLowPrice": 669.34
+       },
+       "unlimited-holofoil": {
+        "productId": 86848,
+        "lowPrice": 25.16,
+        "midPrice": 43.49,
+        "highPrice": 527.8,
+        "marketPrice": 43.55,
+        "directLowPrice": 43.52
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-17"
      }
     ]
    },
    {
-    "printingId": "en:gym1-17:1st-edition",
+    "printingId": "en:gym1-17:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 86848,
+      "cardmarket": 274153
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274153,
+       "avg": 47.42,
+       "low": 6,
+       "trend": 36.78,
+       "avg1": 20,
+       "avg7": 26.54,
+       "avg30": 46.7,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 22.68,
+       "avg1-holo": 16.5,
+       "avg7-holo": 24.79,
+       "avg30-holo": 22.13
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 86848,
+        "lowPrice": 70.18,
+        "midPrice": 92,
+        "highPrice": 669.34,
+        "marketPrice": 90.59,
+        "directLowPrice": 669.34
+       },
+       "unlimited-holofoil": {
+        "productId": 86848,
+        "lowPrice": 25.16,
+        "midPrice": 43.49,
+        "highPrice": 527.8,
+        "marketPrice": 43.55,
+        "directLowPrice": 43.52
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-17"
      }
     ]
    }
@@ -252,8 +532,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -264,14 +543,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-18",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-18",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Misty",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Holo Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -297,40 +576,134 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-18:unlimited",
+    "printingId": "en:gym1-18:jr7oetx1mqug9",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87523
+     },
+     "variantId": "jr7oetx1mqug9",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 87523,
+        "lowPrice": 168.99,
+        "midPrice": 234.55,
+        "highPrice": 1695.48,
+        "marketPrice": 212.71,
+        "directLowPrice": 1695.48
+       },
+       "unlimited-holofoil": {
+        "productId": 87523,
+        "lowPrice": 44.04,
+        "midPrice": 68.22,
+        "highPrice": 4313.17,
+        "marketPrice": 68.55,
+        "directLowPrice": 67.72
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-18"
      }
     ]
    },
    {
-    "printingId": "en:gym1-18:1st-edition",
+    "printingId": "en:gym1-18:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87523,
+      "cardmarket": 274154
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274154,
+       "avg": 47.93,
+       "low": 23.95,
+       "trend": 42.08,
+       "avg1": 3,
+       "avg7": 35.01,
+       "avg30": 52.48,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 19.12,
+       "avg1-holo": 19.99,
+       "avg7-holo": 18.65,
+       "avg30-holo": 16.42
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 87523,
+        "lowPrice": 168.99,
+        "midPrice": 234.55,
+        "highPrice": 1695.48,
+        "marketPrice": 212.71,
+        "directLowPrice": 1695.48
+       },
+       "unlimited-holofoil": {
+        "productId": 87523,
+        "lowPrice": 44.04,
+        "midPrice": 68.22,
+        "highPrice": 4313.17,
+        "marketPrice": 68.55,
+        "directLowPrice": 67.72
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-18"
      }
     ]
    }
@@ -338,8 +711,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -350,14 +722,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-19",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-19",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "The Rocket's Trap",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Holo Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -383,40 +755,134 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-19:unlimited",
+    "printingId": "en:gym1-19:jr7oetx1mqug9",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 89897
+     },
+     "variantId": "jr7oetx1mqug9",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 89897,
+        "lowPrice": 41.57,
+        "midPrice": 131.52,
+        "highPrice": 594.54,
+        "marketPrice": 53.89,
+        "directLowPrice": 45.9
+       },
+       "unlimited-holofoil": {
+        "productId": 89897,
+        "lowPrice": 23.71,
+        "midPrice": 28.13,
+        "highPrice": 199.35,
+        "marketPrice": 27.44,
+        "directLowPrice": 27.97
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-19"
      }
     ]
    },
    {
-    "printingId": "en:gym1-19:1st-edition",
+    "printingId": "en:gym1-19:3a83wf50ts0izj268xwv3crwi",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
-     "finish": "normal",
+     "finish": "holo",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": true,
+     "normal": false,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "holo",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 89897,
+      "cardmarket": 274155
+     },
+     "variantId": "3a83wf50ts0izj268xwv3crwi",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274155,
+       "avg": 28.76,
+       "low": 11.5,
+       "trend": 24.39,
+       "avg1": 32,
+       "avg7": 23.82,
+       "avg30": 28.27,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 19.66,
+       "avg1-holo": 11.5,
+       "avg7-holo": 19.42,
+       "avg30-holo": 20.96
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition-holofoil": {
+        "productId": 89897,
+        "lowPrice": 41.57,
+        "midPrice": 131.52,
+        "highPrice": 594.54,
+        "marketPrice": 53.89,
+        "directLowPrice": 45.9
+       },
+       "unlimited-holofoil": {
+        "productId": 89897,
+        "lowPrice": 23.71,
+        "midPrice": 28.13,
+        "highPrice": 199.35,
+        "marketPrice": 27.44,
+        "directLowPrice": 27.97
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-19"
      }
     ]
    }
@@ -424,8 +890,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -436,14 +901,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-97",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-97",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Blaine's Quiz #1",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -469,26 +934,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-97:unlimited",
+    "printingId": "en:gym1-97:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83879
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83879,
+        "lowPrice": 40,
+        "midPrice": 172.48,
+        "highPrice": 327.47,
+        "marketPrice": 29.19,
+        "directLowPrice": 48.98
+       },
+       "unlimited": {
+        "productId": 83879,
+        "lowPrice": 12,
+        "midPrice": 16.48,
+        "highPrice": 95.74,
+        "marketPrice": 17.56,
+        "directLowPrice": 34.97
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-97"
      }
     ]
    },
    {
-    "printingId": "en:gym1-97:1st-edition",
+    "printingId": "en:gym1-97:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -496,13 +998,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 83879,
+      "cardmarket": 274233
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274233,
+       "avg": 17.39,
+       "low": 5,
+       "trend": 17.92,
+       "avg1": 11.25,
+       "avg7": 16.98,
+       "avg30": 18.88,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 3,
+       "avg1-holo": 3,
+       "avg7-holo": 3,
+       "avg30-holo": 3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83879,
+        "lowPrice": 40,
+        "midPrice": 172.48,
+        "highPrice": 327.47,
+        "marketPrice": 29.19,
+        "directLowPrice": 48.98
+       },
+       "unlimited": {
+        "productId": 83879,
+        "lowPrice": 12,
+        "midPrice": 16.48,
+        "highPrice": 95.74,
+        "marketPrice": 17.56,
+        "directLowPrice": 34.97
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-97"
      }
     ]
    }
@@ -510,8 +1069,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -522,14 +1080,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-98",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-98",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Brock",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -555,26 +1113,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-98:unlimited",
+    "printingId": "en:gym1-98:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83960
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83960,
+        "lowPrice": 9,
+        "midPrice": 13,
+        "highPrice": 145.56,
+        "marketPrice": 13.67,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 83960,
+        "lowPrice": 2.7,
+        "midPrice": 5.07,
+        "highPrice": 50.2,
+        "marketPrice": 6.45,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-98"
      }
     ]
    },
    {
-    "printingId": "en:gym1-98:1st-edition",
+    "printingId": "en:gym1-98:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -582,13 +1177,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 83960,
+      "cardmarket": 274151
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274151,
+       "avg": 40.99,
+       "low": 5,
+       "trend": 38.94,
+       "avg1": 18.5,
+       "avg7": 31.49,
+       "avg30": 38.6,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 23.27,
+       "avg1-holo": 29.99,
+       "avg7-holo": 25.93,
+       "avg30-holo": 15.31
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83960,
+        "lowPrice": 9,
+        "midPrice": 13,
+        "highPrice": 145.56,
+        "marketPrice": 13.67,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 83960,
+        "lowPrice": 2.7,
+        "midPrice": 5.07,
+        "highPrice": 50.2,
+        "marketPrice": 6.45,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-98"
      }
     ]
    }
@@ -596,8 +1248,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -608,14 +1259,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-99",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-99",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Charity",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -641,26 +1292,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-99:unlimited",
+    "printingId": "en:gym1-99:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 84182
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 84182,
+        "lowPrice": 10.98,
+        "midPrice": 18.02,
+        "highPrice": 313.11,
+        "marketPrice": 17.08,
+        "directLowPrice": 16.24
+       },
+       "unlimited": {
+        "productId": 84182,
+        "lowPrice": 3.5,
+        "midPrice": 9,
+        "highPrice": 109.59,
+        "marketPrice": 11.34,
+        "directLowPrice": 11.34
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-99"
      }
     ]
    },
    {
-    "printingId": "en:gym1-99:1st-edition",
+    "printingId": "en:gym1-99:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -668,13 +1356,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 84182,
+      "cardmarket": 274235
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274235,
+       "avg": 11.08,
+       "low": 4,
+       "trend": 8.94,
+       "avg1": 8.5,
+       "avg7": 9.47,
+       "avg30": 10.82,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 44.9,
+       "avg1-holo": 44.9,
+       "avg7-holo": 44.9,
+       "avg30-holo": 44.9
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 84182,
+        "lowPrice": 10.98,
+        "midPrice": 18.02,
+        "highPrice": 313.11,
+        "marketPrice": 17.08,
+        "directLowPrice": 16.24
+       },
+       "unlimited": {
+        "productId": 84182,
+        "lowPrice": 3.5,
+        "midPrice": 9,
+        "highPrice": 109.59,
+        "marketPrice": 11.34,
+        "directLowPrice": 11.34
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-99"
      }
     ]
    }
@@ -682,8 +1427,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -694,14 +1438,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-100",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-100",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Erika",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -727,26 +1471,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-100:unlimited",
+    "printingId": "en:gym1-100:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85282
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85282,
+        "lowPrice": 9.98,
+        "midPrice": 16.96,
+        "highPrice": 211.56,
+        "marketPrice": 16.74,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85282,
+        "lowPrice": 2.7,
+        "midPrice": 8.09,
+        "highPrice": 96.95,
+        "marketPrice": 8.52,
+        "directLowPrice": 10.52
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-100"
      }
     ]
    },
    {
-    "printingId": "en:gym1-100:1st-edition",
+    "printingId": "en:gym1-100:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -754,13 +1535,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 85282,
+      "cardmarket": 274152
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274152,
+       "avg": 63.89,
+       "low": 15,
+       "trend": 52.18,
+       "avg1": 22,
+       "avg7": 43.14,
+       "avg30": 60.83,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 37.42,
+       "avg1-holo": 54.99,
+       "avg7-holo": 44.56,
+       "avg30-holo": 25.65
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85282,
+        "lowPrice": 9.98,
+        "midPrice": 16.96,
+        "highPrice": 211.56,
+        "marketPrice": 16.74,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85282,
+        "lowPrice": 2.7,
+        "midPrice": 8.09,
+        "highPrice": 96.95,
+        "marketPrice": 8.52,
+        "directLowPrice": 10.52
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-100"
      }
     ]
    }
@@ -768,8 +1606,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -780,14 +1617,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-101",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-101",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Lt. Surge",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -813,26 +1650,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-101:unlimited",
+    "printingId": "en:gym1-101:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 86849
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 86849,
+        "lowPrice": 8.99,
+        "midPrice": 13,
+        "highPrice": 96.84,
+        "marketPrice": 11.61,
+        "directLowPrice": 95.8
+       },
+       "unlimited": {
+        "productId": 86849,
+        "lowPrice": 1.6,
+        "midPrice": 3.5,
+        "highPrice": 48.1,
+        "marketPrice": 4.9,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-101"
      }
     ]
    },
    {
-    "printingId": "en:gym1-101:1st-edition",
+    "printingId": "en:gym1-101:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -840,13 +1714,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 86849,
+      "cardmarket": 274153
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274153,
+       "avg": 47.42,
+       "low": 6,
+       "trend": 36.78,
+       "avg1": 20,
+       "avg7": 26.54,
+       "avg30": 46.7,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 22.68,
+       "avg1-holo": 16.5,
+       "avg7-holo": 24.79,
+       "avg30-holo": 22.13
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 86849,
+        "lowPrice": 8.99,
+        "midPrice": 13,
+        "highPrice": 96.84,
+        "marketPrice": 11.61,
+        "directLowPrice": 95.8
+       },
+       "unlimited": {
+        "productId": 86849,
+        "lowPrice": 1.6,
+        "midPrice": 3.5,
+        "highPrice": 48.1,
+        "marketPrice": 4.9,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-101"
      }
     ]
    }
@@ -854,8 +1785,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -866,14 +1796,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-102",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Misty",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -899,26 +1829,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-102:unlimited",
+    "printingId": "en:gym1-102:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87524
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87524,
+        "lowPrice": 15.01,
+        "midPrice": 31.29,
+        "highPrice": 399.16,
+        "marketPrice": 29.11,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87524,
+        "lowPrice": 4,
+        "midPrice": 6.01,
+        "highPrice": 79.28,
+        "marketPrice": 6.34,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-102"
      }
     ]
    },
    {
-    "printingId": "en:gym1-102:1st-edition",
+    "printingId": "en:gym1-102:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -926,13 +1893,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87524,
+      "cardmarket": 274154
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.274Z",
+       "unit": "EUR",
+       "idProduct": 274154,
+       "avg": 47.93,
+       "low": 23.95,
+       "trend": 42.08,
+       "avg1": 3,
+       "avg7": 35.01,
+       "avg30": 52.48,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 19.12,
+       "avg1-holo": 19.99,
+       "avg7-holo": 18.65,
+       "avg30-holo": 16.42
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87524,
+        "lowPrice": 15.01,
+        "midPrice": 31.29,
+        "highPrice": 399.16,
+        "marketPrice": 29.11,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87524,
+        "lowPrice": 4,
+        "midPrice": 6.01,
+        "highPrice": 79.28,
+        "marketPrice": 6.34,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-102"
      }
     ]
    }
@@ -940,8 +1964,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -952,14 +1975,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-103",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "No Removal Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -985,26 +2008,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-103:unlimited",
+    "printingId": "en:gym1-103:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87789
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87789,
+        "lowPrice": 8,
+        "midPrice": 9.73,
+        "highPrice": 192.76,
+        "marketPrice": 11.38,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87789,
+        "lowPrice": 6,
+        "midPrice": 8.59,
+        "highPrice": 99.16,
+        "marketPrice": 8.28,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-103"
      }
     ]
    },
    {
-    "printingId": "en:gym1-103:1st-edition",
+    "printingId": "en:gym1-103:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1012,13 +2072,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87789,
+      "cardmarket": 274239
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274239,
+       "avg": 12.88,
+       "low": 6,
+       "trend": 12.22,
+       "avg1": 10.67,
+       "avg7": 11.94,
+       "avg30": 12.63,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 4.66,
+       "avg1-holo": 4.67,
+       "avg7-holo": 3.22,
+       "avg30-holo": 3.22
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87789,
+        "lowPrice": 8,
+        "midPrice": 9.73,
+        "highPrice": 192.76,
+        "marketPrice": 11.38,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87789,
+        "lowPrice": 6,
+        "midPrice": 8.59,
+        "highPrice": 99.16,
+        "marketPrice": 8.28,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-103"
      }
     ]
    }
@@ -1026,8 +2143,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1038,14 +2154,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-104",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "The Rocket's Training Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Rare"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1071,26 +2187,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-104:unlimited",
+    "printingId": "en:gym1-104:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 89896
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 89896,
+        "lowPrice": 14.1,
+        "midPrice": 35.69,
+        "highPrice": 229.83,
+        "marketPrice": 19.03,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89896,
+        "lowPrice": 7,
+        "midPrice": 12.92,
+        "highPrice": 96.68,
+        "marketPrice": 12.14,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-104"
      }
     ]
    },
    {
-    "printingId": "en:gym1-104:1st-edition",
+    "printingId": "en:gym1-104:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1098,13 +2251,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 89896,
+      "cardmarket": 274240
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274240,
+       "avg": 14.41,
+       "low": 8.85,
+       "trend": 16.33,
+       "avg1": 22.7,
+       "avg7": 16.29,
+       "avg30": 16.33,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 9,
+       "avg1-holo": 9,
+       "avg7-holo": 5.98,
+       "avg30-holo": 5.98
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 89896,
+        "lowPrice": 14.1,
+        "midPrice": 35.69,
+        "highPrice": 229.83,
+        "marketPrice": 19.03,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89896,
+        "lowPrice": 7,
+        "midPrice": 12.92,
+        "highPrice": 96.68,
+        "marketPrice": 12.14,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-104"
      }
     ]
    }
@@ -1112,8 +2322,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1124,14 +2333,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-105",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Blaine's Last Resort",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1157,26 +2366,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-105:unlimited",
+    "printingId": "en:gym1-105:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83872
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83872,
+        "lowPrice": 1.31,
+        "midPrice": 1.8,
+        "highPrice": 24.76,
+        "marketPrice": 2.07,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 83872,
+        "lowPrice": 0.59,
+        "midPrice": 1.35,
+        "highPrice": 4,
+        "marketPrice": 1.63,
+        "directLowPrice": 1.17
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-105"
      }
     ]
    },
    {
-    "printingId": "en:gym1-105:1st-edition",
+    "printingId": "en:gym1-105:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1184,13 +2430,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 83872,
+      "cardmarket": 274241
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274241,
+       "avg": 2.25,
+       "low": 0.3,
+       "trend": 1.8,
+       "avg1": 1.35,
+       "avg7": 1.29,
+       "avg30": 2.04,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.02,
+       "avg1-holo": 0.35,
+       "avg7-holo": 1.24,
+       "avg30-holo": 1.24
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83872,
+        "lowPrice": 1.31,
+        "midPrice": 1.8,
+        "highPrice": 24.76,
+        "marketPrice": 2.07,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 83872,
+        "lowPrice": 0.59,
+        "midPrice": 1.35,
+        "highPrice": 4,
+        "marketPrice": 1.63,
+        "directLowPrice": 1.17
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-105"
      }
     ]
    }
@@ -1198,8 +2501,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1210,14 +2512,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-106",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-106",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Brock's Training Method",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1243,26 +2545,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-106:unlimited",
+    "printingId": "en:gym1-106:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83985
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83985,
+        "lowPrice": 1.29,
+        "midPrice": 4.36,
+        "highPrice": 39.76,
+        "marketPrice": 4.04,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 83985,
+        "lowPrice": 0.35,
+        "midPrice": 1.02,
+        "highPrice": 6.01,
+        "marketPrice": 1.16,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-106"
      }
     ]
    },
    {
-    "printingId": "en:gym1-106:1st-edition",
+    "printingId": "en:gym1-106:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1270,13 +2609,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 83985,
+      "cardmarket": 274242
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274242,
+       "avg": 1.72,
+       "low": 0.2,
+       "trend": 1.74,
+       "avg1": 2,
+       "avg7": 1.73,
+       "avg30": 1.84,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 3,
+       "avg1-holo": 3,
+       "avg7-holo": 3,
+       "avg30-holo": 3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83985,
+        "lowPrice": 1.29,
+        "midPrice": 4.36,
+        "highPrice": 39.76,
+        "marketPrice": 4.04,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 83985,
+        "lowPrice": 0.35,
+        "midPrice": 1.02,
+        "highPrice": 6.01,
+        "marketPrice": 1.16,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-106"
      }
     ]
    }
@@ -1284,8 +2680,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1296,14 +2691,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-107",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-107",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Celadon City Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1329,26 +2724,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-107:unlimited",
+    "printingId": "en:gym1-107:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 84140
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 84140,
+        "lowPrice": 1.32,
+        "midPrice": 2.21,
+        "highPrice": 27.76,
+        "marketPrice": 2.36,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 84140,
+        "lowPrice": 0.43,
+        "midPrice": 0.87,
+        "highPrice": 96.94,
+        "marketPrice": 1,
+        "directLowPrice": 1.03
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-107"
      }
     ]
    },
    {
-    "printingId": "en:gym1-107:1st-edition",
+    "printingId": "en:gym1-107:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1356,13 +2788,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 84140,
+      "cardmarket": 274243
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274243,
+       "avg": 1.82,
+       "low": 0.15,
+       "trend": 1.36,
+       "avg1": 1.45,
+       "avg7": 1.79,
+       "avg30": 1.8,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 84140,
+        "lowPrice": 1.32,
+        "midPrice": 2.21,
+        "highPrice": 27.76,
+        "marketPrice": 2.36,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 84140,
+        "lowPrice": 0.43,
+        "midPrice": 0.87,
+        "highPrice": 96.94,
+        "marketPrice": 1,
+        "directLowPrice": 1.03
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-107"
      }
     ]
    }
@@ -1370,8 +2859,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1382,14 +2870,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-108",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-108",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Cerulean City Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1415,26 +2903,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-108:unlimited",
+    "printingId": "en:gym1-108:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 84157
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 84157,
+        "lowPrice": 1.06,
+        "midPrice": 2.43,
+        "highPrice": 32.7,
+        "marketPrice": 2.91,
+        "directLowPrice": 32.7
+       },
+       "unlimited": {
+        "productId": 84157,
+        "lowPrice": 0.35,
+        "midPrice": 1.09,
+        "highPrice": 12.38,
+        "marketPrice": 1.47,
+        "directLowPrice": 1.64
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-108"
      }
     ]
    },
    {
-    "printingId": "en:gym1-108:1st-edition",
+    "printingId": "en:gym1-108:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1442,13 +2967,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 84157,
+      "cardmarket": 274244
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274244,
+       "avg": 2.21,
+       "low": 0.12,
+       "trend": 0.99,
+       "avg1": 1.42,
+       "avg7": 2.13,
+       "avg30": 2.1,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 1.9,
+       "avg1-holo": 1.9,
+       "avg7-holo": 1.9,
+       "avg30-holo": 1.9
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 84157,
+        "lowPrice": 1.06,
+        "midPrice": 2.43,
+        "highPrice": 32.7,
+        "marketPrice": 2.91,
+        "directLowPrice": 32.7
+       },
+       "unlimited": {
+        "productId": 84157,
+        "lowPrice": 0.35,
+        "midPrice": 1.09,
+        "highPrice": 12.38,
+        "marketPrice": 1.47,
+        "directLowPrice": 1.64
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-108"
      }
     ]
    }
@@ -1456,8 +3038,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1468,14 +3049,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-109",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-109",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Erika's Maids",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1501,26 +3082,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-109:unlimited",
+    "printingId": "en:gym1-109:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85300
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85300,
+        "lowPrice": 2.97,
+        "midPrice": 6.5,
+        "highPrice": 79.99,
+        "marketPrice": 6.12,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85300,
+        "lowPrice": 1.2,
+        "midPrice": 2.96,
+        "highPrice": 96.95,
+        "marketPrice": 3.24,
+        "directLowPrice": 3
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-109"
      }
     ]
    },
    {
-    "printingId": "en:gym1-109:1st-edition",
+    "printingId": "en:gym1-109:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1528,13 +3146,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 85300,
+      "cardmarket": 274245
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274245,
+       "avg": 2.88,
+       "low": 0.25,
+       "trend": 3.34,
+       "avg1": 3.16,
+       "avg7": 2.93,
+       "avg30": 3.07,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85300,
+        "lowPrice": 2.97,
+        "midPrice": 6.5,
+        "highPrice": 79.99,
+        "marketPrice": 6.12,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85300,
+        "lowPrice": 1.2,
+        "midPrice": 2.96,
+        "highPrice": 96.95,
+        "marketPrice": 3.24,
+        "directLowPrice": 3
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-109"
      }
     ]
    }
@@ -1542,8 +3217,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1554,14 +3228,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-110",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-110",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Erika's Perfume",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1587,26 +3261,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-110:unlimited",
+    "printingId": "en:gym1-110:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85305
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85305,
+        "lowPrice": 2.2,
+        "midPrice": 3.95,
+        "highPrice": 93.59,
+        "marketPrice": 3.68,
+        "directLowPrice": 2.48
+       },
+       "unlimited": {
+        "productId": 85305,
+        "lowPrice": 0.51,
+        "midPrice": 1.31,
+        "highPrice": 4.99,
+        "marketPrice": 1.47,
+        "directLowPrice": 3.76
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-110"
      }
     ]
    },
    {
-    "printingId": "en:gym1-110:1st-edition",
+    "printingId": "en:gym1-110:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1614,13 +3325,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 85305,
+      "cardmarket": 274246
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274246,
+       "avg": 2.1,
+       "low": 0.25,
+       "trend": 2.7,
+       "avg1": 1.7,
+       "avg7": 2.56,
+       "avg30": 2.27,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 3,
+       "avg1-holo": 3,
+       "avg7-holo": 3,
+       "avg30-holo": 3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85305,
+        "lowPrice": 2.2,
+        "midPrice": 3.95,
+        "highPrice": 93.59,
+        "marketPrice": 3.68,
+        "directLowPrice": 2.48
+       },
+       "unlimited": {
+        "productId": 85305,
+        "lowPrice": 0.51,
+        "midPrice": 1.31,
+        "highPrice": 4.99,
+        "marketPrice": 1.47,
+        "directLowPrice": 3.76
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-110"
      }
     ]
    }
@@ -1628,8 +3396,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1640,14 +3407,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-111",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-111",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Good Manners",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1673,26 +3440,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-111:unlimited",
+    "printingId": "en:gym1-111:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85839
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85839,
+        "lowPrice": 4.23,
+        "midPrice": 6.95,
+        "highPrice": 97.28,
+        "marketPrice": 7.22,
+        "directLowPrice": 5.36
+       },
+       "unlimited": {
+        "productId": 85839,
+        "lowPrice": 2,
+        "midPrice": 3.87,
+        "highPrice": 32.34,
+        "marketPrice": 4.12,
+        "directLowPrice": 2.55
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-111"
      }
     ]
    },
    {
-    "printingId": "en:gym1-111:1st-edition",
+    "printingId": "en:gym1-111:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1700,13 +3504,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 85839,
+      "cardmarket": 274247
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274247,
+       "avg": 4.57,
+       "low": 1,
+       "trend": 4.51,
+       "avg1": 4,
+       "avg7": 4.86,
+       "avg30": 4.72,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 2.24,
+       "avg1-holo": 2,
+       "avg7-holo": 2.75,
+       "avg30-holo": 2.75
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85839,
+        "lowPrice": 4.23,
+        "midPrice": 6.95,
+        "highPrice": 97.28,
+        "marketPrice": 7.22,
+        "directLowPrice": 5.36
+       },
+       "unlimited": {
+        "productId": 85839,
+        "lowPrice": 2,
+        "midPrice": 3.87,
+        "highPrice": 32.34,
+        "marketPrice": 4.12,
+        "directLowPrice": 2.55
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-111"
      }
     ]
    }
@@ -1714,8 +3575,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1726,14 +3586,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-112",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-112",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Lt. Surge's Treaty",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1759,26 +3619,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-112:unlimited",
+    "printingId": "en:gym1-112:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 86870
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 86870,
+        "lowPrice": 2,
+        "midPrice": 2.88,
+        "highPrice": 9999,
+        "marketPrice": 2.89,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86870,
+        "lowPrice": 0.75,
+        "midPrice": 1.95,
+        "highPrice": 7,
+        "marketPrice": 2.19,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-112"
      }
     ]
    },
    {
-    "printingId": "en:gym1-112:1st-edition",
+    "printingId": "en:gym1-112:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1786,13 +3683,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 86870,
+      "cardmarket": 274248
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274248,
+       "avg": 2.2,
+       "low": 0.5,
+       "trend": 2.07,
+       "avg1": 1.49,
+       "avg7": 1.61,
+       "avg30": 2.33,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 86870,
+        "lowPrice": 2,
+        "midPrice": 2.88,
+        "highPrice": 9999,
+        "marketPrice": 2.89,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 86870,
+        "lowPrice": 0.75,
+        "midPrice": 1.95,
+        "highPrice": 7,
+        "marketPrice": 2.19,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-112"
      }
     ]
    }
@@ -1800,8 +3754,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1812,14 +3765,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-113",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-113",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Minion of Team Rocket",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1845,26 +3798,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-113:unlimited",
+    "printingId": "en:gym1-113:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87480
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87480,
+        "lowPrice": 5.72,
+        "midPrice": 12.3,
+        "highPrice": 106.46,
+        "marketPrice": 8.57,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87480,
+        "lowPrice": 3,
+        "midPrice": 4.63,
+        "highPrice": 96.93,
+        "marketPrice": 4.51,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-113"
      }
     ]
    },
    {
-    "printingId": "en:gym1-113:1st-edition",
+    "printingId": "en:gym1-113:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1872,13 +3862,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87480,
+      "cardmarket": 274249
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274249,
+       "avg": 6.42,
+       "low": 2,
+       "trend": 7.18,
+       "avg1": 6,
+       "avg7": 7.88,
+       "avg30": 6.59,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87480,
+        "lowPrice": 5.72,
+        "midPrice": 12.3,
+        "highPrice": 106.46,
+        "marketPrice": 8.57,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87480,
+        "lowPrice": 3,
+        "midPrice": 4.63,
+        "highPrice": 96.93,
+        "marketPrice": 4.51,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-113"
      }
     ]
    }
@@ -1886,8 +3933,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1898,14 +3944,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-114",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-114",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Misty's Wrath",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -1931,26 +3977,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-114:unlimited",
+    "printingId": "en:gym1-114:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87554
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87554,
+        "lowPrice": 20.43,
+        "midPrice": 36,
+        "highPrice": 174.92,
+        "marketPrice": 33.71,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87554,
+        "lowPrice": 4.5,
+        "midPrice": 6.75,
+        "highPrice": 96.95,
+        "marketPrice": 8.34,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-114"
      }
     ]
    },
    {
-    "printingId": "en:gym1-114:1st-edition",
+    "printingId": "en:gym1-114:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -1958,13 +4041,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87554,
+      "cardmarket": 274250
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.244Z",
+       "unit": "EUR",
+       "idProduct": 274250,
+       "avg": 12.86,
+       "low": 2,
+       "trend": 15.18,
+       "avg1": 23,
+       "avg7": 14.3,
+       "avg30": 13.23,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 3,
+       "avg1-holo": 3,
+       "avg7-holo": 3,
+       "avg30-holo": 3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87554,
+        "lowPrice": 20.43,
+        "midPrice": 36,
+        "highPrice": 174.92,
+        "marketPrice": 33.71,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87554,
+        "lowPrice": 4.5,
+        "midPrice": 6.75,
+        "highPrice": 96.95,
+        "marketPrice": 8.34,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-114"
      }
     ]
    }
@@ -1972,8 +4112,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -1984,14 +4123,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-115",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-115",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Pewter City Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2017,26 +4156,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-115:unlimited",
+    "printingId": "en:gym1-115:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87994
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87994,
+        "lowPrice": 0.73,
+        "midPrice": 2.18,
+        "highPrice": 32.76,
+        "marketPrice": 2.67,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87994,
+        "lowPrice": 0.4,
+        "midPrice": 1,
+        "highPrice": 5,
+        "marketPrice": 1.1,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-115"
      }
     ]
    },
    {
-    "printingId": "en:gym1-115:1st-edition",
+    "printingId": "en:gym1-115:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2044,13 +4220,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87994,
+      "cardmarket": 274251
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274251,
+       "avg": 1.41,
+       "low": 0.25,
+       "trend": 1.39,
+       "avg1": 1.45,
+       "avg7": 1.31,
+       "avg30": 1.48,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 2,
+       "avg1-holo": 2,
+       "avg7-holo": 2,
+       "avg30-holo": 2
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87994,
+        "lowPrice": 0.73,
+        "midPrice": 2.18,
+        "highPrice": 32.76,
+        "marketPrice": 2.67,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87994,
+        "lowPrice": 0.4,
+        "midPrice": 1,
+        "highPrice": 5,
+        "marketPrice": 1.1,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-115"
      }
     ]
    }
@@ -2058,8 +4291,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2070,14 +4302,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-116",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-116",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Recall",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Sumiyoshi Kizuki",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2103,26 +4335,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-116:unlimited",
+    "printingId": "en:gym1-116:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 88650
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 88650,
+        "lowPrice": 12,
+        "midPrice": 54.59,
+        "highPrice": 199.99,
+        "marketPrice": 21.38,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 88650,
+        "lowPrice": 7.22,
+        "midPrice": 10.08,
+        "highPrice": 93.89,
+        "marketPrice": 10.57,
+        "directLowPrice": 34.99
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-116"
      }
     ]
    },
    {
-    "printingId": "en:gym1-116:1st-edition",
+    "printingId": "en:gym1-116:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2130,13 +4399,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 88650,
+      "cardmarket": 274252
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274252,
+       "avg": 12.46,
+       "low": 4.3,
+       "trend": 13.2,
+       "avg1": 10,
+       "avg7": 11.25,
+       "avg30": 11.36,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 88650,
+        "lowPrice": 12,
+        "midPrice": 54.59,
+        "highPrice": 199.99,
+        "marketPrice": 21.38,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 88650,
+        "lowPrice": 7.22,
+        "midPrice": 10.08,
+        "highPrice": 93.89,
+        "marketPrice": 10.57,
+        "directLowPrice": 34.99
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-116"
      }
     ]
    }
@@ -2144,8 +4470,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2156,14 +4481,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-117",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-117",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Sabrina's ESP",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2189,26 +4514,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-117:unlimited",
+    "printingId": "en:gym1-117:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 88869
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 88869,
+        "lowPrice": 9.46,
+        "midPrice": 19,
+        "highPrice": 307.36,
+        "marketPrice": 18.67,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 88869,
+        "lowPrice": 3.44,
+        "midPrice": 5.06,
+        "highPrice": 100,
+        "marketPrice": 5.39,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-117"
      }
     ]
    },
    {
-    "printingId": "en:gym1-117:1st-edition",
+    "printingId": "en:gym1-117:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2216,13 +4578,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 88869,
+      "cardmarket": 274253
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274253,
+       "avg": 3.61,
+       "low": 0.2,
+       "trend": 4.82,
+       "avg1": 2.99,
+       "avg7": 5.74,
+       "avg30": 4.43,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 3,
+       "avg1-holo": 3,
+       "avg7-holo": 3,
+       "avg30-holo": 3
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 88869,
+        "lowPrice": 9.46,
+        "midPrice": 19,
+        "highPrice": 307.36,
+        "marketPrice": 18.67,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 88869,
+        "lowPrice": 3.44,
+        "midPrice": 5.06,
+        "highPrice": 100,
+        "marketPrice": 5.39,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-117"
      }
     ]
    }
@@ -2230,8 +4649,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2242,14 +4660,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-118",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-118",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Secret Mission",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2275,26 +4693,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-118:unlimited",
+    "printingId": "en:gym1-118:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 89035
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 89035,
+        "lowPrice": 1.8,
+        "midPrice": 7.68,
+        "highPrice": 55.96,
+        "marketPrice": 7.06,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89035,
+        "lowPrice": 0.4,
+        "midPrice": 1.05,
+        "highPrice": 16.34,
+        "marketPrice": 1.58,
+        "directLowPrice": 1.74
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-118"
      }
     ]
    },
    {
-    "printingId": "en:gym1-118:1st-edition",
+    "printingId": "en:gym1-118:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2302,13 +4757,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 89035,
+      "cardmarket": 274254
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.325Z",
+       "unit": "EUR",
+       "idProduct": 274254,
+       "avg": 1.91,
+       "low": 0.2,
+       "trend": 2.13,
+       "avg1": 0.66,
+       "avg7": 1.91,
+       "avg30": 2.14,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 89035,
+        "lowPrice": 1.8,
+        "midPrice": 7.68,
+        "highPrice": 55.96,
+        "marketPrice": 7.06,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89035,
+        "lowPrice": 0.4,
+        "midPrice": 1.05,
+        "highPrice": 16.34,
+        "marketPrice": 1.58,
+        "directLowPrice": 1.74
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-118"
      }
     ]
    }
@@ -2316,8 +4828,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2328,14 +4839,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-119",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-119",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Tickling Machine",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Sumiyoshi Kizuki",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2361,26 +4872,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-119:unlimited",
+    "printingId": "en:gym1-119:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 89910
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 89910,
+        "lowPrice": 4.07,
+        "midPrice": 6,
+        "highPrice": 9999,
+        "marketPrice": 5.49,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89910,
+        "lowPrice": 2.75,
+        "midPrice": 4.24,
+        "highPrice": 96.95,
+        "marketPrice": 4.24,
+        "directLowPrice": 3.88
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-119"
      }
     ]
    },
    {
-    "printingId": "en:gym1-119:1st-edition",
+    "printingId": "en:gym1-119:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2388,13 +4936,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 89910,
+      "cardmarket": 274255
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274255,
+       "avg": 5.51,
+       "low": 1.5,
+       "trend": 5.7,
+       "avg1": 4.5,
+       "avg7": 5.09,
+       "avg30": 5.11,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 89910,
+        "lowPrice": 4.07,
+        "midPrice": 6,
+        "highPrice": 9999,
+        "marketPrice": 5.49,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 89910,
+        "lowPrice": 2.75,
+        "midPrice": 4.24,
+        "highPrice": 96.95,
+        "marketPrice": 4.24,
+        "directLowPrice": 3.88
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-119"
      }
     ]
    }
@@ -2402,8 +5007,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2414,14 +5018,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-120",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-120",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Vermilion City Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Uncommon"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2447,26 +5051,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-120:unlimited",
+    "printingId": "en:gym1-120:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 90326
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 90326,
+        "lowPrice": 0.85,
+        "midPrice": 1.65,
+        "highPrice": 25.06,
+        "marketPrice": 2.59,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 90326,
+        "lowPrice": 0.48,
+        "midPrice": 0.99,
+        "highPrice": 9.99,
+        "marketPrice": 0.97,
+        "directLowPrice": 1.2
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-120"
      }
     ]
    },
    {
-    "printingId": "en:gym1-120:1st-edition",
+    "printingId": "en:gym1-120:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2474,13 +5115,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 90326,
+      "cardmarket": 274256
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274256,
+       "avg": 1.2,
+       "low": 0.2,
+       "trend": 1.29,
+       "avg1": 1.53,
+       "avg7": 1.48,
+       "avg30": 1.28,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.5,
+       "avg1-holo": 0.5,
+       "avg7-holo": 0.5,
+       "avg30-holo": 0.5
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 90326,
+        "lowPrice": 0.85,
+        "midPrice": 1.65,
+        "highPrice": 25.06,
+        "marketPrice": 2.59,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 90326,
+        "lowPrice": 0.48,
+        "midPrice": 0.99,
+        "highPrice": 9.99,
+        "marketPrice": 0.97,
+        "directLowPrice": 1.2
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-120"
      }
     ]
    }
@@ -2488,8 +5186,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2500,14 +5197,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-121",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-121",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Blaine's Gamble",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2533,26 +5230,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-121:unlimited",
+    "printingId": "en:gym1-121:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 83867
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83867,
+        "lowPrice": 0.83,
+        "midPrice": 1.48,
+        "highPrice": 49.99,
+        "marketPrice": 1.62,
+        "directLowPrice": 2.01
+       },
+       "unlimited": {
+        "productId": 83867,
+        "lowPrice": 0.15,
+        "midPrice": 0.5,
+        "highPrice": 5,
+        "marketPrice": 0.55,
+        "directLowPrice": 0.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-121"
      }
     ]
    },
    {
-    "printingId": "en:gym1-121:1st-edition",
+    "printingId": "en:gym1-121:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2560,13 +5294,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 83867,
+      "cardmarket": 274257
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274257,
+       "avg": 0.72,
+       "low": 0.1,
+       "trend": 0.57,
+       "avg1": 0.3,
+       "avg7": 0.66,
+       "avg30": 0.79,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 83867,
+        "lowPrice": 0.83,
+        "midPrice": 1.48,
+        "highPrice": 49.99,
+        "marketPrice": 1.62,
+        "directLowPrice": 2.01
+       },
+       "unlimited": {
+        "productId": 83867,
+        "lowPrice": 0.15,
+        "midPrice": 0.5,
+        "highPrice": 5,
+        "marketPrice": 0.55,
+        "directLowPrice": 0.36
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-121"
      }
     ]
    }
@@ -2574,8 +5365,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2586,14 +5376,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-122",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-122",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Energy Flow",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2619,26 +5409,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-122:unlimited",
+    "printingId": "en:gym1-122:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 85213
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85213,
+        "lowPrice": 0.25,
+        "midPrice": 0.87,
+        "highPrice": 96.95,
+        "marketPrice": 1.13,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85213,
+        "lowPrice": 0.19,
+        "midPrice": 0.5,
+        "highPrice": 11.3,
+        "marketPrice": 0.57,
+        "directLowPrice": 0.37
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-122"
      }
     ]
    },
    {
-    "printingId": "en:gym1-122:1st-edition",
+    "printingId": "en:gym1-122:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2646,13 +5473,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 85213,
+      "cardmarket": 274258
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274258,
+       "avg": 0.79,
+       "low": 0.1,
+       "trend": 0.71,
+       "avg1": 1.9,
+       "avg7": 0.57,
+       "avg30": 0.72,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 85213,
+        "lowPrice": 0.25,
+        "midPrice": 0.87,
+        "highPrice": 96.95,
+        "marketPrice": 1.13,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 85213,
+        "lowPrice": 0.19,
+        "midPrice": 0.5,
+        "highPrice": 11.3,
+        "marketPrice": 0.57,
+        "directLowPrice": 0.37
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-122"
      }
     ]
    }
@@ -2660,8 +5544,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2672,14 +5555,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-123",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-123",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Misty's Duel",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2705,26 +5588,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-123:unlimited",
+    "printingId": "en:gym1-123:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87527
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87527,
+        "lowPrice": 2.2,
+        "midPrice": 11.26,
+        "highPrice": 52.76,
+        "marketPrice": 8.19,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87527,
+        "lowPrice": 1.2,
+        "midPrice": 3,
+        "highPrice": 96.95,
+        "marketPrice": 4.56,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-123"
      }
     ]
    },
    {
-    "printingId": "en:gym1-123:1st-edition",
+    "printingId": "en:gym1-123:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2732,13 +5652,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87527,
+      "cardmarket": 274259
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.214Z",
+       "unit": "EUR",
+       "idProduct": 274259,
+       "avg": 2.01,
+       "low": 0.3,
+       "trend": 2.47,
+       "avg1": 2.19,
+       "avg7": 2.12,
+       "avg30": 2.14,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0,
+       "avg1-holo": null,
+       "avg7-holo": null,
+       "avg30-holo": null
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87527,
+        "lowPrice": 2.2,
+        "midPrice": 11.26,
+        "highPrice": 52.76,
+        "marketPrice": 8.19,
+        "directLowPrice": null
+       },
+       "unlimited": {
+        "productId": 87527,
+        "lowPrice": 1.2,
+        "midPrice": 3,
+        "highPrice": 96.95,
+        "marketPrice": 4.56,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-123"
      }
     ]
    }
@@ -2746,8 +5723,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2758,14 +5734,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-124",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-124",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Narrow Gym",
    "category": "Trainer",
-   "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "trainerType": "Stadium",
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2791,26 +5767,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-124:unlimited",
+    "printingId": "en:gym1-124:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 87679
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87679,
+        "lowPrice": 0.79,
+        "midPrice": 1.5,
+        "highPrice": 29.99,
+        "marketPrice": 1.52,
+        "directLowPrice": 1.32
+       },
+       "unlimited": {
+        "productId": 87679,
+        "lowPrice": 0.45,
+        "midPrice": 0.92,
+        "highPrice": 16.18,
+        "marketPrice": 1,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-124"
      }
     ]
    },
    {
-    "printingId": "en:gym1-124:1st-edition",
+    "printingId": "en:gym1-124:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2818,13 +5831,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 87679,
+      "cardmarket": 274260
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274260,
+       "avg": 1.56,
+       "low": 0.28,
+       "trend": 1.47,
+       "avg1": 1,
+       "avg7": 1.28,
+       "avg30": 1.55,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.49,
+       "avg1-holo": 0.49,
+       "avg7-holo": 0.35,
+       "avg30-holo": 0.35
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 87679,
+        "lowPrice": 0.79,
+        "midPrice": 1.5,
+        "highPrice": 29.99,
+        "marketPrice": 1.52,
+        "directLowPrice": 1.32
+       },
+       "unlimited": {
+        "productId": 87679,
+        "lowPrice": 0.45,
+        "midPrice": 0.92,
+        "highPrice": 16.18,
+        "marketPrice": 1,
+        "directLowPrice": null
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-124"
      }
     ]
    }
@@ -2832,8 +5902,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2844,14 +5913,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-125",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-125",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Sabrina's Gaze",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Ken Sugimori",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2877,26 +5946,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-125:unlimited",
+    "printingId": "en:gym1-125:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 88873
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 88873,
+        "lowPrice": 1.96,
+        "midPrice": 4.9,
+        "highPrice": 96.94,
+        "marketPrice": 5,
+        "directLowPrice": 2.58
+       },
+       "unlimited": {
+        "productId": 88873,
+        "lowPrice": 0.39,
+        "midPrice": 1,
+        "highPrice": 24.99,
+        "marketPrice": 1.98,
+        "directLowPrice": 0.77
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-125"
      }
     ]
    },
    {
-    "printingId": "en:gym1-125:1st-edition",
+    "printingId": "en:gym1-125:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2904,13 +6010,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 88873,
+      "cardmarket": 274261
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274261,
+       "avg": 1.21,
+       "low": 0.1,
+       "trend": 0.75,
+       "avg1": 0.95,
+       "avg7": 0.69,
+       "avg30": 1.24,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 28.4,
+       "avg1-holo": 4,
+       "avg7-holo": 21.51,
+       "avg30-holo": 21.51
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 88873,
+        "lowPrice": 1.96,
+        "midPrice": 4.9,
+        "highPrice": 96.94,
+        "marketPrice": 5,
+        "directLowPrice": 2.58
+       },
+       "unlimited": {
+        "productId": 88873,
+        "lowPrice": 0.39,
+        "midPrice": 1,
+        "highPrice": 24.99,
+        "marketPrice": 1.98,
+        "directLowPrice": 0.77
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-125"
      }
     ]
    }
@@ -2918,8 +6081,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  },
@@ -2930,14 +6092,14 @@
    "provider": "TCGdex",
    "sourceCardId": "gym1-126",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-126",
-   "retrievedAt": "2026-11-29T18:50:39.562Z"
+   "retrievedAt": "2026-11-29T20:27:45.823Z"
   },
   "cardIdentity": {
    "name": "Trash Exchange",
    "category": "Trainer",
    "trainerType": null,
-   "illustrator": null,
-   "rarity": null
+   "illustrator": "Keiji Kinebuchi",
+   "rarity": "Common"
   },
   "pokemonDexIds": [],
   "pokemonNames": [],
@@ -2963,26 +6125,63 @@
   },
   "printings": [
    {
-    "printingId": "en:gym1-126:unlimited",
+    "printingId": "en:gym1-126:endfynwn4n10gzq",
     "variant": {
-     "edition": "Unlimited",
+     "edition": null,
      "shadowless": null,
      "finish": "normal",
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "thirdParty": {
+      "tcgplayer": 90029
+     },
+     "variantId": "endfynwn4n10gzq",
+     "pricing": {
+      "cardmarket": null,
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 90029,
+        "lowPrice": 1,
+        "midPrice": 1.7,
+        "highPrice": 19.64,
+        "marketPrice": 2.21,
+        "directLowPrice": 1.18
+       },
+       "unlimited": {
+        "productId": 90029,
+        "lowPrice": 0.2,
+        "midPrice": 0.83,
+        "highPrice": 3.25,
+        "marketPrice": 0.82,
+        "directLowPrice": 0.85
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-126"
      }
     ]
    },
    {
-    "printingId": "en:gym1-126:1st-edition",
+    "printingId": "en:gym1-126:2fnyg4g532wu2uft0spaa3eefrz",
     "variant": {
      "edition": "1st Edition",
      "shadowless": null,
@@ -2990,13 +6189,70 @@
      "promoStamp": null,
      "other": null
     },
-    "sourceVariants": null,
-    "sourceDetailedVariants": null,
-    "verificationStatus": "derived",
+    "sourceVariants": {
+     "firstEdition": true,
+     "holo": false,
+     "normal": true,
+     "reverse": false,
+     "wPromo": false
+    },
+    "sourceDetailedVariants": {
+     "type": "normal",
+     "size": "standard",
+     "stamp": [
+      "1st-edition"
+     ],
+     "thirdParty": {
+      "tcgplayer": 90029,
+      "cardmarket": 274262
+     },
+     "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
+     "pricing": {
+      "cardmarket": {
+       "updated": "2026-11-29T16:33:32.241Z",
+       "unit": "EUR",
+       "idProduct": 274262,
+       "avg": 1.33,
+       "low": 0.15,
+       "trend": 1.24,
+       "avg1": 1,
+       "avg7": 1.07,
+       "avg30": 1.13,
+       "avg-holo": null,
+       "low-holo": null,
+       "trend-holo": 0.95,
+       "avg1-holo": 0.95,
+       "avg7-holo": 0.95,
+       "avg30-holo": 0.95
+      },
+      "tcgplayer": {
+       "unit": "USD",
+       "updated": "2026-11-29T16:33:33.214Z",
+       "1st-edition": {
+        "productId": 90029,
+        "lowPrice": 1,
+        "midPrice": 1.7,
+        "highPrice": 19.64,
+        "marketPrice": 2.21,
+        "directLowPrice": 1.18
+       },
+       "unlimited": {
+        "productId": 90029,
+        "lowPrice": 0.2,
+        "midPrice": 0.83,
+        "highPrice": 3.25,
+        "marketPrice": 0.82,
+        "directLowPrice": 0.85
+       }
+      }
+     }
+    },
+    "verificationStatus": "unverified",
     "evidence": [
      {
-      "kind": "derived",
-      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+      "kind": "source-record",
+      "description": "Imported from TCGdex detailed variant data.",
+      "url": "https://api.tcgdex.net/v2/en/cards/gym1-126"
      }
     ]
    }
@@ -3004,8 +6260,7 @@
   "audit": {
    "recordStatus": "needs-review",
    "issues": [
-    "Trainer record imported from TCGdex; not yet manually verified.",
-    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+    "Trainer record imported from TCGdex; not yet manually verified."
    ]
   }
  }
