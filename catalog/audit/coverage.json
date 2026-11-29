@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-29T18:24:20.503Z",
+  "retrievedAt": "2026-11-29T18:59:28.133Z",
   "source": "TCGdex REST API v2",
   "scope": {
     "languages": [
@@ -813,7 +813,43 @@
     151
   ],
   "missingKantoDexIds": [],
-  "sourceFetchWarnings": [],
+  "sourceFetchWarnings": [
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-40",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-40"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-41",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-41"
+    },
+    {
+      "language": "en",
+      "type": "card-detail-cache-fallback",
+      "setId": "basep",
+      "cardId": "basep-43",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-43"
+    },
+    {
+      "language": "en",
+      "type": "card-detail-cache-fallback",
+      "setId": "basep",
+      "cardId": "basep-44",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-44"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-42",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-42"
+    }
+  ],
   "gapCount": 1197,
   "gapTypes": {
     "missing-image": 919,
@@ -1122,7 +1158,7 @@
       "status": "secondary-seed-unverified"
     }
   ],
-  "sourceFetchWarningCount": 0,
+  "sourceFetchWarningCount": 5,
   "validation": {
     "recordCount": 1794,
     "duplicateSourceVariantEntriesRemoved": 38,
