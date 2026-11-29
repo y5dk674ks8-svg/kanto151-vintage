@@ -227,3 +227,11 @@ not confirmed (margin 0.3 over the non-holo 21/64).
 Language: the catalog has English and Japanese records only. A Dutch print
 is identified as the English card (same set, number and artwork); the
 language field is not detected yet.
+
+## 7. Experiment — set-symbol detection (not shipped)
+
+`src/set-symbol.mjs` classifies the symbol right of the info bar (none for
+Base Set; flower, claw, "2" ball, medal). Held-out scans: 188/194 correct.
+Real iPhone photos: 4/17 (Base Set 0/8, Jungle 4/5, Fossil 0/4); black-ink
+amount overlaps between Base Set and Jungle. Not wired into the scanner.
+Needed: align to the info bar, templates from real photos.
