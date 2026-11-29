@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-29T14:22:39.953Z",
+  "retrievedAt": "2026-11-29T14:25:25.407Z",
   "source": "TCGdex REST API v2",
   "scope": {
     "languages": [
@@ -21,7 +21,7 @@
       "sourceCardsInDateScopeSets": 1426,
       "kantoCardRecords": 882,
       "kantoRecordsMissingImage": 7,
-      "nonKantoPokemonRecordsInDateScopeSets": 283,
+      "nonKantoPokemonRecordsInDateScopeSets": 278,
       "selectedSets": [
         {
           "setId": "miscp",
@@ -813,7 +813,78 @@
     151
   ],
   "missingKantoDexIds": [],
-  "sourceFetchWarnings": [],
+  "sourceFetchWarnings": [
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "neo2",
+      "cardId": "neo2-23",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo2-23"
+    },
+    {
+      "language": "en",
+      "type": "card-detail-cache-fallback",
+      "setId": "neo2",
+      "cardId": "neo2-25",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo2-25"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "neo2",
+      "cardId": "neo2-24",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo2-24"
+    },
+    {
+      "language": "en",
+      "type": "card-detail-cache-fallback",
+      "setId": "neo2",
+      "cardId": "neo2-26",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo2-26"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "neo2",
+      "cardId": "neo2-27",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo2-27"
+    },
+    {
+      "language": "en",
+      "type": "card-detail-cache-fallback",
+      "setId": "bog",
+      "cardId": "bog-1",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/bog-1"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "bog",
+      "cardId": "bog-4",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/bog-4"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "bog",
+      "cardId": "bog-5",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/bog-5"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "bog",
+      "cardId": "bog-3",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/bog-3"
+    },
+    {
+      "language": "en",
+      "type": "card-detail-cache-fallback",
+      "setId": "bog",
+      "cardId": "bog-2",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/bog-2"
+    }
+  ],
   "gapCount": 1197,
   "gapTypes": {
     "missing-image": 919,
@@ -1122,7 +1193,7 @@
       "status": "secondary-seed-unverified"
     }
   ],
-  "sourceFetchWarningCount": 0,
+  "sourceFetchWarningCount": 10,
   "validation": {
     "recordCount": 1794,
     "duplicateSourceVariantEntriesRemoved": 38,
