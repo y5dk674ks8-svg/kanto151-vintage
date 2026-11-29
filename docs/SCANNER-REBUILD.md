@@ -64,7 +64,80 @@ All numbers below were produced in this session by the scripts in
 `tools/benchmark/`. Photos are **generated** from real card scans; they are
 not iPhone photographs. See §4.
 
-MEASUREMENTS_PLACEHOLDER
+### 3.1 End-to-end in the real app (headless Chromium)
+
+`tools/benchmark/e2e-browser.mjs` uploads a generated photo through the
+app's own file input; OpenCV detection, Tesseract OCR (local assets), the
+visual worker and fusion all run as in the browser. 30 English cards
+(including the 5 Diglett-family regression cards) × 5 photo conditions
+(straight, angled ±9 %, penny sleeve + glare, dark background, wood
+background) = 150 scans, language mode *automatic*, seed 3.
+
+"Before" is commit `d5ccb43` with only the `fetch` fix applied (without it
+the old code loads no catalog at all, i.e. 0 %) plus a one-line hook to
+read the result.
+
+| Metric | Before (`d5ccb43` + fetch fix) | After |
+|---|---:|---:|
+| Card detected | 86.7 % | **100 %** |
+| Top-1 exact card | 9.3 % | **96.0 %** |
+| Top-5 | 21.3 % | **100 %** |
+| Recall@30 | 38.7 % | **100 %** |
+| Shown as confirmed | 0 % (no such status) | 83.3 % |
+| Confirmed but wrong (false accept) | – | **0 %** |
+| Shown as uncertain / conflict | – | 16.7 % |
+| English name OCR correct | 6.0 % | **98.0 %** |
+| Footer number correct | 32.7 % | **74.0 %** |
+| Footer number accepted but wrong | 0 % | 1.3 % (2 scans; both surfaced as *conflict*) |
+| Scan time median / p95 (desktop CPU) | 4.5 s / 5.7 s | 3.0 s / 3.9 s |
+| Peak JS heap | 75 MB | 123 MB |
+
+Diglett Base Set 47/102: before — not in the candidate list for the
+straight and sleeve photos (only Japanese Digletts were listed); after —
+top-1 and *confirmed* in all 5 conditions.
+
+All 6 non-top-1 cases after the change are reprints or holo/non-holo pairs
+with identical artwork whose number was not read (Base Set 2 Diglett,
+Legendary Collection Zapdos, Expedition Ninetales): the correct card is at
+rank 1–2 and the status is *uncertain*, which is the intended behaviour.
+
+### 3.2 Visual retrieval + fusion at scale (Node, synthetic conditions)
+
+`tools/benchmark/run-benchmark.mjs`: 300 English cards × 8 conditions
+(clean, dim/warm, bright/cool, uneven light, residual perspective, sleeve
++ glare, blur + noise, all combined) × 5 simulated OCR outcomes = 12 000
+decisions. OCR outcomes are **simulated** here.
+
+| OCR scenario | Top-1 | Top-5 | Recall@30 | Artwork top-1 | Confirmed | False confirm |
+|---|---:|---:|---:|---:|---:|---:|
+| no OCR (visual only) | 87.7 % | 100 % | 100 % | 99.8 % | 0 % | 0 % |
+| name only | 87.8 % | 100 % | 100 % | 100 % | 58.8 % | 0 % |
+| number only | 100 % | 100 % | 100 % | 100 % | 97.6 % | 0 % |
+| name + number | 100 % | 100 % | 100 % | 100 % | 100 % | 0 % |
+| name + WRONG number | 97.2 % | 100 % | 100 % | 99.5 % | 3.3 %¹ | 0 % |
+
+¹ only cards whose set prints no fraction (Black Star promos), where a
+number cannot contradict. 96 % of wrong-number cases are reported as
+*conflict*.
+
+Hardest condition (all degradations combined), visual only: artwork top-1
+98.7 %, top-5 99.7 %, recall@30 100 %.
+
+Timing (Node, desktop CPU, median / p95): descriptors 57 / 97 ms, catalog
+search 45 / 78 ms, fusion 10 / 21 ms; process RSS 194 MB including image
+decoding. The visual index is 1.3 MB (0.95 MB gzip).
+
+### 3.3 OCR crop selection (40 scans, real Tesseract in Chromium)
+
+| | Correct | Wrong | None |
+|---|---:|---:|---:|
+| Old name crop + whitelist + old consensus | 7 | 1 | 32 |
+| New 3 name crops + catalog vocabulary | **40** | 0 | 0 |
+| Old footer logic on old crops | 11 | 0 | 29 |
+| New 6 footer crops + catalog totals | **32** | 0 | 8 |
+
+The 40 tuning scans and the 30 end-to-end cards overlap in the 5
+Diglett-family cards only.
 
 ## 4. Limitations and open work
 

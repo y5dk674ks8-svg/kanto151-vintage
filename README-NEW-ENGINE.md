@@ -76,6 +76,15 @@ All supplemental records remain unverified until checked against physical cards.
 - The original camera photo is not stored by this feature. Personal visual references stay in local IndexedDB; they are not uploaded by this scanner.
 - OCR models and catalog data need to be fetched on first use. The service worker caches same-origin assets and catalog files as they are fetched; later use can work offline once the needed resources are cached. External image references may still need an initial network fetch.
 
+## Scanner rebuild — 2026-11-29
+
+See [docs/SCANNER-REBUILD.md](docs/SCANNER-REBUILD.md): audit, new
+evidence-fusion architecture (offline visual index, catalog-grounded name
+and number OCR, field-level uncertainty) and measurements. Two blocking
+bugs were fixed (catalog never loaded in browsers; yellow-border detector
+never ran). Measured on generated photos of real card scans — not yet on
+real iPhone photos.
+
 ## Remaining work
 
 1. Import and verify City Gym Decks Kanto card records.
