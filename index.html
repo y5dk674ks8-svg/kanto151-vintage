@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-12';
+const SCANNER_BUILD='2026.11.29-13';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -272,8 +272,9 @@ async function applyScanIdentification(result,candidates){
  if(regvariant&&pick&&[...regvariant.options].some(o=>o.value===pick))regvariant.value=pick;
  const printingText=printing.firstEdition===true?'Drukvariant: <b>1st Edition</b> (stempel herkend) — automatisch geselecteerd.':printing.firstEdition===false?(printing.printingId?'Drukvariant: geen 1st Edition-stempel gezien — <b>Unlimited</b> automatisch geselecteerd.'+(printing.misprintAlternatives?.length?' (Een zeldzame misdrukvariant staat ook in de lijst.)':''):'Geen 1st Edition-stempel gezien. Kies zelf of het Unlimited of Shadowless is.'):'Controleer de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited).';
  // Scanned card next to the catalog example, so the user compares both.
- let scanThumb='';try{const src=window.lastScanVisualCanvas;if(src){const t=document.createElement('canvas');t.width=250;t.height=Math.round(250*src.height/src.width);t.getContext('2d').drawImage(src,0,0,t.width,t.height);scanThumb=t.toDataURL('image/jpeg',.8)}}catch(e){}
- const fig=box.querySelector('figure');if(fig&&scanThumb)fig.insertAdjacentHTML('beforebegin','<figure style="float:right;width:125px;margin:0 0 8px 8px"><img src="'+scanThumb+'" style="width:125px;max-height:190px;object-fit:contain" alt="Jouw scan"><figcaption class="muted" style="font-size:11px">Jouw scan</figcaption></figure>');
+ let scanThumb='';try{const src=window.lastScanVisualCanvas;if(src){const t=document.createElement('canvas');t.width=340;t.height=Math.round(340*src.height/src.width);t.getContext('2d').drawImage(src,0,0,t.width,t.height);scanThumb=t.toDataURL('image/jpeg',.8)}}catch(e){}
+ // Only the user's own scan: the catalog image is often a 1st Edition scan and confused testers.
+ const fig=box.querySelector('figure');if(scanThumb){const html='<figure style="float:right;width:170px;margin:0 0 8px 10px"><img src="'+scanThumb+'" style="width:170px;object-fit:contain;border-radius:8px" alt="Jouw scan"><figcaption class="muted" style="font-size:11px">Jouw scan</figcaption></figure>';if(fig)fig.outerHTML=html;else box.querySelector('.panel')?.insertAdjacentHTML('afterbegin',html)}
  box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. '+printingText+' Controleer en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -313,7 +314,7 @@ async function recognizePhotoFile(file){
   return result;
  }finally{bitmap.close?.()}
 }
-function thumbFrom(canvas){try{const t=document.createElement('canvas');t.width=160;t.height=Math.round(160*canvas.height/canvas.width);t.getContext('2d').drawImage(canvas,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}catch(e){return ''}}
+function thumbFrom(canvas){try{const t=document.createElement('canvas');t.width=200;t.height=Math.round(200*canvas.height/canvas.width);t.getContext('2d').drawImage(canvas,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}catch(e){return ''}}
 async function batchScan(files){
  if(!files.length)return;
  batchRows=[];document.getElementById('preview').innerHTML='';
@@ -348,7 +349,7 @@ function renderBatch(){
   const cands=row.status!=='confirmed'&&row.candidates.length?'<select onchange="batchRows['+i+'].chosen=Number(this.value);batchRows['+i+'].printingId=null;renderBatch()">'+row.candidates.map((c,k)=>'<option value="'+k+'"'+(k===row.chosen?' selected':'')+'>'+esc(c.cardIdentity?.name+' · '+(c.set?.name||'')+' · '+(c.collectorNumber?.raw||'–'))+'</option>').join('')+'</select>':'';
   const prints=rec?'<select onchange="batchRows['+i+'].printingId=this.value">'+(rec.printings||[]).map(p=>'<option value="'+esc(p.printingId)+'"'+(p.printingId===row.printingId?' selected':'')+'>'+esc(printingLabel(rec,p))+'</option>').join('')+'</select>':'';
   const pNote=row.firstEdition===true?'1st Edition-stempel gezien':row.firstEdition===false?'geen 1st Edition-stempel gezien':'';
-  return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan">':'')+(rec?.images?.lowUrl?'<img src="'+esc(rec.images.lowUrl)+'" alt="" onerror="this.style.display=\'none\'">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
+  return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan" style="width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
  }).join('');
  const count=batchRows.filter(r=>r.status==='confirmed').length;
  document.getElementById('scanresult').innerHTML='<div class="panel"><b>Meerdere kaarten</b><p class="muted">'+count+' van '+batchRows.length+' automatisch herkend. Controleer per kaart de druk; onzekere kaarten staan uit tot je ze aanvinkt.</p>'+rows+'<div class="actions"><button class="btn green" onclick="commitBatch()">Voeg geselecteerde kaarten toe</button></div></div>';

@@ -171,8 +171,6 @@ test("printings are named explicitly so Unlimited is never shown as bare 'normal
   assert.match(script, /normalizedVariant:printingVariantLabel\(record,p\)/);
   assert.match(script, /Herkende druk: /);
   assert.match(script, /Bestaande drukken: /);
-  // The catalog image is one image per card, not per printing.
-  assert.match(script, /kan een andere druk tonen/);
 });
 
 test("service worker revalidates so a new build is used on the next load", () => {
