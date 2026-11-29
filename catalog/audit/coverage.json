@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-29T16:34:23.770Z",
+  "retrievedAt": "2026-11-29T16:59:16.599Z",
   "source": "TCGdex REST API v2",
   "scope": {
     "languages": [
@@ -813,43 +813,7 @@
     151
   ],
   "missingKantoDexIds": [],
-  "sourceFetchWarnings": [
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "gym2",
-      "cardId": "gym2-18",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/gym2-18"
-    },
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "gym2",
-      "cardId": "gym2-17",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/gym2-17"
-    },
-    {
-      "language": "en",
-      "type": "card-detail-cache-fallback",
-      "setId": "gym2",
-      "cardId": "gym2-16",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/gym2-16"
-    },
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "gym2",
-      "cardId": "gym2-19",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/gym2-19"
-    },
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "gym2",
-      "cardId": "gym2-20",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/gym2-20"
-    }
-  ],
+  "sourceFetchWarnings": [],
   "gapCount": 1197,
   "gapTypes": {
     "missing-image": 919,
@@ -1158,7 +1122,7 @@
       "status": "secondary-seed-unverified"
     }
   ],
-  "sourceFetchWarningCount": 5,
+  "sourceFetchWarningCount": 0,
   "validation": {
     "recordCount": 1794,
     "duplicateSourceVariantEntriesRemoved": 38,
