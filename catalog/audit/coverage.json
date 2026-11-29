@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-29T13:03:36.058Z",
+  "retrievedAt": "2026-11-29T13:34:30.495Z",
   "source": "TCGdex REST API v2",
   "scope": {
     "languages": [
@@ -21,7 +21,7 @@
       "sourceCardsInDateScopeSets": 1426,
       "kantoCardRecords": 882,
       "kantoRecordsMissingImage": 7,
-      "nonKantoPokemonRecordsInDateScopeSets": 279,
+      "nonKantoPokemonRecordsInDateScopeSets": 283,
       "selectedSets": [
         {
           "setId": "miscp",
@@ -813,43 +813,7 @@
     151
   ],
   "missingKantoDexIds": [],
-  "sourceFetchWarnings": [
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "neo3",
-      "cardId": "neo3-11",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo3-11"
-    },
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "neo3",
-      "cardId": "neo3-13",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo3-13"
-    },
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "neo3",
-      "cardId": "neo3-12",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo3-12"
-    },
-    {
-      "language": "en",
-      "type": "card-detail-cache-fallback",
-      "setId": "neo3",
-      "cardId": "neo3-15",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo3-15"
-    },
-    {
-      "language": "en",
-      "type": "card-fetch-failed",
-      "setId": "neo3",
-      "cardId": "neo3-14",
-      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/neo3-14"
-    }
-  ],
+  "sourceFetchWarnings": [],
   "gapCount": 1197,
   "gapTypes": {
     "missing-image": 919,
@@ -1158,7 +1122,7 @@
       "status": "secondary-seed-unverified"
     }
   ],
-  "sourceFetchWarningCount": 5,
+  "sourceFetchWarningCount": 0,
   "validation": {
     "recordCount": 1794,
     "duplicateSourceVariantEntriesRemoved": 38,
