@@ -1,0 +1,3012 @@
+[
+ {
+  "recordId": "en:gym1-15",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-15",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-15",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Brock",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "15",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/15",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/15/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/15/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-15:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-15:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-16",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-16",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-16",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Erika",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "16",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/16",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/16/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/16/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-16:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-16:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-17",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-17",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-17",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Lt. Surge",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "17",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/17",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/17/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/17/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-17:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-17:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-18",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-18",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-18",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Misty",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "18",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/18",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/18/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/18/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-18:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-18:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-19",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-19",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-19",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "The Rocket's Trap",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "19",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/19",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/19/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/19/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-19:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-19:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-97",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-97",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-97",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine's Quiz #1",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "97",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/97",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/97/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/97/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-97:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-97:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-98",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-98",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-98",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Brock",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "98",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/98",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/98/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/98/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-98:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-98:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-99",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-99",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-99",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Charity",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "99",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/99",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/99/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/99/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-99:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-99:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-100",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-100",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-100",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Erika",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "100",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/100",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/100/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/100/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-100:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-100:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-101",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-101",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-101",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Lt. Surge",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "101",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/101",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/101/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/101/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-101:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-101:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-102",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-102",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-102",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Misty",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "102",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/102",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/102/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/102/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-102:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-102:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-103",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-103",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-103",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "No Removal Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "103",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/103",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/103/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/103/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-103:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-103:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-104",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-104",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-104",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "The Rocket's Training Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "104",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/104",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/104/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/104/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-104:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-104:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-105",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-105",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-105",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine's Last Resort",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "105",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/105",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/105/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/105/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-105:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-105:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-106",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-106",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-106",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Brock's Training Method",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "106",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/106",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/106/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/106/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-106:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-106:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-107",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-107",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-107",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Celadon City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "107",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/107",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/107/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/107/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-107:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-107:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-108",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-108",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-108",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Cerulean City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "108",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/108",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/108/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/108/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-108:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-108:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-109",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-109",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-109",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Erika's Maids",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "109",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/109",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/109/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/109/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-109:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-109:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-110",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-110",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-110",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Erika's Perfume",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "110",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/110",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/110/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/110/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-110:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-110:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-111",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-111",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-111",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Good Manners",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "111",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/111",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/111/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/111/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-111:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-111:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-112",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-112",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-112",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Lt. Surge's Treaty",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "112",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/112",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/112/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/112/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-112:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-112:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-113",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-113",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-113",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Minion of Team Rocket",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "113",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/113",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/113/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/113/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-113:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-113:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-114",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-114",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-114",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Misty's Wrath",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "114",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/114",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/114/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/114/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-114:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-114:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-115",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-115",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-115",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pewter City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "115",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/115",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/115/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/115/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-115:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-115:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-116",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-116",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-116",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Recall",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "116",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/116",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/116/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/116/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-116:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-116:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-117",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-117",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-117",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Sabrina's ESP",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "117",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/117",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/117/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/117/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-117:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-117:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-118",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-118",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-118",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Secret Mission",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "118",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/118",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/118/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/118/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-118:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-118:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-119",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-119",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-119",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Tickling Machine",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "119",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/119",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/119/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/119/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-119:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-119:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-120",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-120",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-120",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Vermilion City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "120",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/120",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/120/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/120/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-120:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-120:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-121",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-121",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-121",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine's Gamble",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "121",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/121",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/121/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/121/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-121:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-121:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-122",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-122",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-122",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Energy Flow",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "122",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/122",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/122/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/122/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-122:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-122:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-123",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-123",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-123",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Misty's Duel",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "123",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/123",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/123/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/123/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-123:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-123:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-124",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-124",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-124",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Narrow Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "124",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/124",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/124/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/124/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-124:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-124:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-125",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-125",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-125",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Sabrina's Gaze",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "125",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/125",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/125/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/125/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-125:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-125:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym1-126",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym1-126",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym1-126",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Trash Exchange",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "126",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym1/126",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym1/126/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym1/126/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym1-126:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym1-126:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ }
+]

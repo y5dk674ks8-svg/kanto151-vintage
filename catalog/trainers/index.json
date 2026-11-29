@@ -1,0 +1,56 @@
+{
+ "generatedAt": "2026-11-29T18:50:39.562Z",
+ "source": "TCGdex raw set snapshot (catalog/audit/raw/en-set-details.json)",
+ "languages": {
+  "en": [
+   {
+    "setId": "base1",
+    "setName": "Base Set",
+    "recordCount": 26,
+    "path": "trainers/en/base1.json"
+   },
+   {
+    "setId": "base2",
+    "setName": "Jungle",
+    "recordCount": 1,
+    "path": "trainers/en/base2.json"
+   },
+   {
+    "setId": "base3",
+    "setName": "Fossil",
+    "recordCount": 5,
+    "path": "trainers/en/base3.json"
+   },
+   {
+    "setId": "base4",
+    "setName": "Base Set 2",
+    "recordCount": 23,
+    "path": "trainers/en/base4.json"
+   },
+   {
+    "setId": "base5",
+    "setName": "Team Rocket",
+    "recordCount": 11,
+    "path": "trainers/en/base5.json"
+   },
+   {
+    "setId": "gym1",
+    "setName": "Gym Heroes",
+    "recordCount": 35,
+    "path": "trainers/en/gym1.json"
+   },
+   {
+    "setId": "gym2",
+    "setName": "Gym Challenge",
+    "recordCount": 31,
+    "path": "trainers/en/gym2.json"
+   },
+   {
+    "setId": "lc",
+    "setName": "Legendary Collection",
+    "recordCount": 9,
+    "path": "trainers/en/lc.json"
+   }
+  ]
+ }
+}

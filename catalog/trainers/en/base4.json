@@ -1,0 +1,1543 @@
+[
+ {
+  "recordId": "en:base4-101",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-101",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-101",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Computer Search",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "101",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/101",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/101/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/101/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-101:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-102",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-102",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-102",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Impostor Professor Oak",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "102",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/102",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/102/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/102/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-102:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-103",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-103",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-103",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Item Finder",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "103",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/103",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/103/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/103/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-103:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-104",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-104",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-104",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Lass",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "104",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/104",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/104/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/104/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-104:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-105",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-105",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-105",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pokémon Breeder",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "105",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/105",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/105/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/105/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-105:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-106",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-106",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-106",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pokémon Trader",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "106",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/106",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/106/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/106/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-106:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-107",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-107",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-107",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Scoop Up",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "107",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/107",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/107/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/107/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-107:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-108",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-108",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-108",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Super Energy Removal",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "108",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/108",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/108/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/108/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-108:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-109",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-109",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-109",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Defender",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "109",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/109",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/109/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/109/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-109:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-110",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-110",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-110",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Energy Retrieval",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "110",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/110",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/110/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/110/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-110:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-111",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-111",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-111",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Full Heal",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "111",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/111",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/111/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/111/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-111:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-112",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-112",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-112",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Maintenance",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "112",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/112",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/112/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/112/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-112:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-113",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-113",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-113",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "PlusPower",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "113",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/113",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/113/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/113/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-113:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-114",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-114",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-114",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pokémon Center",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "114",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/114",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/114/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/114/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-114:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-115",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-115",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-115",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pokédex",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "115",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/115",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/115/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/115/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-115:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-116",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-116",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-116",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Professor Oak",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "116",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/116",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/116/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/116/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-116:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-117",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-117",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-117",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Super Potion",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "117",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/117",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/117/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/117/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-117:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-118",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-118",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-118",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Bill",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "118",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/118",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/118/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/118/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-118:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-119",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-119",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-119",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Energy Removal",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "119",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/119",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/119/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/119/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-119:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-120",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-120",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-120",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Gust of Wind",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "120",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/120",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/120/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/120/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-120:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-121",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-121",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-121",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Poké Ball",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "121",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/121",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/121/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/121/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-121:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-122",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-122",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-122",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Potion",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "122",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/122",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/122/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/122/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-122:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base4-123",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base4-123",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base4-123",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Switch",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "123",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base4/123",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base4/123/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base4/123/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base4-123:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ }
+]

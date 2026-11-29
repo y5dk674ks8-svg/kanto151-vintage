@@ -1,0 +1,432 @@
+[
+ {
+  "recordId": "en:base3-58",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base3-58",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-58",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Mr. Fuji",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base3",
+   "name": "Fossil",
+   "releaseDate": "1999-10-10",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "58",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base3/58",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base3/58/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base3/58/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base3-58:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:base3-58:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base3-59",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base3-59",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-59",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Energy Search",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base3",
+   "name": "Fossil",
+   "releaseDate": "1999-10-10",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "59",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base3/59",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base3/59/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base3/59/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base3-59:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:base3-59:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base3-60",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base3-60",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-60",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Gambler",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base3",
+   "name": "Fossil",
+   "releaseDate": "1999-10-10",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "60",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base3/60",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base3/60/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base3/60/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base3-60:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:base3-60:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base3-61",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base3-61",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-61",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Recycle",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base3",
+   "name": "Fossil",
+   "releaseDate": "1999-10-10",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "61",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base3/61",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base3/61/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base3/61/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base3-61:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:base3-61:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:base3-62",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base3-62",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-62",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Mysterious Fossil",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base3",
+   "name": "Fossil",
+   "releaseDate": "1999-10-10",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "62",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base3/62",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base3/62/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base3/62/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base3-62:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:base3-62:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ }
+]

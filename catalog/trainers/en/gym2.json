@@ -1,0 +1,2668 @@
+[
+ {
+  "recordId": "en:gym2-17",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-17",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-17",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "17",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/17",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/17/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/17/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-17:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-17:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-18",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-18",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-18",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Giovanni",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "18",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/18",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/18/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/18/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-18:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-18:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-19",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-19",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-19",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Koga",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "19",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/19",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/19/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/19/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-19:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-19:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-20",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-20",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-20",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Sabrina",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "20",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/20",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/20/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/20/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-20:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-20:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-100",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-100",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-100",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "100",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/100",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/100/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/100/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-100:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-100:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-101",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-101",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-101",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Brock's Protection",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "101",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/101",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/101/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/101/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-101:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-101:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-102",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-102",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-102",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Chaos Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "102",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/102",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/102/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/102/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-102:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-102:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-103",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-103",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-103",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Erika's Kindness",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "103",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/103",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/103/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/103/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-103:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-103:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-104",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-104",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-104",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Giovanni",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "104",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/104",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/104/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/104/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-104:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-104:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-105",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-105",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-105",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Giovanni's Last Resort",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "105",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/105",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/105/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/105/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-105:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-105:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-106",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-106",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-106",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Koga",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "106",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/106",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/106/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/106/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-106:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-106:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-107",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-107",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-107",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Lt. Surge's Secret Plan",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "107",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/107",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/107/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/107/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-107:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-107:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-108",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-108",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-108",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Misty's Wish",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "108",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/108",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/108/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/108/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-108:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-108:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-109",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-109",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-109",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Resistance Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "109",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/109",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/109/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/109/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-109:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-109:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-110",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-110",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-110",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Sabrina",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "110",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/110",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/110/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/110/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-110:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-110:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-111",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-111",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-111",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine's Quiz #2",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "111",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/111",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/111/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/111/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-111:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-111:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-112",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-112",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-112",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Blaine's Quiz #3",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "112",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/112",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/112/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/112/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-112:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-112:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-113",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-113",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-113",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Cinnabar City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "113",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/113",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/113/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/113/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-113:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-113:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-114",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-114",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-114",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Fuchsia City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "114",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/114",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/114/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/114/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-114:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-114:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-115",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-115",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-115",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Koga's Ninja Trick",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "115",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/115",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/115/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/115/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-115:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-115:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-116",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-116",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-116",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Master Ball",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "116",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/116",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/116/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/116/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-116:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-116:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-117",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-117",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-117",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Max Revive",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "117",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/117",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/117/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/117/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-117:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-117:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-118",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-118",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-118",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Misty's Tears",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "118",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/118",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/118/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/118/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-118:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-118:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-119",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-119",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-119",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Rocket's Minefield Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "119",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/119",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/119/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/119/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-119:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-119:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-120",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-120",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-120",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Rocket's Secret Experiment",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "120",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/120",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/120/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/120/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-120:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-120:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-121",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-121",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-121",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Sabrina's Psychic Control",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "121",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/121",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/121/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/121/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-121:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-121:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-122",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-122",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-122",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Saffron City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "122",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/122",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/122/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/122/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-122:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-122:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-123",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-123",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-123",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Viridian City Gym",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "123",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/123",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/123/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/123/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-123:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-123:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-124",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-124",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-124",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Fervor",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "124",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/124",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/124/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/124/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-124:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-124:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-125",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-125",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-125",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Transparent Walls",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "125",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/125",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/125/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/125/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-125:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-125:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:gym2-126",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "gym2-126",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-126",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Warp Point",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "126",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/gym/gym2/126",
+   "lowUrl": "https://assets.tcgdex.net/en/gym/gym2/126/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/gym/gym2/126/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:gym2-126:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:gym2-126:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ }
+]

@@ -1,0 +1,605 @@
+[
+ {
+  "recordId": "en:lc-102",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-102",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-102",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pokémon Breeder",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "102",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/102",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/102/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/102/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-102:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-103",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-103",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-103",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Pokémon Trader",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "103",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/103",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/103/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/103/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-103:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-104",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-104",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-104",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Scoop Up",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "104",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/104",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/104/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/104/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-104:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-105",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-105",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-105",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "The Boss's Way",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "105",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/105",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/105/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/105/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-105:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-106",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-106",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-106",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Challenge!",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "106",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/106",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/106/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/106/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-106:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-107",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-107",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-107",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Energy Retrieval",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "107",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/107",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/107/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/107/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-107:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-108",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-108",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-108",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Bill",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "108",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/108",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/108/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/108/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-108:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-109",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-109",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-109",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Mysterious Fossil",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "109",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/109",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/109/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/109/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-109:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ },
+ {
+  "recordId": "en:lc-110",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "lc-110",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-110",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Potion",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "110",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/lc/lc/110",
+   "lowUrl": "https://assets.tcgdex.net/en/lc/lc/110/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/lc/lc/110/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:lc-110:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ }
+]
