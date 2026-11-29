@@ -105,3 +105,12 @@ test("default fetch is called unbound so browsers do not throw Illegal invocatio
     globalThis.fetch = original;
   }
 });
+
+test("Jungle 'reverse' printings from TCGdex are corrected to Unlimited normal", async () => {
+  const { correctKnownSourceErrors } = await import("../src/catalog-loader.mjs");
+  const fs = await import("node:fs");
+  const records = correctKnownSourceErrors(JSON.parse(fs.readFileSync("catalog/cards/en/base2.json", "utf8")));
+  const rhydon = records.find(r => r.recordId === "en:base2-45");
+  assert.ok(rhydon.printings.every(p => p.variant.finish !== "reverse"));
+  assert.ok(rhydon.printings.some(p => p.variant.edition === "Unlimited" && p.variant.finish === "normal"));
+});

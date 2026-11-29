@@ -116,6 +116,22 @@ export function rankCatalogCandidates(records, query = {}) {
     .sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
 }
 
+// Known source-data errors, corrected at load time (source files untouched).
+// Jungle (base2) was never printed with reverse holos; TCGdex labels the
+// regular Unlimited printing of Jungle 45 and 61 as "reverse".
+const NO_REVERSE_SETS = new Set(["base2"]);
+export function correctKnownSourceErrors(records) {
+  for (const record of records) {
+    if (!NO_REVERSE_SETS.has(record.set?.setId)) continue;
+    for (const printing of record.printings ?? []) {
+      if (printing.variant?.finish !== "reverse") continue;
+      printing.variant = { ...printing.variant, finish: "normal", edition: printing.variant.edition ?? "Unlimited", other: printing.variant.other ?? null };
+      printing.sourceCorrection = "TCGdex 'reverse' corrected: Jungle had no reverse holo printing";
+    }
+  }
+  return records;
+}
+
 export class KantoCatalog {
   constructor({ baseUrl = "./catalog/", fetchImpl = null, onProgress = null } = {}) {
     this.baseUrl = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
@@ -157,8 +173,9 @@ export class KantoCatalog {
     const version = index.generatedAt ?? "unversioned";
     const cached = await cacheGet(key).catch(() => null);
     if (cached?.version === version && Array.isArray(cached.records)) {
-      this.loadedSets.set(key, cached.records);
-      return cached.records;
+      const records = correctKnownSourceErrors(cached.records);
+      this.loadedSets.set(key, records);
+      return records;
     }
     const response = await this.fetchImpl(this.baseUrl + entry.path, { cache: "no-cache" });
     if (!response.ok) {
@@ -170,7 +187,7 @@ export class KantoCatalog {
       }
       throw new Error("Setbestand kon niet worden geladen: " + entry.path + " (HTTP " + response.status + ")");
     }
-    const records = await response.json();
+    const records = correctKnownSourceErrors(await response.json());
     this.loadedSets.set(key, records);
     await cachePut(key, { version, records }).catch(() => undefined);
     return records;
