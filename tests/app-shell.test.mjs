@@ -231,3 +231,10 @@ test("home shows progress per set and trainers are saved without a dex number", 
   assert.match(script, /dex:trainer\?null:dex/);
   assert.match(script, /dex:isTrainer\?null:dex/);
 });
+
+test("Pokédex: copyable list with sets and per-Pokémon set overview", () => {
+  assert.match(script, /async function copyDexList\(\)/);
+  assert.match(script, /navigator\.clipboard\.writeText\(text\)/);
+  assert.match(script, /async function toggleDexSets\(dex\)/);
+  assert.match(script, /checklist-knop/);
+});

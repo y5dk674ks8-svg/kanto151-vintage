@@ -32,6 +32,8 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 @media(min-width:620px){.grid,.cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---- Pokédex theme ---- */
+.dexsets small{display:block;margin-top:2px}.dexsets{margin-top:4px}
+
 .setchips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;margin:2px 0 4px;-webkit-overflow-scrolling:touch}.setchips button{flex:none;min-height:38px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 12px Rubik,sans-serif;padding:0 12px}.setchips button.active{background:var(--ink);color:var(--yellow)}
 
 :root{--shell:#c8102e;--shell-dark:#a50d26;--shell-deep:#7a0a1c;--paper:#f4f1ea;--ink:#1a1a1a;--lcd:#1d2b24;--lcd-ink:#9be36c;--yellow:#ffd23f;--green:#1d6b35;--blue:#1a1a1a;--navy:#1a1a1a;--muted:#5c5c5c;--line:#d9d2c3;--bg:#c8102e}
@@ -71,7 +73,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <div class="sectiontitle">Je laatst toegevoegde kaarten</div><div class="panel" id="recent">Nog geen kaarten toegevoegd.</div>
 </section>
 <section id="collection" class="hidden">
-<div class="sectiontitle">Pokédex 001–151</div><div class="row"><input id="search" placeholder="Zoek naam of nummer…" oninput="renderDex()"><select id="dexfilter" onchange="renderDex()"><option value="all">Alles</option><option value="missing">Ontbrekend</option><option value="owned">Verzameld</option></select></div><div class="grid" id="dex" style="margin-top:10px"></div>
+<div class="sectiontitle">Pokédex 001–151</div><div class="row"><input id="search" placeholder="Zoek naam of nummer…" oninput="renderDex()"><select id="dexfilter" onchange="renderDex()"><option value="all">Alles</option><option value="missing">Ontbrekend</option><option value="owned">Verzameld</option></select></div><div class="actions"><button class="btn" onclick="copyDexList()">Kopieer lijst</button></div><div id="copystatus" class="muted"></div><div class="grid" id="dex" style="margin-top:10px"></div>
 </section>
 <section id="catalog" class="hidden">
 <div class="sectiontitle">Vintage kaartencatalogus</div>
@@ -113,7 +115,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-28';
+const SCANNER_BUILD='2026.11.29-29';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -141,7 +143,35 @@ function ownedIds(){return new Set(state.cards.map(c=>Number(c.dex)).filter(n=>n
 function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings','help'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'||id==='help'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
 // Dex art feature removed on request; clear any stored images.
 try{indexedDB.deleteDatabase('kanto151-dexart')}catch(e){}
-function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'}</small></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
+// ---- Pokédex: sets per Pokémon and a copyable list.
+const SET_ORDER=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','base4','lc','ecard1','si1','basep','bog','miscp'];
+async function setsForDex(dex){
+ const records=await loadSetViewRecords();
+ return records.filter(r=>r.pokemonDexIds?.includes(dex))
+  .sort((a,b)=>SET_ORDER.indexOf(a.set.setId)-SET_ORDER.indexOf(b.set.setId)||Number(a.collectorNumber?.raw)-Number(b.collectorNumber?.raw))
+  .map(r=>({set:r.set.name,setId:r.set.setId,no:r.collectorNumber?.raw,name:r.cardIdentity?.name,have:state.cards.some(c=>c.setId===r.set.setId&&String(Number(c.cardNo))===String(Number(r.collectorNumber?.raw)))}));
+}
+async function toggleDexSets(dex){
+ const el=document.getElementById('dexsets-'+dex);if(!el)return;
+ if(el.innerHTML){el.innerHTML='';return}
+ el.innerHTML='<small>Sets laden…</small>';
+ try{const list=await setsForDex(dex);
+  el.innerHTML=list.length?list.map(x=>'<small>'+(x.have?'✓ ':'○ ')+esc(x.set)+' #'+esc(x.no)+(x.name!==NAMES[dex-1]?' ('+esc(x.name)+')':'')+'</small>').join(''):'<small>Niet in de Engelse catalogus.</small>';
+ }catch(e){el.innerHTML='<small>Catalogus niet beschikbaar.</small>'}
+}
+async function copyDexList(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('dexfilter')?.value||'all',own=ownedIds();
+ const ids=NAMES.map((_,i)=>i+1).filter(n=>(NAMES[n-1].toLowerCase().includes(q)||String(n).includes(q))&&(f==='all'||(f==='owned'?own.has(n):!own.has(n))));
+ const status=document.getElementById('copystatus');status.textContent='Lijst maken…';
+ let lines=[];
+ try{for(const n of ids){const sets=await setsForDex(n);const where=[...new Set(sets.map(x=>x.set+' '+x.no+(x.name!==NAMES[n-1]?' ('+x.name+')':'')))].join(', ');lines.push('#'+String(n).padStart(3,'0')+' '+NAMES[n-1]+(where?' — '+where:''))}}
+ catch(e){lines=ids.map(n=>'#'+String(n).padStart(3,'0')+' '+NAMES[n-1])}
+ const title=f==='missing'?'Kanto 151 — nog te zoeken ('+ids.length+')':f==='owned'?'Kanto 151 — verzameld ('+ids.length+')':'Kanto 151 ('+ids.length+')';
+ const text=title+'\n'+lines.join('\n');
+ try{await navigator.clipboard.writeText(text);status.innerHTML='<b>'+ids.length+' Pokémon gekopieerd.</b> Tip: plak in Notities, selecteer alles en tik op de checklist-knop (rondje met vinkje) voor afvinkbolletjes.'}
+ catch(e){status.textContent='Kopiëren mislukt: '+e.message}
+}
+function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div style="flex:1;min-width:0;cursor:pointer" onclick="toggleDexSets(${i+1})"><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'} · <u>sets</u></small><div id="dexsets-${i+1}" class="dexsets"></div></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
 function renderDex(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('dexfilter')?.value||'all',own=ownedIds();let ids=NAMES.map((n,i)=>i).filter(i=>(NAMES[i].toLowerCase().includes(q)||String(i+1).includes(q))&&(f==='all'||(f==='owned'?own.has(i+1):!own.has(i+1))));document.getElementById('dex').innerHTML=ids.map(dexCard).join('')||'<p>Geen resultaten.</p>'}
 // ---- Set overview: owned / missing per set, and a value indication.
 // Prices: TCGdex snapshot of Cardmarket (EUR) stored in the catalog; the
