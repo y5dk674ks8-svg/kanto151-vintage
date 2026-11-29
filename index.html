@@ -6,7 +6,7 @@
 <style>
 :root{--navy:#172554;--blue:#2454a6;--green:#16834a;--ink:#172033;--muted:#6b7280;--bg:#f3f6fb;--line:#e3e8f0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:85px}
-header{background:linear-gradient(135deg,#172554,#2454a6);color:white;padding:20px 18px 22px;border-radius:0 0 24px 24px}
+header{background:linear-gradient(135deg,#172554,#2454a6);color:white;padding:20px 18px 22px;border-radius:0 0 24px 24px}.preview-badge{display:inline-block;margin-top:9px;padding:5px 9px;border:1px solid #fbbf24;border-radius:999px;color:#fde68a;font-size:10px;font-weight:850;letter-spacing:.08em}
 h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#dbeafe;font-size:13px}
 main{max-width:850px;margin:auto;padding:14px}
 .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
@@ -20,7 +20,8 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 .row{display:flex;gap:8px}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .poke{display:flex;gap:9px;align-items:center;background:white;border:1px solid var(--line);border-radius:13px;padding:10px;min-height:68px}
 .poke.owned{background:#f6fcf8;border-color:#b8e5c8}.poke .ball{height:35px;width:35px;border-radius:11px;background:#edf2fa;display:grid;place-items:center;flex:none;font-weight:900;color:#8793a5}.poke.owned .ball{background:#d9f5e4;color:var(--green)}
-.poke b{display:block;font-size:13px}.poke small{font-size:11px;color:var(--muted)}.poke .check{margin-left:auto;border:1px solid #cbd5e1;background:white;border-radius:50%;width:26px;height:26px;color:#718096;font-weight:900}.poke.owned .check{background:var(--green);color:white;border-color:var(--green)}
+.poke b{display:block;font-size:13px}
+.poke small{font-size:11px;color:var(--muted)}.poke .check{margin-left:auto;border:1px solid #cbd5e1;background:white;border-radius:50%;width:26px;height:26px;color:#718096;font-weight:900}.poke.owned .check{background:var(--green);color:white;border-color:var(--green)}
 .hidden{display:none!important}.notice{padding:11px;border:1px solid #f1d49a;background:#fff8e8;color:#80520b;border-radius:11px;font-size:12px;line-height:1.45;margin:9px 0}
 .cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tcgcard{background:white;border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;gap:9px;align-items:center;min-width:0}.tcgcard img{width:66px;aspect-ratio:2/3;object-fit:contain;background:#f2f4f8;border-radius:7px}.tcgcard b{font-size:12px;display:block}.tcgcard small{color:var(--muted);font-size:10px}
 .scanpreview{background:#101827;border-radius:14px;min-height:180px;display:grid;place-items:center;color:#cbd5e1;overflow:hidden}.scanpreview img{max-width:100%;max-height:320px;object-fit:contain}
@@ -29,9 +30,36 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 .badge{display:inline-block;background:#eaf1fc;color:#28518d;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}
 .cardentry{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.cardentry img{width:52px;height:70px;object-fit:contain;background:#f3f5f8;border-radius:6px}.cardentry b{font-size:13px}.cardentry small{display:block;color:var(--muted);font-size:11px}
 @media(min-width:620px){.grid,.cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style></head>
+
+/* ---- Pokédex theme ---- */
+:root{--shell:#c8102e;--shell-dark:#a50d26;--shell-deep:#7a0a1c;--paper:#f4f1ea;--ink:#1a1a1a;--lcd:#1d2b24;--lcd-ink:#9be36c;--yellow:#ffd23f;--green:#1d6b35;--blue:#1a1a1a;--navy:#1a1a1a;--muted:#5c5c5c;--line:#d9d2c3;--bg:#c8102e}
+body{background:var(--shell);font-family:Rubik,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--shell-dark);border-radius:0;border-bottom:4px solid var(--shell-deep);display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:12px;padding:16px 18px}
+header .dexlens{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe9ff 0%,#39a7e8 38%,#0b5ea8 100%);border:4px solid var(--paper);box-shadow:0 0 0 3px var(--ink);grid-row:span 4}
+header .dexlights{display:flex;gap:6px;align-self:start;grid-row:span 4;margin-top:4px}header .dexlights i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:block}
+header>h1,header>p,header>.preview-badge,header>#buildlabel,header>#updatebanner{grid-column:3;text-align:right;justify-self:end}
+h1{font-weight:800;letter-spacing:.3px}header p{color:#ffe0e4}
+.panel,.poke,.tcgcard{background:var(--paper);border:3px solid var(--ink);border-radius:16px}
+.panel{box-shadow:0 5px 0 var(--shell-deep)}
+.sectiontitle{color:#fff;text-shadow:0 2px 0 var(--shell-deep)}
+.stats{background:var(--lcd)!important;border-color:#0f1813!important;color:var(--lcd-ink)}.stats .muted,.stats .three span{color:#7fb85a}.stats .big,.stats b{font-family:VT323,monospace;color:var(--lcd-ink)}.stats .big{font-size:54px;letter-spacing:0}
+.stats .track{background:#0f1813}.stats .fill{background:var(--lcd-ink)}.stats .three div{background:#16221c;border:2px solid #0f1813}
+.btn{background:var(--ink);color:var(--yellow);border-radius:999px;min-height:44px;padding:11px 16px;box-shadow:0 4px 0 #000}.btn.green{background:var(--ink);color:var(--yellow)}.btn.light{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--shell-deep)}.btn.warn{background:var(--yellow);color:var(--ink);border:2px solid var(--ink)}
+input,select{border:2px solid var(--ink);border-radius:12px;min-height:44px}
+label{color:#3a3a3a}
+.poke.owned{background:#f1f8ec;border-color:var(--ink)}.poke .ball{border-radius:50%;background:linear-gradient(#e44 0 46%,var(--ink) 46% 54%,#fff 54%);color:transparent;border:2px solid var(--ink);position:relative}.poke .ball::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#fff;border:2px solid var(--ink)}.poke.owned .ball{background:linear-gradient(#e44 0 46%,var(--ink) 46% 54%,#fff 54%);color:transparent}.poke:not(.owned) .ball{filter:grayscale(1) opacity(.55)}
+.poke small{color:#4a4a4a}.poke .check{border:2px solid var(--ink)}.poke.owned .check{background:var(--green);border-color:var(--ink)}
+.notice{background:#fff3c4;border:3px solid var(--ink);color:#4a3600}
+.tab.active{background:var(--ink);color:var(--yellow)}
+.badge{background:var(--yellow);color:var(--ink)}
+.cardentry{border-bottom:2px solid var(--line)}
+.bottom{background:var(--ink);border-top:none}.bottom button{color:#d8d8d8}.bottom button.active{color:var(--yellow)}
+.preview-badge{border-color:var(--yellow);color:var(--yellow)}
+main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
+.scanpreview{background:var(--lcd);border:3px solid #0f1813;color:var(--lcd-ink)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=VT323&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>⚡ Kanto 151 Vintage</h1><p>Je eigen collectie van de originele 151 · 1996–2002</p></header>
+<header><div class="dexlens" aria-hidden="true"></div><div class="dexlights" aria-hidden="true"><i style="background:#ff5a4d"></i><i style="background:#ffd23f"></i><i style="background:#4ccb6b"></i></div><h1>KANTO 151</h1><p>Je eigen collectie van de originele 151 · 1996–2002</p><span class="preview-badge">ONTWIKKELPREVIEW · NIET PRODUCTIE</span><div id="buildlabel" style="margin-top:6px;font-size:12px;opacity:.85">Scanner-build <b id="buildid"></b></div><div id="updatebanner" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#5a4300;font-size:13px">Er is een nieuwere versie (<b id="newbuildid"></b>). <button class="btn" style="padding:4px 10px;margin-left:6px" onclick="reloadToLatest()">Nu bijwerken</button></div></header>
 <main>
 <section id="home">
 <div class="panel stats"><div class="statrow"><div><div class="muted">KANTO POKÉDEX</div><div class="big"><span id="count">0</span><span class="muted"> / 151</span></div></div><div style="text-align:right"><b id="pct">0%</b><div class="muted">voltooid</div></div></div><div class="track"><div class="fill" id="progress"></div></div><div class="three"><div><b id="owned">0</b><span>Pokémon verzameld</span></div><div><b id="missing">151</b><span>Nog te zoeken</span></div><div><b id="totalcards">0</b><span>Kaarten geregistreerd</span></div></div></div>
@@ -50,13 +78,13 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 </section>
 <section id="scanner" class="hidden">
 <div class="sectiontitle">Kaart scannen</div>
-<div class="panel"><h2>1. Maak een foto</h2><p class="muted">Leg de volledige voorkant recht en scherp vast. De gratis OCR leest Pokémonnaam en kaartnummer uit en vergelijkt die met vintage kaartgegevens. Jij kiest de juiste kaartafbeelding; de drukvariant wordt daarna bevestigd.</p>
+<div class="panel"><h2>1. Maak een foto</h2><p class="muted">Leg de volledige voorkant recht en scherp vast. OCR leest kaarttekst en kaartnummer uit. Daarna zoeken we lokaal in de Engelse én Japanse vintage catalogus. Jij controleert de match en de drukvariant.</p><label>Kaarttaal op de foto</label><select id="scanlang"><option value="auto">Automatisch (Engels + Japans)</option><option value="en">Engels</option><option value="ja">Japans</option></select>
 <div class="scanpreview" id="preview">📷<br>Kies een foto of maak een foto</div>
-<div class="actions"><label class="btn">Maak foto<input id="camera" type="file" accept="image/*" capture="environment" hidden></label><label class="btn light">Kies bestaande foto<input id="upload" type="file" accept="image/*" hidden></label></div><div id="scanstatus" class="muted">Wacht op foto.</div><div id="scanresult"></div></div>
-<div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. Tesseract.js wordt gratis geladen; kaartgegevens worden opgehaald bij TCGdex. Je collectie blijft op je iPhone.</div>
+<div class="actions"><label class="btn">Maak foto<input id="camera" type="file" accept="image/*" capture="environment" hidden></label><label class="btn light">Kies bestaande foto<input id="upload" type="file" accept="image/*" hidden></label><label class="btn light">Meerdere foto's kiezen<input id="uploadbatch" type="file" accept="image/*" multiple hidden></label></div><div id="scanstatus" class="muted">Wacht op foto.</div><div id="scanresult"></div></div>
+<div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. OpenCV en Engelse/Japanse Tesseract OCR draaien lokaal; kaartgegevens staan in de lokale catalogus. Je foto wordt niet geüpload. Je collectie blijft op je iPhone.</div>
 </section>
 <section id="inventory" class="hidden">
-<div class="sectiontitle">Mijn kaarten</div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
+<div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option></select></div><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
 </section>
 <section id="settings" class="hidden">
 <div class="sectiontitle">Gegevens & back-up</div>
@@ -66,18 +94,82 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 </section>
 </main>
 <nav class="bottom"><button id="nav-home" class="active" onclick="show('home')">⌂<br>Overzicht</button><button id="nav-collection" onclick="show('collection')">▦<br>Pokédex</button><button id="nav-scanner" onclick="show('scanner')">◎<br>Scannen</button><button id="nav-inventory" onclick="show('inventory')">▤<br>Mijn kaarten</button><button id="nav-settings" onclick="show('settings')">⚙<br>Meer</button></nav>
+<script src="./src/card-vision.js"></script>
 <script>
+// Single source of truth for the visible build number; version.json on the
+// server carries the newest one. A test keeps both in sync.
+const SCANNER_BUILD='2026.11.29-26';
+// The preview label only shows on the test deployments, not in production.
+if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
+document.getElementById('buildid').textContent=SCANNER_BUILD;
+async function checkForNewBuild(){
+ try{
+  const r=await fetch('./version.json',{cache:'no-store'});if(!r.ok)return;
+  const v=await r.json();
+  if(v.build&&v.build!==SCANNER_BUILD){document.getElementById('newbuildid').textContent=v.build;document.getElementById('updatebanner').classList.remove('hidden')}
+ }catch(e){}
+}
+async function reloadToLatest(){
+ try{const regs=await navigator.serviceWorker?.getRegistrations?.();await Promise.all((regs||[]).map(r=>r.update().catch(()=>{})));
+  const keys=await caches?.keys?.();await Promise.all((keys||[]).filter(k=>k.startsWith('kanto151-')).map(k=>caches.delete(k)));}catch(e){}
+ location.reload();
+}
+checkForNewBuild();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForNewBuild()});
+
 const NAMES=["Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot", "Rattata", "Raticate", "Spearow", "Fearow", "Ekans", "Arbok", "Pikachu", "Raichu", "Sandshrew", "Sandslash", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Vulpix", "Ninetales", "Jigglypuff", "Wigglytuff", "Zubat", "Golbat", "Oddish", "Gloom", "Vileplume", "Paras", "Parasect", "Venonat", "Venomoth", "Diglett", "Dugtrio", "Meowth", "Persian", "Psyduck", "Golduck", "Mankey", "Primeape", "Growlithe", "Arcanine", "Poliwag", "Poliwhirl", "Poliwrath", "Abra", "Kadabra", "Alakazam", "Machop", "Machoke", "Machamp", "Bellsprout", "Weepinbell", "Victreebel", "Tentacool", "Tentacruel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash", "Slowpoke", "Slowbro", "Magnemite", "Magneton", "Farfetch'd", "Doduo", "Dodrio", "Seel", "Dewgong", "Grimer", "Muk", "Shellder", "Cloyster", "Gastly", "Haunter", "Gengar", "Onix", "Drowzee", "Hypno", "Krabby", "Kingler", "Voltorb", "Electrode", "Exeggcute", "Exeggutor", "Cubone", "Marowak", "Hitmonlee", "Hitmonchan", "Lickitung", "Koffing", "Weezing", "Rhyhorn", "Rhydon", "Chansey", "Tangela", "Kangaskhan", "Horsea", "Seadra", "Goldeen", "Seaking", "Staryu", "Starmie", "Mr. Mime", "Scyther", "Jynx", "Electabuzz", "Magmar", "Pinsir", "Tauros", "Magikarp", "Gyarados", "Lapras", "Ditto", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Porygon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Mewtwo", "Mew"];
 const DBKEY='kanto151_v2';
 let state=JSON.parse(localStorage.getItem(DBKEY)||'{"cards":[]}');
 if(!Array.isArray(state.cards))state={cards:[]};
 let selectedSet=null, selectedSetLang='en', currentImage=null, ocrText='';
-function save(){localStorage.setItem(DBKEY,JSON.stringify(state));renderAll()}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(state));renderAll();renderBackupReminder()}
 function ownedIds(){return new Set(state.cards.map(c=>Number(c.dex)).filter(n=>n>=1&&n<=151))}
-function show(id){['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
+function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
+// Dex art feature removed on request; clear any stored images.
+try{indexedDB.deleteDatabase('kanto151-dexart')}catch(e){}
 function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'}</small></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
 function renderDex(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('dexfilter')?.value||'all',own=ownedIds();let ids=NAMES.map((n,i)=>i).filter(i=>(NAMES[i].toLowerCase().includes(q)||String(i+1).includes(q))&&(f==='all'||(f==='owned'?own.has(i+1):!own.has(i+1))));document.getElementById('dex').innerHTML=ids.map(dexCard).join('')||'<p>Geen resultaten.</p>'}
-function renderInventory(){let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>#${String(c.dex).padStart(3,'0')} ${NAMES[c.dex-1]||c.name}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small>${esc(c.variant||'Variant niet opgegeven')}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
+// ---- Set overview: owned / missing per set, and a value indication.
+// Prices: TCGdex snapshot of Cardmarket (EUR) stored in the catalog; the
+// 30-day average over all conditions. An indication, not an appraisal.
+const SETVIEW_SETS=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','lc','ecard1','base4','si1','basep'];
+let setViewRecords=null;
+async function loadSetViewRecords(){
+ if(setViewRecords)return setViewRecords;
+ const {KantoCatalog}=await import('./src/catalog-loader.mjs');
+ window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+ setViewRecords=await window.kanto151Catalog.loadLanguage('en');return setViewRecords;
+}
+function printingPrice(record,p){
+ const cm=p?.sourceDetailedVariants?.pricing?.cardmarket;if(!cm)return null;
+ const v=cm.avg30??cm.avg7??cm.avg??cm.trend;if(!Number.isFinite(v)||v<=0)return null;
+ const shared=(record.printings||[]).some(o=>o!==p&&o.sourceDetailedVariants?.pricing?.cardmarket?.idProduct&&o.sourceDetailedVariants.pricing.cardmarket.idProduct===cm.idProduct&&o.variant?.edition!==p.variant?.edition);
+ return {eur:v,shared,updated:cm.updated};
+}
+function ownedEntries(record){return state.cards.filter(c=>(c.lang||'en')==='en'&&c.setId===record.set?.setId&&String(Number(c.cardNo))===String(Number(record.collectorNumber?.raw)))}
+function priceOfOwned(record,c){const p=(record.printings||[]).find(x=>x.printingId===c.printingId)||(record.printings||[]).find(x=>x.variant?.edition!=='1st Edition')||record.printings?.[0];return printingPrice(record,p)}
+const euro=v=>'€ '+v.toFixed(2).replace('.',',');
+async function renderSetView(){
+ const sel=document.getElementById('setview'),box=document.getElementById('setviewbox'),valueEl=document.getElementById('collectionvalue');
+ let records;try{records=await loadSetViewRecords()}catch(e){valueEl.textContent='Catalogus niet beschikbaar: '+e.message;return}
+ if(sel.options.length<=1){const names=new Map(records.map(r=>[r.set.setId,r.set.name]));for(const id of SETVIEW_SETS)if(names.has(id))sel.insertAdjacentHTML('beforeend','<option value="'+id+'">'+esc(names.get(id))+'</option>')}
+ // Collection value over all owned English cards
+ let total=0,priced=0,unpriced=0;const byKey=new Map(records.map(r=>[r.set.setId+'|'+Number(r.collectorNumber?.raw),r]));
+ for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;priced++}else unpriced++}
+ valueEl.innerHTML='Waarde-indicatie verzameling: <b>'+euro(total)+'</b> ('+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'). Cardmarket 30-dagen gemiddelde, alle condities; peildatum catalogus.';
+ const setId=sel.value;
+ if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';return}
+ document.getElementById('inventorylist').style.display='none';box.style.display='';
+ const filter=document.getElementById('setfilter').value;
+ const list=records.filter(r=>r.set.setId===setId).sort((a,b)=>Number(a.collectorNumber?.raw)-Number(b.collectorNumber?.raw));
+ const have=list.filter(r=>ownedEntries(r).length).length;
+ const rows=list.filter(r=>{const o=ownedEntries(r).length>0;return filter==='all'||(filter==='owned'?o:!o)}).map(r=>{
+  const own=ownedEntries(r);
+  const prices=(r.printings||[]).map(p=>{const pr=printingPrice(r,p);return pr?esc(printingLabel(r,p))+': '+euro(pr.eur)+(pr.shared?'*':''):''}).filter(Boolean).join(' · ');
+  return '<div class="cardentry"><div style="width:34px;text-align:center;font-weight:700;color:'+(own.length?'#1d7a3d':'#a33')+'">'+(own.length?'✓':'—')+'</div><div style="flex:1;min-width:0"><b>'+esc(r.collectorNumber?.raw)+' · '+esc(r.cardIdentity?.name)+'</b>'+(own.length?'<small><b>In bezit: '+own.length+'×</b> · '+esc(own.map(c=>c.variant).join(', '))+'</small>':'<small>Mis ik</small>')+(prices?'<small>'+prices+'</small>':'<small>Geen prijsdata</small>')+'</div></div>';
+ }).join('');
+ box.innerHTML='<b>'+esc(list[0]?.set?.name||setId)+'</b><p class="muted">'+have+' van '+list.length+' Kanto-kaarten in bezit. Alleen kaarten van de originele 151 staan in de catalogus. * = prijs geldt voor meerdere drukken (niet apart beschikbaar).</p>'+(rows||'<p class="muted">Geen kaarten in deze selectie.</p>');
+}
+function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>#${String(c.dex).padStart(3,'0')} ${NAMES[c.dex-1]||c.name}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
 function renderAll(){let own=ownedIds(),n=own.size;document.getElementById('count').textContent=n;document.getElementById('owned').textContent=n;document.getElementById('missing').textContent=151-n;document.getElementById('totalcards').textContent=state.cards.length;document.getElementById('pct').textContent=Math.round(n/151*100)+'%';document.getElementById('progress').style.width=(n/151*100)+'%';let miss=NAMES.map((_,i)=>i).filter(i=>!own.has(i+1)).slice(0,8);document.getElementById('missingPreview').innerHTML=miss.map(dexCard).join('')||'<p>Alle 151 verzameld 🎉</p>';let recent=state.cards.slice(-3).reverse();document.getElementById('recent').innerHTML=recent.length?recent.map(c=>`<div style="padding:6px 0;border-bottom:1px solid #eee"><b>${NAMES[c.dex-1]||c.name}</b><div class="muted">${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')}</div></div>`).join(''):'Nog geen kaarten toegevoegd.';renderDex();renderInventory()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function api(url){let r=await fetch(url);if(!r.ok)throw new Error('TCGdex antwoordde met '+r.status);return r.json()}
@@ -108,81 +200,347 @@ if(only==='pokemon'){
  list=list.filter(c=>window.cardDetailCache[c.id]?.category==='Pokemon');
 }
 document.getElementById('setcards').innerHTML=list.map(c=>`<div class="tcgcard">${c.image?`<img src="${c.image}/low.webp" loading="lazy" onerror="this.style.display='none'">`:'<div style="width:66px"></div>'}<div style="min-width:0"><b>${esc(c.name)}</b><small>${esc(c.localId)} · ${esc(c.id)}</small><button class="btn green" style="padding:7px 9px;margin-top:6px" onclick="chooseCard('${esc(c.id)}')">Voeg toe</button></div></div>`).join('')||'<p>Geen kaarten gevonden.</p>'}
-async function chooseCard(id){try{let c=await api(`https://api.tcgdex.net/v2/${selectedSetLang}/cards/${encodeURIComponent(id)}`);let possible=(c.dexId||[]).filter(x=>x>=1&&x<=151);let dex=possible.length===1?possible[0]:null;let date=selectedSet?.releaseDate||'';let vintage=date&&Number(date.slice(0,4))>=1996&&Number(date.slice(0,4))<=2002;let note=vintage?'':'Deze set is niet bevestigd als 1996–2002. Wil je hem toch registreren?';let html=`<div class="panel"><h2>Kaart registreren</h2>${c.image?`<img src="${c.image}/high.webp" style="width:125px;max-height:190px;object-fit:contain;float:right" onerror="this.style.display='none'">`:''}<p><b>${esc(c.name)}</b><br><span class="muted">${esc(c.set?.name||selectedSet?.name)} · ${esc(c.localId)} · ${esc(selectedSetLang)}</span></p>${note?'<div class="notice">'+note+'</div>':''}<label>Bij welke originele Pokémon hoort deze kaart?</label><select id="regdex">${NAMES.map((n,i)=>`<option value="${i+1}" ${dex===i+1?'selected':''}>#${String(i+1).padStart(3,'0')} ${n}</option>`).join('')}</select><label>Variant</label><select id="regvariant"><option>Normaal</option><option>Holo</option><option>Reverse holo</option><option>1st Edition</option><option>Shadowless</option><option>Promo</option><option>Anders / onbekend</option></select><label>Aantal exemplaren</label><input id="regqty" type="number" min="1" max="99" value="1"><div class="actions"><button class="btn green" onclick="commitCard('${esc(c.id)}',${vintage})">Bewaar kaart</button><button class="btn light" onclick="document.getElementById('registerbox').innerHTML=''">Annuleren</button></div></div>`;
+async function chooseCard(id,localCard=null){try{let c=localCard||await api(`https://api.tcgdex.net/v2/${selectedSetLang}/cards/${encodeURIComponent(id)}`);let possible=(c.dexId||[]).filter(x=>x>=1&&x<=151);let dex=possible.length===1?possible[0]:null;let date=selectedSet?.releaseDate||'';let vintage=date&&Number(date.slice(0,4))>=1996&&Number(date.slice(0,4))<=2002;let note=vintage?'':'Deze set is niet bevestigd als 1996–2002. Wil je hem toch registreren?';let sourceVariants=Array.isArray(c.variants_detailed)?c.variants_detailed:(Array.isArray(c.variants)?c.variants:[]);window.pendingCardVariants=sourceVariants.map((v,i)=>{let stamps=Array.isArray(v.stamp)?v.stamp:[];let normalized=v.normalizedVariant||{};let edition=normalized.edition||(stamps.some(x=>/1st[ -]?edition/i.test(x))?'1st Edition':v.subtype==='no-rarity'?'No Rarity':v.subtype==='unlimited'?'Unlimited':v.subtype==='shadowless'?'Shadowless':'');let finish=normalized.finish||(v.type==='holo'?'Holo':v.type==='reverse'?'Reverse holo':v.type==='normal'?'Normaal':'');let subtype=normalized.other||(v.subtype&&!['no-rarity','unlimited','shadowless'].includes(v.subtype)?v.subtype:'');let other=[subtype,normalized.promoStamp,stamps.filter(x=>!/1st[ -]?edition/i.test(x)).join(', ')].filter(Boolean).join(', ');let label=[edition,finish,other,v.foil].filter(Boolean).join(' · ')||'Variant '+(i+1);return{id:String(v.variantId||i),label,data:{type:v.type||null,subtype:v.subtype||null,stamp:stamps,foil:v.foil||null,normalizedVariant:normalized}}});if(!window.pendingCardVariants.length)window.pendingCardVariants=['Normaal','Holo','Reverse holo','1st Edition','Shadowless','No Rarity','Promo','Anders / onbekend'].map(label=>({id:label,label,data:null}));let variantOptions=window.pendingCardVariants.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.label)+'</option>').join('');let html=`<div class="panel"><h2>Kaart registreren</h2>${c.image?`<figure style="float:right;width:125px;margin:0 0 8px 8px"><img src="${c.image}/high.webp" style="width:125px;max-height:190px;object-fit:contain" onerror="this.style.display='none'"><figcaption class="muted" style="font-size:11px">Voorbeeld uit de catalogus; kan een andere druk tonen.</figcaption></figure>`:''}<p><b>${esc(c.name)}</b><br><span class="muted">${esc(c.set?.name||selectedSet?.name)} · ${esc(c.localId)} · ${esc(selectedSetLang)}</span></p>${note?'<div class="notice">'+note+'</div>':''}<label>Bij welke originele Pokémon hoort deze kaart?</label><select id="regdex"><option value="" ${dex===null?'selected':''}>Selecteer de juiste Pokémon</option>${NAMES.map((n,i)=>`<option value="${i+1}" ${dex===i+1?'selected':''}>#${String(i+1).padStart(3,'0')} ${n}</option>`).join('')}</select><label>Drukvariant (controleer fysiek)</label><select id="regvariant">${variantOptions}</select><label><input id="savevisualref" type="checkbox"> Optioneel: bewaar een lokale visuele referentie voor volgende scans (alleen kenmerkgegevens, geen foto)</label><label>Aantal exemplaren</label><input id="regqty" type="number" min="1" max="99" value="1"><div class="actions"><button class="btn green" onclick="commitCard('${esc(c.id)}',${vintage})">Bewaar kaart</button><button class="btn light" onclick="document.getElementById('registerbox').innerHTML=''">Annuleren</button></div></div>`;
 let old=document.getElementById('registerbox');if(!old){old=document.createElement('div');old.id='registerbox';document.getElementById('setdetail').appendChild(old)}old.innerHTML=html;old.scrollIntoView({behavior:'smooth',block:'center'});window.pendingCard=c;
 }catch(e){alert('Kaartdetails niet beschikbaar: '+e.message)}}
-function commitCard(id,isVintage){if(!isVintage&&!confirm('Deze set is niet aantoonbaar uit 1996–2002. Toch toevoegen?'))return;let c=window.pendingCard,dex=Number(document.getElementById('regdex').value),qty=Math.max(1,Math.min(99,Number(document.getElementById('regqty').value)||1)),variant=document.getElementById('regvariant').value;for(let i=0;i<qty;i++){state.cards.push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),dex,name:c.name,cardName:c.name,cardId:c.id,cardNo:c.localId,setId:c.set?.id||selectedSet?.id,setName:c.set?.name||selectedSet?.name,lang:selectedSetLang,variant,image:c.image||'',addedAt:new Date().toISOString()})}save();document.getElementById('registerbox').innerHTML='<div class="notice">Kaart(en) opgeslagen op dit apparaat.</div>'}
+function commitCard(id,isVintage){if(!isVintage&&!confirm('Deze set is niet aantoonbaar uit 1996–2002. Toch toevoegen?'))return;let dexValue=document.getElementById('regdex').value;if(!dexValue){alert('Selecteer eerst de juiste Pokémon.');return}let c=window.pendingCard,dex=Number(dexValue),qty=Math.max(1,Math.min(99,Number(document.getElementById('regqty').value)||1)),variantId=document.getElementById('regvariant').value,selectedVariant=(window.pendingCardVariants||[]).find(v=>v.id===variantId),variant=selectedVariant?.label||variantId;for(let i=0;i<qty;i++){state.cards.push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),dex,name:c.name,cardName:c.name,cardId:c.id,cardNo:c.localId,setId:c.set?.id||selectedSet?.id,setName:c.set?.name||selectedSet?.name,lang:selectedSetLang,variant,printingId:selectedVariant?.id||null,variantData:selectedVariant?.data||null,image:c.image||'',addedAt:new Date().toISOString()})}save();if(document.getElementById('savevisualref')?.checked&&window.lastScanVisualCanvas&&c.recordId){import('./src/visual-match.mjs').then(({storeUserReference})=>storeUserReference(c.recordId,variantId,window.lastScanVisualCanvas)).catch(()=>{});}document.getElementById('registerbox').innerHTML='<div class="notice">Kaart(en) opgeslagen op dit apparaat.</div>'}
 function removeCard(uid){if(confirm('Deze kaart uit je verzameling verwijderen?')){state.cards=state.cards.filter(c=>c.uid!==uid);save()}}
 let photoFile=null;
 let scanDexGuess=null, scanNumberGuess=null;
-async function findScannedCandidates(dex,cardNo){
- document.getElementById('scanstatus').textContent='Vintage kaartcatalogus doorzoeken…';
+function renderIdentification(id){
+ if(!id)return '';
+ const label={recognized:'herkend',probable:'waarschijnlijk',ambiguous:'niet eenduidig',unknown:'onbekend',read:'gelezen','read-not-matched':'gelezen, niet in catalogus',unreadable:'niet leesbaar'};
+ const head={confirmed:'Sterke match: twee onafhankelijke signalen bevestigen dezelfde kaart. Controleer en bevestig zelf.',ambiguous:'Onzeker: meerdere kaarten blijven mogelijk.',conflict:'Let op: herkenningssignalen spreken elkaar tegen.',unknown:'Kaart niet herkend.'}[id.status]||'';
+ const dex=(id.pokemon?.dexIds||[]).map(n=>'#'+String(n).padStart(3,'0')+' '+(NAMES[n-1]||'')).join(', ');
+ const rows=['Pokémon: '+(label[id.pokemon?.status]||id.pokemon?.status)+(dex?' — '+dex:''),'Set: '+(label[id.set?.status]||id.set?.status)+(id.set?.setName?' — '+id.set.setName:''),'Kaartnummer: '+(label[id.number?.status]||id.number?.status)+(id.number?.value?' — '+id.number.value:''),'Kaartidentiteit: '+(id.status==='confirmed'?'sterk ondersteund (nog niet door jou bevestigd)':'niet bevestigd')];
+ return '<div class="'+(id.status==='confirmed'?'panel':'notice')+'" id="scanidentification"><b>'+esc(head)+'</b><p class="muted" style="white-space:pre-wrap">'+esc(rows.join('\n'))+'</p>'+(id.reasons?.length?'<p class="muted">'+esc(id.reasons.join(' '))+'</p>':'')+'</div>';
+}
+function recognisedPrintingText(candidate){
+ const id=window.lastScanResult?.identification;const pr=id?.printing;
+ if(!pr||id.candidateRecordId!==candidate.record?.recordId||pr.firstEdition===null||pr.firstEdition===undefined)return '';
+ return pr.firstEdition?'Herkende druk: 1st Edition (stempel gezien)':'Herkende druk: geen 1st Edition (geen stempel gezien)';
+}
+function renderScanCandidateList(matches){
+ if(!matches.length)return '<div class="notice">Geen kandidaten gevonden. Bevestig de Pokémon hieronder en zoek opnieuw. Bij oudere Japanse kaarten kan het gedrukte kaartnummer ontbreken.</div>';
+ const english=matches.filter(x=>x.language==='en');
+ const japanese=matches.filter(x=>x.language==='ja');
+ const renderGroup=(items,title,note)=>!items.length?'':('<div class="panel"><b>'+title+'</b><p class="muted">'+note+'</p>'+items.slice(0,30).map(x=>{
+  const c=x.record, image=c.images?.lowUrl||'', language=x.language==='ja'?'Japans':'Engels';
+  const speciesNames=(c.pokemonNames||[]).map(names=>x.language==='ja'?names.ja:names.en).filter(Boolean).join(', ');
+  const variants=(c.printings||[]).map(p=>[p.variant?.edition,p.variant?.finish,p.variant?.promoStamp].filter(Boolean).join(' · ')).filter(Boolean);
+  const variantText=(variants.length?'Bestaande drukken: '+[...new Set((c.printings||[]).map(p=>{const v=printingVariantLabel(c,p);return [v.edition,v.finish,v.promoStamp].filter(Boolean).join(' · ')}).filter(Boolean))].join(' / '):'Drukvariant niet gespecificeerd')+(recognisedPrintingText(x)?' · '+recognisedPrintingText(x):'');
+  const evidence=x.evidence?.length?x.evidence.join(' · '):'Catalogusmatch';
+  const visualLabel=Number.isFinite(x.visualScore)?' · beeldscore '+x.visualScore.toFixed(2)+' ('+(x.visualSource==='personal'?'eigen referentie':x.visualSource==='tcgdex'?'TCGdex':'offline index')+')':'';
+  const matchedPrinting=x.visualPrintingIds?.length===1?c.printings?.find(p=>p.printingId===x.visualPrintingIds[0]):null;
+  const matchedPrintingLabel=matchedPrinting?' · eigen drukreferentie: '+[matchedPrinting.variant?.edition,matchedPrinting.variant?.finish,matchedPrinting.variant?.promoStamp].filter(Boolean).join(' · '):'';
+  return '<div class="cardentry">'+(image?'<img src="'+esc(image)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'">':'<div style="width:52px;height:70px;background:#f3f5f8;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#8793a5">Geen<br>beeld</div>')+'<div style="flex:1;min-width:0"><b>'+esc(c.cardIdentity?.name||'Naam onbekend')+'</b><small>Pokémon: '+esc(speciesNames||'niet gekoppeld')+'</small><small>'+esc(c.set?.name||c.set?.setId)+' · '+esc(c.collectorNumber?.raw)+' · '+language+'</small><small>'+esc(variantText)+'</small><small>'+esc(evidence)+(Number.isFinite(x.fusedScore)?' · bewijsscore '+x.fusedScore.toFixed(1)+(x.contradict?.length?' · tegenstrijdig: '+x.contradict.join(', '):''):' · tekstscore '+x.score.toFixed(2)+visualLabel)+matchedPrintingLabel+'</small></div><button class="btn" onclick="scanChooseCard(\''+esc(c.set?.setId)+'\',\''+esc(c.source?.sourceCardId)+'\',\''+x.language+'\')">Kies</button></div>';
+ }).join('')+'</div>');
+ return '<div class="panel"><b>Controleer de mogelijke kaarten</b><p class="muted">De tekst- en beeldscores zijn rangschikkingen, geen kanspercentages. Controleer afbeelding, set en drukvariant zelf.</p></div>'+renderGroup(english,'Engelse kandidaten','Visuele vergelijking met TCGdex-referentieafbeeldingen waar beschikbaar.')+renderGroup(japanese,'Japanse kandidaten','Gerangschikt op kaartnaam, Pokédexnummer en kaartnummer. Na bevestiging kan de scanner een lokale visuele referentie opbouwen; Japanse bronafbeeldingen ontbreken grotendeels.');
+}
+async function applyVisualRanking(matches,queryCanvas){
+ if(!queryCanvas)return matches;
+ const {rankVisualCandidates,hasUserReference}=await import('./src/visual-match.mjs');
+ const candidates=[];
+ const perLanguage=new Map();
+ for(const candidate of matches){
+  const language=candidate.language||'unknown';
+  const count=perLanguage.get(language)||0;
+  if(count>=12)continue;
+  if(candidate.record?.images?.sourceBaseUrl||await hasUserReference(candidate.record?.recordId)){
+   candidates.push(candidate);
+   perLanguage.set(language,count+1);
+  }
+ }
+ if(!candidates.length)return matches;
  try{
-  const all=await api('https://api.tcgdex.net/v2/en/sets');
-  const known=QUICK_SETS.en.map(x=>x.toLowerCase());
-  const sets=all.filter(x=>known.includes((x.name||'').toLowerCase()));
-  const details=await Promise.all(sets.map(async x=>{try{return await api('https://api.tcgdex.net/v2/en/sets/'+encodeURIComponent(x.id))}catch(e){return null}}));
-  const pokemon=NAMES[dex-1].toLowerCase();
-  let matches=[];
-  details.filter(Boolean).forEach(set=>{
-   (set.cards||[]).forEach(card=>{
-    const nm=(card.name||'').toLowerCase();
-    if(nm.includes(pokemon)){
-     const num=String(card.localId||'').replace(/^0+/,'')||'0';
-     matches.push({setId:set.id,setName:set.name,releaseDate:set.releaseDate,cardId:card.id,cardName:card.name,localId:card.localId,image:card.image||'',numberMatch:cardNo?num===String(cardNo).replace(/^0+/,''):false});
-    }
-   });
+  document.getElementById('scanstatus').textContent='Visuele referenties vergelijken…';
+  const ranked=await rankVisualCandidates(queryCanvas,candidates,(done,total)=>{
+   document.getElementById('scanstatus').textContent='Visueel vergelijken '+done+'/'+total+'…';
   });
-  if(cardNo)matches=matches.filter(x=>x.numberMatch);
-  else matches=[];
-  matches.sort((a,b)=>(a.releaseDate||'').localeCompare(b.releaseDate||''));
-  const box=document.getElementById('scanresult');
-  if(!matches.length){
-   document.getElementById('scanstatus').textContent=cardNo?'Geen exacte kaartnummer-match. Controleer het nummer.':'Kaartnummer niet herkend; vul het kaartnummer in om verkeerde kaarten te voorkomen.';
-   box.innerHTML='<div class="panel"><b>We hebben nog geen betrouwbare match</b><p class="muted">Ik toon bewust niet alle kaarten met dezelfde Pokémonnaam. Vul het nummer onderaan de kaart in (bijvoorbeeld 67 bij 67/130). Dan filter ik op dat nummer en voorkom ik dat Erika’s Bulbasaur tussen de resultaten staat.</p><label>Kaartnummer</label><input id="retrycardnumber" inputmode="numeric" placeholder="Bijvoorbeeld 67" value="'+esc(cardNo||'')+'"><div class="actions"><button class="btn green" onclick="retryScanMatch()">Zoek opnieuw</button></div></div>';
+  const visualMatches=new Map(ranked.matches.filter(x=>x.visualMatch).map(x=>[x.record.recordId,x]));
+  const enriched=matches.map(x=>{
+   const visual=visualMatches.get(x.record.recordId);
+   return {...x,visualScore:visual?.visualScore,visualSource:visual?.visualSource,visualPrintingIds:visual?.visualPrintingIds||[]};
+  });
+  // Visual similarity cannot tell reprints with identical artwork apart, so it
+  // must not override text evidence (confirmed Pokémon, number). It only
+  // orders candidates whose text evidence is equal.
+  const byTextThenVisual=(a,b)=>b.score-a.score||(b.visualScore??-1)-(a.visualScore??-1);
+  const en=enriched.filter(x=>x.language==='en').sort(byTextThenVisual);
+  const ja=enriched.filter(x=>x.language==='ja').sort(byTextThenVisual);
+  return [...en,...ja];
+ }catch(error){
+  document.getElementById('scanstatus').textContent='Visuele vergelijking niet beschikbaar; tekstmatches blijven zichtbaar.';
+  return matches;
+ }
+}
+async function findScannedCandidates(dex,cardNo,nameText=''){
+ document.getElementById('scanstatus').textContent='Lokale Engelse en Japanse catalogus doorzoeken…';
+ try{
+  const {KantoCatalog,rankCatalogCandidates}=await import('./src/catalog-loader.mjs');
+  window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+  const [english,japanese]=await Promise.all([
+   window.kanto151Catalog.loadLanguage('en'),
+   window.kanto151Catalog.loadLanguage('ja')
+  ]);
+  const englishQuery={dexId:dex||undefined,collectorNumber:cardNo||'',name:window.scanNameTextByLanguage?.en||nameText||''};
+  const japaneseQuery={dexId:dex||undefined,collectorNumber:cardNo||'',name:window.scanNameTextByLanguage?.ja||nameText||''};
+  let matches=[
+   ...rankCatalogCandidates(english,englishQuery).map(x=>({...x,language:'en'})),
+   ...rankCatalogCandidates(japanese,japaneseQuery).map(x=>({...x,language:'ja'}))
+  ].filter(x=>x.score>0);
+  matches=await applyVisualRanking(matches,window.lastScanVisualCanvas);
+  document.getElementById('scanstatus').textContent=matches.length+' mogelijke kaart(en) gevonden. Controleer de resultaten.';
+  document.getElementById('scanresult').innerHTML=renderScanCandidateList(matches);
+ }catch(e){
+  document.getElementById('scanstatus').textContent='Lokale catalogus kon niet worden geladen: '+e.message;
+  document.getElementById('scanresult').innerHTML='<div class="notice">Controleer of de app via HTTPS wordt geopend en of de map catalog/ beschikbaar is.</div>';
+ }
+}
+function runFreeMatch(){
+ const dex=Number(document.getElementById('scandex')?.value||0);
+ const number=document.getElementById('scannumber')?.value.trim().match(/\d{1,3}/)?.[0]||'';
+ const nameText=window.scanNameText||'';
+ if(!dex&&!number&&!nameText){document.getElementById('scanstatus').textContent='Selecteer de Pokémon of vul een kaartnummer in.';return}
+ findScannedCandidates(dex||null,number,nameText);
+}
+function retryScanMatch(){
+ const dex=Number(document.getElementById('scandex')?.value||scanDexGuess||0);
+ const number=document.getElementById('retrycardnumber')?.value.trim().match(/\d{1,3}/)?.[0]||'';
+ const nameText=window.scanNameText||'';
+ if(!dex&&!number&&!nameText){document.getElementById('scanstatus').textContent='Selecteer de Pokémon of vul een kaartnummer in.';return}
+ findScannedCandidates(dex||null,number,nameText);
+}
+// Name every printing explicitly: TCGdex leaves the edition empty on the
+// non-1st-Edition run of Jungle/Fossil/Gym/Neo, which showed up as just
+// "normal" next to "1st Edition · normal".
+function printingVariantLabel(record,p){
+ const v={...(p.variant||{})};
+ const isFirst=x=>x.variant?.edition==='1st Edition'||(x.sourceDetailedVariants?.stamp||[]).some(s=>/1st[ -]?edition/i.test(s));
+ if(!v.edition){
+  if(v.shadowless)v.edition='Shadowless';
+  else if(!isFirst(p)&&(record.printings||[]).some(isFirst))v.edition='Unlimited';
+ }
+ const labels={'missing-expansion-symbol':'misdruk zonder setsymbool','aoki-error':'misdruk (Aoki-fout)','no-holo-error':'misdruk zonder holo','energy-symbol-error':'misdruk (energiesymbool)','missing-hp':'misdruk zonder HP','shifted-energy-cost':'misdruk (verschoven energie)','d-ink-dot-error':'misdruk (inktstip)','evolution-box-error':'misdruk (evolutievak)','1999-2000-copyright':'©1999-2000-copyright','shadowless-red-cheek':'shadowless, rode wang','gold-border':'gouden rand'};
+ if(v.other&&labels[v.other])v.other=labels[v.other];
+ return v;
+}
+async function scanChooseCard(setId,cardId,lang='en'){try{const {KantoCatalog}=await import('./src/catalog-loader.mjs');window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});const records=await window.kanto151Catalog.loadSet(lang,setId);const record=records.find(r=>r.source?.sourceCardId===cardId);if(!record)throw Error('Kaart ontbreekt in de lokale catalogus.');selectedSet={id:record.set.setId,name:record.set.name,releaseDate:record.set.releaseDate};selectedSetLang=lang;const localCard={id:cardId,recordId:record.recordId,name:record.cardIdentity.name,localId:record.collectorNumber.raw,set:{id:record.set.setId,name:record.set.name},dexId:record.pokemonDexIds,image:record.images.sourceBaseUrl,variants_detailed:record.printings.map(p=>({...((p.sourceDetailedVariants&&typeof p.sourceDetailedVariants==='object')?p.sourceDetailedVariants:{}),variantId:p.printingId,normalizedVariant:printingVariantLabel(record,p)}))};show('catalog');await chooseCard(cardId,localCard)}catch(e){document.getElementById('scanstatus').textContent='Kaart kon niet worden geopend: '+e.message}}
+// Fill in what the scanner established; the user only checks and saves.
+// A confirmed identity opens the prefilled registration form directly.
+async function applyScanIdentification(result,candidates){
+ const id=result?.identification;if(!id)return;
+ const dex=id.pokemon?.dexIds?.length===1&&['recognized','probable'].includes(id.pokemon.status)?id.pokemon.dexIds[0]:null;
+ if(dex){scanDexGuess=dex;const sel=document.getElementById('scandex');if(sel)sel.value=String(dex);}
+ if(id.status!=='confirmed')return;
+ const top=candidates.find(c=>c.record.recordId===id.candidateRecordId);if(!top)return;
+ await scanChooseCard(top.record.set.setId,top.record.source.sourceCardId,top.language);
+ const box=document.getElementById('registerbox');if(!box)return;
+ const regdex=document.getElementById('regdex');if(regdex&&dex)regdex.value=String(dex);
+ const c=top.record;
+ // Printing: a recognised 1st Edition stamp (or its clear absence on a set
+ // that had 1st Editions) narrows the printing; preselect it when unique.
+ const printing=id.printing||{};const regvariant=document.getElementById('regvariant');
+ const pick=printing.printingId||(printing.firstEdition===false?printing.candidates?.[0]:null);
+ if(regvariant&&pick&&[...regvariant.options].some(o=>o.value===pick))regvariant.value=pick;
+ const printingText=printing.firstEdition===true?'Drukvariant: <b>1st Edition</b> (stempel herkend) — automatisch geselecteerd.':printing.firstEdition===false?(printing.printingId?'Drukvariant: geen 1st Edition-stempel gezien — <b>Unlimited</b> automatisch geselecteerd.'+(printing.misprintAlternatives?.length?' (Een zeldzame misdrukvariant staat ook in de lijst.)':''):'Geen 1st Edition-stempel gezien. Kies zelf of het Unlimited of Shadowless is.'):'Controleer de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited).';
+ // Scanned card next to the catalog example, so the user compares both.
+ let scanThumb='';try{const src=window.lastScanVisualCanvas;if(src){const t=document.createElement('canvas');t.width=340;t.height=Math.round(340*src.height/src.width);t.getContext('2d').drawImage(src,0,0,t.width,t.height);scanThumb=t.toDataURL('image/jpeg',.8)}}catch(e){}
+ // Only the user's own scan: the catalog image is often a 1st Edition scan and confused testers.
+ const fig=box.querySelector('figure');if(scanThumb){const html='<figure style="float:right;width:170px;margin:0 0 8px 10px"><img src="'+scanThumb+'" style="width:170px;object-fit:contain;border-radius:8px" alt="Jouw scan"><figcaption class="muted" style="font-size:11px">Jouw scan</figcaption></figure>';if(fig)fig.outerHTML=html;else box.querySelector('.panel')?.insertAdjacentHTML('afterbegin',html)}
+ box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. '+printingText+' Controleer en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+// Warm-up: load OpenCV, the English OCR worker and the catalog in the
+// background as soon as the scanner screen opens, so a photo can be processed
+// immediately instead of waiting for ~30 MB of runtime to load first.
+let scannerWarmUp=null;
+function warmUpScanner(){
+ if(scannerWarmUp)return scannerWarmUp;
+ scannerWarmUp=(async()=>{
+  try{
+   await window.KantoCardVision?.loadOpenCV();
+   const {warmUpOcr}=await import('./src/ocr-adapter.mjs');await warmUpOcr('en');
+   const {KantoCatalog}=await import('./src/catalog-loader.mjs');
+   window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+   await Promise.all([window.kanto151Catalog.loadLanguage('en'),window.kanto151Catalog.loadSetMetadata()]);
+  }catch(e){scannerWarmUp=null}
+ })();
+ return scannerWarmUp;
+}
+// ---- Batch scanning: several photos from the library, one card per photo.
+// Each photo goes through the same recognition as a single scan; the user
+// reviews one list and adds the selected cards in one go.
+let batchRows=[];
+function printingLabel(record,p){const v=printingVariantLabel(record,p);return [v.edition,v.finish,v.promoStamp,v.other].filter(Boolean).join(' · ')||'Variant'}
+async function recognizePhotoFile(file){
+ const bitmap=await createImageBitmap(file);
+ try{
+  const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext('2d',{willReadFrequently:true}).drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const full=document.createElement('canvas');full.width=bitmap.width;full.height=bitmap.height;full.getContext('2d').drawImage(bitmap,0,0);
+  const {KantoCatalog}=await import('./src/catalog-loader.mjs');const {recognizeCardPhoto}=await import('./src/recognition-pipeline.mjs');
+  window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+  const result=await recognizeCardPhoto({sourceCanvas:canvas,fullResolutionCanvas:full,language:document.getElementById('scanlang')?.value||'auto',catalog:window.kanto151Catalog});
+  // Thumbnail of the whole photo, shown when no card outline was found.
+  result.photoThumb=result.status==='needs-better-photo'?thumbFrom(canvas):'';
+  full.width=full.height=canvas.width=canvas.height=0;
+  return result;
+ }finally{bitmap.close?.()}
+}
+function thumbFrom(canvas){try{const t=document.createElement('canvas');t.width=200;t.height=Math.round(200*canvas.height/canvas.width);t.getContext('2d').drawImage(canvas,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}catch(e){return ''}}
+async function batchScan(files){
+ if(!files.length)return;
+ batchRows=[];document.getElementById('preview').innerHTML='';
+ const status=document.getElementById('scanstatus'),out=document.getElementById('scanresult');out.innerHTML='';
+ for(const [i,file] of files.entries()){
+  status.textContent='Kaart '+(i+1)+' van '+files.length+' herkennen…';
+  const row={name:file.name,thumb:'',status:'error',candidates:[],chosen:0,printingId:null,dex:null,include:false,error:''};
+  try{
+   const r=await recognizePhotoFile(file);
+   if(r.status==='needs-better-photo'){row.status='nodetect';row.error=r.reason;row.thumb=r.photoThumb||''}
+   else{
+    row.thumb=r.visualCanvas?thumbFrom(r.visualCanvas):'';
+    const id=r.identification||{};
+    row.status=id.status==='confirmed'?'confirmed':r.candidates.length?'uncertain':'none';
+    row.candidates=r.candidates.filter(c=>c.language==='en'||c.language==='ja').slice(0,5).map(c=>c.record);
+    const idx=row.candidates.findIndex(c=>c.recordId===id.candidateRecordId);row.chosen=idx>=0?idx:0;
+    const pr=id.printing||{};row.printingId=pr.printingId||defaultPrintingId(row.candidates[row.chosen]);
+    row.firstEdition=pr.firstEdition;
+    row.dex=id.pokemon?.dexIds?.length===1?id.pokemon.dexIds[0]:null;
+    row.include=row.status==='confirmed';
+   }
+  }catch(e){row.error=e.message}
+  batchRows.push(row);renderBatch();
+ }
+ status.textContent=files.length+' foto(\'s) verwerkt. Controleer de lijst en voeg de geselecteerde kaarten toe.';
+}
+function batchRecord(row){return row.candidates[row.chosen]||null}
+// Regular printing first: not 1st Edition, not reverse, no special/misprint tag.
+function defaultPrintingId(rec){const ps=rec?.printings||[];const isFirst=p=>p.variant?.edition==='1st Edition';const pick=ps.find(p=>!isFirst(p)&&p.variant?.finish!=='reverse'&&!p.variant?.other)||ps.find(p=>!isFirst(p))||ps[0];return pick?.printingId||null}
+function renderBatch(){
+ const badge={confirmed:'<b style="color:#1d7a3d">Herkend</b>',uncertain:'<b style="color:#8a5a00">Onzeker — kies zelf</b>',none:'<b style="color:#a33">Niet herkend</b>',nodetect:'<b style="color:#a33">Geen kaart gevonden</b>',error:'<b style="color:#a33">Fout</b>'};
+ const rows=batchRows.map((row,i)=>{
+  const rec=batchRecord(row);
+  const cands=row.status!=='confirmed'&&row.candidates.length?'<select onchange="batchRows['+i+'].chosen=Number(this.value);batchRows['+i+'].printingId=defaultPrintingId(batchRecord(batchRows['+i+']));renderBatch()">'+row.candidates.map((c,k)=>'<option value="'+k+'"'+(k===row.chosen?' selected':'')+'>'+esc(c.cardIdentity?.name+' · '+(c.set?.name||'')+' · '+(c.collectorNumber?.raw||'–'))+'</option>').join('')+'</select>':'';
+  const prints=rec?'<select onchange="batchRows['+i+'].printingId=this.value">'+(rec.printings||[]).map(p=>'<option value="'+esc(p.printingId)+'"'+(p.printingId===row.printingId?' selected':'')+'>'+esc(printingLabel(rec,p))+'</option>').join('')+'</select>':'';
+  const pNote=row.firstEdition===true?'1st Edition-stempel gezien':row.firstEdition===false?'geen 1st Edition-stempel gezien':'';
+  return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan" style="width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
+ }).join('');
+ const count=batchRows.filter(r=>r.status==='confirmed').length;
+ document.getElementById('scanresult').innerHTML='<div class="panel"><b>Meerdere kaarten</b><p class="muted">'+count+' van '+batchRows.length+' automatisch herkend. Controleer per kaart de druk; onzekere kaarten staan uit tot je ze aanvinkt.</p>'+rows+'<div class="actions"><button class="btn green" onclick="commitBatch()">Voeg geselecteerde kaarten toe</button></div></div>';
+}
+function commitBatch(){
+ let added=0;
+ for(const row of batchRows){
+  const rec=batchRecord(row);if(!row.include||!rec)continue;
+  const dex=row.dex&&rec.pokemonDexIds?.includes(row.dex)?row.dex:(rec.pokemonDexIds?.length===1?rec.pokemonDexIds[0]:null);
+  if(!dex)continue;
+  const p=(rec.printings||[]).find(x=>x.printingId===row.printingId)||(rec.printings||[])[0];
+  state.cards.push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),dex,name:rec.cardIdentity?.name,cardName:rec.cardIdentity?.name,cardId:rec.source?.sourceCardId,cardNo:rec.collectorNumber?.raw,setId:rec.set?.setId,setName:rec.set?.name,lang:rec.language||'en',variant:p?printingLabel(rec,p):'',printingId:p?.printingId||null,variantData:p?.variant||null,image:rec.images?.sourceBaseUrl||'',addedAt:new Date().toISOString()});
+  added++;row.include=false;row.added=true;
+ }
+ save();renderBatch();
+ document.getElementById('scanstatus').textContent=added+' kaart(en) toegevoegd aan je verzameling.';
+}
+async function scanPhoto(file){
+ if(!file)return;
+ photoFile=file;const url=URL.createObjectURL(file);
+ document.getElementById('preview').innerHTML='<img src="'+url+'" alt="Kaartfoto">';
+ document.getElementById('scanstatus').textContent='Foto laden…';
+ document.getElementById('scanresult').innerHTML='';
+ let bitmap=null;
+ try{
+  bitmap=await createImageBitmap(file);
+  if(!bitmap.width||!bitmap.height)throw Error('De foto heeft geen geldige afmetingen.');
+  const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const context=canvas.getContext('2d',{willReadFrequently:true});
+  if(!context)throw Error('De foto kan niet worden voorbereid.');
+  context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const fullCanvas=document.createElement('canvas');
+  fullCanvas.width=bitmap.width;fullCanvas.height=bitmap.height;
+  const fullContext=fullCanvas.getContext('2d');
+  if(!fullContext)throw Error('De originele fotoresolutie kan niet worden voorbereid.');
+  fullContext.drawImage(bitmap,0,0);
+  const {KantoCatalog}=await import('./src/catalog-loader.mjs');
+  const {recognizeCardPhoto}=await import('./src/recognition-pipeline.mjs');
+  window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+  const language=document.getElementById('scanlang')?.value||'auto';
+  const result=await recognizeCardPhoto({
+   sourceCanvas:canvas,
+   fullResolutionCanvas:fullCanvas,
+   language,
+   catalog:window.kanto151Catalog,
+   onStage:stage=>{document.getElementById('scanstatus').textContent=stage+'…'}
+  });
+  if(result.status==='needs-better-photo'){
+   document.getElementById('scanstatus').textContent='Kaart niet betrouwbaar gevonden.';
+   document.getElementById('scanresult').innerHTML='<div class="notice"><b>Maak een nieuwe foto</b><p>'+esc(result.reason)+'</p>Leg één kaart volledig in beeld, recht en scherp, zonder andere kaarten eromheen.</div>';
    return;
   }
-  document.getElementById('scanstatus').textContent=matches.length+' kaart(en) met exact kaartnummer gevonden.';
-  box.innerHTML='<div class="panel"><b>Kaartnummer-match</b><p class="muted">'+matches.length+' overeenkomst(en) voor '+esc(NAMES[dex-1])+' · nummer '+esc(cardNo)+'. Controleer de setafbeelding.</p>'+matches.slice(0,20).map(x=>'<div class="cardentry">'+(x.image?'<img src="'+esc(x.image)+'/low.webp" loading="lazy">':'')+'<div style="flex:1"><b>'+esc(x.cardName)+'</b><small>'+esc(x.setName)+' · '+esc(x.localId)+' · '+esc(x.releaseDate||'')+'</small></div><button class="btn" onclick="scanChooseCard(\''+esc(x.setId)+'\',\''+esc(x.cardId)+'\')">Kies</button></div>').join('')+'</div>';
- }catch(e){document.getElementById('scanstatus').textContent='Catalogus niet bereikbaar: '+e.message;document.getElementById('scanresult').innerHTML='<button class="btn" onclick="continueScanToCatalog()">Open vintage catalogus</button>'}
-}
-function retryScanMatch(){const dex=Number(document.getElementById('scandex')?.value||scanDexGuess||1);const n=document.getElementById('retrycardnumber')?.value.trim().match(/\d{1,3}/);if(!n){document.getElementById('scanstatus').textContent='Vul eerst het kaartnummer in.';return}findScannedCandidates(dex,n[0])}
-async function scanChooseCard(setId,cardId){show('catalog');await openSet(setId,'en');await chooseCard(cardId)}
-async function scanPhoto(file){if(!file)return;photoFile=file;let u=URL.createObjectURL(file);document.getElementById('preview').innerHTML='<img src="'+u+'" alt="Kaartfoto">';document.getElementById('scanstatus').textContent='Foto geladen. Kaarttekst wordt lokaal uitgelezen…';document.getElementById('scanresult').innerHTML='';
-try{
- if(!window.Tesseract){await new Promise((ok,no)=>{let sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
- const full=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')document.getElementById('scanstatus').textContent='Kaarttekst uitlezen '+Math.round((m.progress||0)*100)+'%'}});
- ocrText=full.data.text||'';
- let number=null;
- const pair=ocrText.match(/\b(\d{1,3})\s*[\/|]\s*(\d{1,3})\b/);
- if(pair&&Number(pair[1])>0)number=pair[1];
- // Read the bottom edge separately: card numbers are printed at the lower-right corner.
- const bitmap=await createImageBitmap(file);
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- const sx=Math.floor(bitmap.width*.06), sy=Math.floor(bitmap.height*.73), sw=Math.floor(bitmap.width*.88), sh=Math.floor(bitmap.height*.20);
- canvas.width=sw*3;canvas.height=sh*3;
- ctx.drawImage(bitmap,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
- const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
- for(let i=0;i<pixels.data.length;i+=4){const v=(pixels.data[i]*.299+pixels.data[i+1]*.587+pixels.data[i+2]*.114);const c=Math.max(0,Math.min(255,(v-115)*2.1+128));pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=c}
- ctx.putImageData(pixels,0,0);
- const bottom=await Tesseract.recognize(canvas,'eng',{logger:m=>{if(m.status==='recognizing text')document.getElementById('scanstatus').textContent='Kaartnummer uitlezen '+Math.round((m.progress||0)*100)+'%'},tessedit_char_whitelist:'0123456789/|'});
- const bottomText=bottom.data.text||'';
- const bottomPair=bottomText.match(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/);
- if(bottomPair&&Number(bottomPair[1])>0)number=bottomPair[1];
- scanNumberGuess=number;
- const low=ocrText.toLowerCase();
- const hits=NAMES.map((n,i)=>({n,i,score:low.includes(n.toLowerCase())?1:0})).filter(x=>x.score);
- scanDexGuess=hits.length?hits[0].i+1:null;
- document.getElementById('scanresult').innerHTML='<div class="panel"><b>Uitgelezen gegevens</b><p class="muted" style="white-space:pre-wrap">'+esc(ocrText.slice(0,250))+'</p><label>Herkenning Pokémon</label><select id="scandex">'+NAMES.map((n,i)=>'<option value="'+(i+1)+'" '+(scanDexGuess===i+1?'selected':'')+'>#'+String(i+1).padStart(3,'0')+' '+n+'</option>').join('')+'</select><label>Kaartnummer</label><input id="scannumber" type="text" inputmode="numeric" pattern="[0-9]*" value="'+esc(scanNumberGuess||'')+'" placeholder="Alleen het getal vóór de slash, bv. 67"><p class="muted">De scanner leest het nummer apart uit de onderrand van de kaart. Je hoeft geen slash of totaal aantal in te voeren.</p><button class="btn green" onclick="runFreeMatch()">Zoek kaart en set</button></div>';
- document.getElementById('scanstatus').textContent=scanNumberGuess?'Pokémon en kaartnummer uitgelezen. Controleer en zoek de kaart.':'Pokémon herkend. Het kaartnummer kon niet automatisch worden gelezen; vul alleen het getal vóór de slash in.';
- }catch(e){document.getElementById('scanstatus').textContent='OCR kon niet worden gestart: '+e.message;document.getElementById('scanresult').innerHTML='<button class="btn" onclick="show(\'catalog\')">Open catalogus</button>'}
+  window.lastScanVisualCanvas=result.visualCanvas;
+  // Evidence fusion already combined name, number, set total and the offline
+  // visual index. Re-sorting by visual score alone would let a reprint with
+  // identical artwork outrank the card on the photo, so only the legacy
+  // text ranking still goes through applyVisualRanking.
+  window.lastScanResult=result;
+  let scanCandidates=result.rankingMethod==='evidence-fusion'?result.candidates:await applyVisualRanking(result.candidates,result.visualCanvas);
+  const ocrSummary=result.results.map(x=>{
+   const nameReads=(x.ocr.namePasses||[]).map((p,i)=>'Naam OCR '+(i+1)+': '+(p.text||'[leeg]')+' ('+Math.round(p.confidence??0)+'%)').join(' | ');
+   const reads=(x.ocr.numberPasses||[]).map((p,i)=>'Nummer OCR '+(i+1)+': '+(p.text||'[leeg]')+' ('+Math.round(p.confidence??0)+'%)').join(' | ');
+   return (x.language==='ja'?'Japans':'Engels')+': '+(x.ocr.nameText||'[naam niet eenduidig]')+' ('+Math.round(x.ocr.nameConfidence??0)+'%) · nummer '+(x.parsedNumber?x.parsedNumber.number+'/'+x.parsedNumber.total:'niet eenduidig gelezen')+'\n'+nameReads+'\n'+reads;
+  }).join('\n');
+  window.scanNameTextByLanguage=Object.fromEntries(result.results.map(x=>[x.language,x.ocr.nameText||'']));
+  window.scanNameText=result.results.map(x=>x.ocr.nameText).filter(Boolean).join(' ');
+  scanNumberGuess=result.results.find(x=>x.parsedNumber)?.parsedNumber?.number||'';
+  scanDexGuess=null;
+  const manual='<div class="panel"><b>Gecontroleerde zoekgegevens</b><p class="muted" style="white-space:pre-wrap">'+esc(ocrSummary)+'</p><label>Bevestig de Pokémon</label><select id="scandex"><option value="">Niet bevestigd — kies Pokémon</option>'+NAMES.map((n,i)=>'<option value="'+(i+1)+'">#'+String(i+1).padStart(3,'0')+' '+n+'</option>').join('')+'</select><label>Kaartnummer (optioneel)</label><input id="scannumber" type="text" inputmode="text" autocapitalize="off" value="'+esc(scanNumberGuess)+'" placeholder="Bijvoorbeeld 47/102"><p class="muted">Bij veel oudere Japanse kaarten ontbreekt een gedrukt kaartnummer. De naamherkenning blijft dan bruikbaar.</p><button class="btn green" onclick="runFreeMatch()">Zoek in beide catalogi</button></div>';
+  document.getElementById('scanresult').innerHTML=renderIdentification(result.identification)+manual+renderScanCandidateList(scanCandidates);
+  await applyScanIdentification(result,scanCandidates);
+  document.getElementById('scanstatus').textContent=result.candidates.length+' kandidaten gevonden. Controleer de kaart en drukvariant voordat je registreert.';
+ }catch(e){
+  document.getElementById('scanstatus').textContent='Scannen mislukt: '+e.message;
+  document.getElementById('scanresult').innerHTML='<div class="notice">'+esc(e.message)+'</div>';
+ }finally{
+  if(bitmap)bitmap.close?.();
+ }
 }
 function setManualDex(n){document.getElementById('scandex').value=n}
 function continueScanToCatalog(){let n=Number(document.getElementById('scandex').value);let name=NAMES[n-1];show('catalog');document.getElementById('setquery').value='';document.getElementById('setstatus').textContent='Je bevestigde Pokémon is '+name+'. Kies de juiste taal en vintage set. Filter daarna de kaarten op de Pokémon-naam.';document.getElementById('setquery').focus();}
-document.getElementById('camera').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('upload').addEventListener('change',e=>scanPhoto(e.target.files[0]));
-function exportData(){let blob=new Blob([JSON.stringify({app:'Kanto 151 Vintage',version:2,cards:state.cards},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kanto151-backup.json';a.click();URL.revokeObjectURL(a.href)}
-document.getElementById('importfile').addEventListener('change',async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.cards))throw Error();if(confirm('Back-up importeren en huidige collectie vervangen?')){state={cards:x.cards};save();alert('Back-up geïmporteerd.')}}catch{alert('Ongeldig back-upbestand.')}});
+document.getElementById('camera').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('upload').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('uploadbatch').addEventListener('change',e=>{batchScan([...e.target.files]);e.target.value=''});
+const BACKUPKEY='kanto151_lastbackup';
+function lastBackup(){try{return JSON.parse(localStorage.getItem(BACKUPKEY)||'null')}catch(e){return null}}
+async function exportData(){
+ const stamp=new Date().toISOString().slice(0,10);
+ const name='kanto151-backup-'+stamp+'-'+state.cards.length+'kaarten.json';
+ const text=JSON.stringify({app:'Kanto 151 Vintage',version:2,exportedAt:new Date().toISOString(),cards:state.cards},null,2);
+ const file=new File([text],name,{type:'application/json'});
+ let done=false;
+ // iPhone: the share sheet offers "Bewaar in Bestanden", iCloud Drive, mail, ...
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Kanto 151 back-up'});done=true}}catch(e){if(e&&e.name==='AbortError')return}
+ if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ try{localStorage.setItem(BACKUPKEY,JSON.stringify({at:new Date().toISOString(),count:state.cards.length}))}catch(e){}
+ renderBackupReminder();
+}
+// Reminder when cards were added since the last back-up.
+function renderBackupReminder(){
+ const el=document.getElementById('backupreminder');if(!el)return;
+ const lb=lastBackup(),n=state.cards.length,since=lb?n-lb.count:n;
+ if(!n){el.innerHTML='';return}
+ const when=lb?new Date(lb.at).toLocaleDateString('nl-NL'):null;
+ const warn=!lb||since>=10||Date.now()-new Date(lb.at).getTime()>14*864e5;
+ el.innerHTML='<div class="'+(warn?'notice':'panel')+'"><b>Back-up</b><p class="muted">'+(lb?'Laatste back-up: '+when+' ('+lb.count+' kaarten). '+(since>0?since+' kaart(en) erbij sinds toen.':'Alles is geback-upt.'):'Je hebt nog geen back-up gemaakt. Je verzameling staat alleen in Safari op deze telefoon.')+'</p><div class="actions"><button class="btn'+(warn?' green':' light')+'" onclick="exportData()">Back-up maken</button></div></div>';
+}
+document.getElementById('importfile').addEventListener('change',async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.cards))throw Error();
+ const known=new Set(state.cards.map(c=>c.uid));const fresh=x.cards.filter(c=>!known.has(c.uid));
+ if(!state.cards.length||confirm('Back-up met '+x.cards.length+' kaarten.\n\nOK = samenvoegen ('+fresh.length+' nieuwe kaarten toevoegen, niets verwijderen)\nAnnuleren = kiezen voor vervangen'))state.cards=state.cards.concat(fresh);
+ else if(confirm('Huidige verzameling ('+state.cards.length+' kaarten) VERVANGEN door de back-up?'))state={cards:x.cards};else return;
+ save();alert('Back-up ingelezen. Je verzameling bevat nu '+state.cards.length+' kaarten.')}catch{alert('Ongeldig back-upbestand.')}finally{e.target.value=''}});
 function resetData(){if(confirm('Weet je zeker dat je alle geregistreerde kaarten wilt verwijderen?')){state={cards:[]};save()}}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-renderQuickSets();renderAll();
+renderQuickSets();renderAll();renderBackupReminder();try{navigator.storage?.persist?.()}catch(e){}
 </script></body></html>
