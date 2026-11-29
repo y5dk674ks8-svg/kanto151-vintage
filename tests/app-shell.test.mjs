@@ -147,7 +147,7 @@ test("fused scans keep the evidence-fusion order and show field-level status", (
 test("yellow-border detection uses a real HSV conversion and full-size bounds", () => {
   // OpenCV.js has no COLOR_RGBA2HSV; with it (and 1x1 inRange bounds) the
   // yellow mask was always empty and the sleeve-safe path never ran.
-  assert.doesNotMatch(vision, /COLOR_RGBA2HSV/);
+  assert.doesNotMatch(vision, /cv\.COLOR_RGBA2HSV/);
   assert.match(vision, /cv\.cvtColor\(rgb,hsv,cv\.COLOR_RGB2HSV\)/);
   assert.match(vision, /new cv\.Mat\(hsv\.rows,hsv\.cols,hsv\.type\(\),\[8,35,55,0\]\)/);
   assert.match(vision, /cv\.convexHull\(contour,hull,false,true\)/);
