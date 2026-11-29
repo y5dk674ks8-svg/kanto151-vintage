@@ -1,0 +1,88 @@
+[
+ {
+  "recordId": "en:base2-64",
+  "language": "en",
+  "source": {
+   "provider": "TCGdex",
+   "sourceCardId": "base2-64",
+   "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base2-64",
+   "retrievedAt": "2026-11-29T18:50:39.562Z"
+  },
+  "cardIdentity": {
+   "name": "Poké Ball",
+   "category": "Trainer",
+   "trainerType": null,
+   "illustrator": null,
+   "rarity": null
+  },
+  "pokemonDexIds": [],
+  "pokemonNames": [],
+  "set": {
+   "setId": "base2",
+   "name": "Jungle",
+   "releaseDate": "1999-06-16",
+   "series": null,
+   "isPromo": false
+  },
+  "collectorNumber": {
+   "raw": "64",
+   "normalized": null,
+   "total": null
+  },
+  "images": {
+   "sourceBaseUrl": "https://assets.tcgdex.net/en/base/base2/64",
+   "lowUrl": "https://assets.tcgdex.net/en/base/base2/64/low.webp",
+   "highUrl": "https://assets.tcgdex.net/en/base/base2/64/high.webp",
+   "localPath": null,
+   "sha256": null,
+   "available": true
+  },
+  "printings": [
+   {
+    "printingId": "en:base2-64:unlimited",
+    "variant": {
+     "edition": "Unlimited",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   },
+   {
+    "printingId": "en:base2-64:1st-edition",
+    "variant": {
+     "edition": "1st Edition",
+     "shadowless": null,
+     "finish": "normal",
+     "promoStamp": null,
+     "other": null
+    },
+    "sourceVariants": null,
+    "sourceDetailedVariants": null,
+    "verificationStatus": "derived",
+    "evidence": [
+     {
+      "kind": "derived",
+      "description": "Derived from the set's known print runs; TCGdex card API unavailable at build time."
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "recordStatus": "needs-review",
+   "issues": [
+    "Trainer record imported from TCGdex; not yet manually verified.",
+    "Card list from raw set snapshot; printings derived, not from TCGdex variant data."
+   ]
+  }
+ }
+]

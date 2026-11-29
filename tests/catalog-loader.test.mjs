@@ -114,3 +114,13 @@ test("Jungle 'reverse' printings from TCGdex are corrected to Unlimited normal",
   assert.ok(rhydon.printings.every(p => p.variant.finish !== "reverse"));
   assert.ok(rhydon.printings.some(p => p.variant.edition === "Unlimited" && p.variant.finish === "normal"));
 });
+
+test("trainer catalog: Base Set has 26 trainers, no energy, no dex ids", () => {
+  const fs = require_fs();
+  const base = JSON.parse(fs.readFileSync("catalog/trainers/en/base1.json", "utf8"));
+  assert.equal(base.length, 26);
+  assert.ok(base.every(r => r.cardIdentity.category === "Trainer" && r.pokemonDexIds.length === 0));
+  assert.ok(!base.some(r => / Energy$/.test(r.cardIdentity.name)));
+  assert.ok(base.some(r => r.cardIdentity.name === "Bill" && r.collectorNumber.raw === "91"));
+});
+function require_fs() { return globalThis.process.getBuiltinModule("node:fs"); }

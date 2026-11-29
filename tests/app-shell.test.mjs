@@ -224,3 +224,10 @@ test("help page: reachable from Meer, offered once on first launch", () => {
   assert.match(script, /'settings','help'\]/);
   assert.match(script, /kanto151_seenhelp/);
 });
+
+test("home shows progress per set and trainers are saved without a dex number", () => {
+  assert.match(script, /async function renderHomeProgress\(\)/);
+  assert.match(script, /\['base1','Base Set'\]/);
+  assert.match(script, /dex:trainer\?null:dex/);
+  assert.match(script, /dex:isTrainer\?null:dex/);
+});

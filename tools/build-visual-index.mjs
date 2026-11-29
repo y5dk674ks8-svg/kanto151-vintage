@@ -35,7 +35,9 @@ const ART_GROUP_THRESHOLD = Number(args["art-threshold"] ?? 0.92);
 const HASH_GROUP_THRESHOLD = Number(args["hash-threshold"] ?? 0.78);
 
 const index = JSON.parse(fs.readFileSync(path.join(root, "catalog/index.json"), "utf8"));
-const records = index.languages[language].flatMap(set =>
+const trainerIndexFile = path.join(root, "catalog/trainers/index.json");
+const trainerSets = fs.existsSync(trainerIndexFile) ? (JSON.parse(fs.readFileSync(trainerIndexFile, "utf8")).languages?.[language] ?? []) : [];
+const records = [...index.languages[language], ...trainerSets].flatMap(set =>
   JSON.parse(fs.readFileSync(path.join(root, "catalog", set.path), "utf8")));
 
 export async function decodeImage(file) {

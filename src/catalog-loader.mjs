@@ -210,12 +210,34 @@ export class KantoCatalog {
       }
     };
     await Promise.all(Array.from({ length: Math.min(concurrency, sets.length) }, worker));
-    return results.flat();
+    return results.flat().concat(await this.loadTrainers(language));
   }
 
   async search(language, query, { limit = 30 } = {}) {
     const records = await this.loadLanguage(language);
     return rankCatalogCandidates(records, query).slice(0, limit);
+  }
+
+  /**
+   * Trainer cards (catalog/trainers/<language>/*.json). Optional: a missing
+   * trainer index simply yields no trainer records.
+   */
+  async loadTrainers(language) {
+    const key = "trainers/" + language;
+    if (this.loadedSets.has(key)) return this.loadedSets.get(key);
+    let records = [];
+    try {
+      const response = await this.fetchImpl(this.baseUrl + "trainers/index.json", { cache: "no-cache" });
+      if (response.ok) {
+        const index = await response.json();
+        for (const entry of index.languages?.[language] ?? []) {
+          const file = await this.fetchImpl(this.baseUrl + entry.path, { cache: "no-cache" });
+          if (file.ok) records = records.concat(await file.json());
+        }
+      }
+    } catch { records = []; }
+    this.loadedSets.set(key, records);
+    return records;
   }
 
   /** Printed set totals / numbering style (catalog/set-metadata.json); null when absent. */
