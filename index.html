@@ -31,7 +31,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 @media(min-width:620px){.grid,.cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
 <body>
-<header><h1>⚡ Kanto 151 Vintage</h1><p>Je eigen collectie van de originele 151 · 1996–2002</p><span class="preview-badge">ONTWIKKELPREVIEW · NIET PRODUCTIE</span></header>
+<header><h1>⚡ Kanto 151 Vintage</h1><p>Je eigen collectie van de originele 151 · 1996–2002</p><span class="preview-badge">ONTWIKKELPREVIEW · NIET PRODUCTIE</span><div id="buildlabel" style="margin-top:6px;font-size:12px;opacity:.85">Scanner-build <b id="buildid"></b></div><div id="updatebanner" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3c4;color:#5a4300;font-size:13px">Er is een nieuwere versie (<b id="newbuildid"></b>). <button class="btn" style="padding:4px 10px;margin-left:6px" onclick="reloadToLatest()">Nu bijwerken</button></div></header>
 <main>
 <section id="home">
 <div class="panel stats"><div class="statrow"><div><div class="muted">KANTO POKÉDEX</div><div class="big"><span id="count">0</span><span class="muted"> / 151</span></div></div><div style="text-align:right"><b id="pct">0%</b><div class="muted">voltooid</div></div></div><div class="track"><div class="fill" id="progress"></div></div><div class="three"><div><b id="owned">0</b><span>Pokémon verzameld</span></div><div><b id="missing">151</b><span>Nog te zoeken</span></div><div><b id="totalcards">0</b><span>Kaarten geregistreerd</span></div></div></div>
@@ -68,6 +68,24 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <nav class="bottom"><button id="nav-home" class="active" onclick="show('home')">⌂<br>Overzicht</button><button id="nav-collection" onclick="show('collection')">▦<br>Pokédex</button><button id="nav-scanner" onclick="show('scanner')">◎<br>Scannen</button><button id="nav-inventory" onclick="show('inventory')">▤<br>Mijn kaarten</button><button id="nav-settings" onclick="show('settings')">⚙<br>Meer</button></nav>
 <script src="./src/card-vision.js"></script>
 <script>
+// Single source of truth for the visible build number; version.json on the
+// server carries the newest one. A test keeps both in sync.
+const SCANNER_BUILD='2026.11.29-09';
+document.getElementById('buildid').textContent=SCANNER_BUILD;
+async function checkForNewBuild(){
+ try{
+  const r=await fetch('./version.json',{cache:'no-store'});if(!r.ok)return;
+  const v=await r.json();
+  if(v.build&&v.build!==SCANNER_BUILD){document.getElementById('newbuildid').textContent=v.build;document.getElementById('updatebanner').classList.remove('hidden')}
+ }catch(e){}
+}
+async function reloadToLatest(){
+ try{const regs=await navigator.serviceWorker?.getRegistrations?.();await Promise.all((regs||[]).map(r=>r.update().catch(()=>{})));
+  const keys=await caches?.keys?.();await Promise.all((keys||[]).filter(k=>k.startsWith('kanto151-')).map(k=>caches.delete(k)));}catch(e){}
+ location.reload();
+}
+checkForNewBuild();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForNewBuild()});
+
 const NAMES=["Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot", "Rattata", "Raticate", "Spearow", "Fearow", "Ekans", "Arbok", "Pikachu", "Raichu", "Sandshrew", "Sandslash", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Vulpix", "Ninetales", "Jigglypuff", "Wigglytuff", "Zubat", "Golbat", "Oddish", "Gloom", "Vileplume", "Paras", "Parasect", "Venonat", "Venomoth", "Diglett", "Dugtrio", "Meowth", "Persian", "Psyduck", "Golduck", "Mankey", "Primeape", "Growlithe", "Arcanine", "Poliwag", "Poliwhirl", "Poliwrath", "Abra", "Kadabra", "Alakazam", "Machop", "Machoke", "Machamp", "Bellsprout", "Weepinbell", "Victreebel", "Tentacool", "Tentacruel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash", "Slowpoke", "Slowbro", "Magnemite", "Magneton", "Farfetch'd", "Doduo", "Dodrio", "Seel", "Dewgong", "Grimer", "Muk", "Shellder", "Cloyster", "Gastly", "Haunter", "Gengar", "Onix", "Drowzee", "Hypno", "Krabby", "Kingler", "Voltorb", "Electrode", "Exeggcute", "Exeggutor", "Cubone", "Marowak", "Hitmonlee", "Hitmonchan", "Lickitung", "Koffing", "Weezing", "Rhyhorn", "Rhydon", "Chansey", "Tangela", "Kangaskhan", "Horsea", "Seadra", "Goldeen", "Seaking", "Staryu", "Starmie", "Mr. Mime", "Scyther", "Jynx", "Electabuzz", "Magmar", "Pinsir", "Tauros", "Magikarp", "Gyarados", "Lapras", "Ditto", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Porygon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Mewtwo", "Mew"];
 const DBKEY='kanto151_v2';
 let state=JSON.parse(localStorage.getItem(DBKEY)||'{"cards":[]}');

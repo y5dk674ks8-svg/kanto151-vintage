@@ -178,3 +178,13 @@ test("printings are named explicitly so Unlimited is never shown as bare 'normal
 test("service worker revalidates so a new build is used on the next load", () => {
   assert.match(serviceWorker, /fetch\(request, \{ cache: "no-cache" \}\)/);
 });
+
+test("visible build number matches version.json so testers can see which build they run", () => {
+  const version = JSON.parse(fs.readFileSync("version.json", "utf8"));
+  const embedded = script.match(/const SCANNER_BUILD='([^']+)'/);
+  assert.ok(embedded, "SCANNER_BUILD constant missing");
+  assert.equal(embedded[1], version.build, "bump SCANNER_BUILD and version.json together");
+  assert.match(html, /id="buildid"/);
+  assert.match(script, /fetch\('\.\/version\.json',\{cache:'no-store'\}\)/);
+  assert.match(script, /function reloadToLatest\(\)/);
+});
