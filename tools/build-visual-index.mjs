@@ -135,6 +135,30 @@ for (const group of byKey.values()) {
   if (ra !== rb) { parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb); catalogPairs++; }
 }
 
+// Cross-set reprints (Base Set 2 and Legendary Collection reuse Base, Jungle
+// and Fossil artwork): same card name and illustrator plus a moderate visual
+// check (art >= 0.80) so that e.g. Base Set and Jungle Pikachu (same
+// illustrator, different drawing) stay apart. Measured: 14 extra pairs.
+const REPRINT_FAMILY = new Set(["base1", "base2", "base3", "base4", "lc"]);
+const byNameIllustrator = new Map();
+for (const item of built) {
+  const r = item.record;
+  if (!REPRINT_FAMILY.has(r.set?.setId) || !r.cardIdentity?.illustrator) continue;
+  const key = r.cardIdentity.name + "|" + r.cardIdentity.illustrator;
+  if (!byNameIllustrator.has(key)) byNameIllustrator.set(key, []);
+  byNameIllustrator.get(key).push(item);
+}
+let reprintPairs = 0;
+for (const items of byNameIllustrator.values()) {
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const a = items[i], b = items[j];
+    if (a.record.set.setId === b.record.set.setId) continue;
+    if (compareDescriptors(a.descriptor, b.descriptor).components.art < 0.8) continue;
+    const ra = find(a.record.recordId), rb = find(b.record.recordId);
+    if (ra !== rb) { parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb); reprintPairs++; }
+  }
+}
+
 const payload = {
   language,
   descriptorVersion: DESCRIPTOR_VERSION,
@@ -162,5 +186,6 @@ console.log(JSON.stringify({
   language, indexed: payload.records.length, missing: payload.missing.length,
   sharedArtGroups: [...groups.values()].filter(count => count > 1).length,
   catalogPairs,
+  reprintPairs,
   pairArtSimilarityTop: pairs.sort((x, y) => y.art - x.art).slice(0, 5)
 }, null, 1));

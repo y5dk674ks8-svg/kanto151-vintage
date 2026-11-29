@@ -1,4 +1,4 @@
-import { recognizeCardText } from "./ocr-adapter.mjs";
+import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.mjs";
 import { fuseCandidates, decideIdentity, knownPrintedTotals } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
@@ -10,6 +10,35 @@ function vocabularyFor(records) {
 }
 
 const MAX_VINTAGE_SET_TOTAL = 250;
+
+/**
+ * Evidence from all footer passes, also when no full number was agreed:
+ *  - total: a printed set total read by >= 2 passes and no competing total
+ *    ("4/62", "34/62", "54/62" -> 62 = Fossil).
+ *  - copyright2000: true for "©1999-2000", false for "©1999 Wizards", else null.
+ */
+export function footerEvidenceFrom(passes, knownTotals) {
+  const totals = new Map();
+  let has2000 = false, has1999 = false;
+  for (const pass of passes) {
+    const text = String(pass?.text ?? "");
+    if (/1999\s*[-–—.]?\s*2000/.test(text)) has2000 = true;
+    else if (/1999\s*W/i.test(text)) has1999 = true;
+    const seen = new Set();
+    for (const match of text.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{2,3})(?!\d)/g)) {
+      const total = Number(match[2]);
+      if (knownTotals?.has(total)) seen.add(total);
+    }
+    if (!seen.size) {
+      const read = interpretCollectorNumberRead(text, { knownTotals });
+      if (read) seen.add(Number(read.fraction.split("/")[1]));
+    }
+    for (const total of seen) totals.set(total, (totals.get(total) ?? 0) + 1);
+  }
+  const ranked = [...totals.entries()].sort((a, b) => b[1] - a[1]);
+  const total = ranked[0] && ranked[0][1] >= 2 && (!ranked[1] || ranked[1][1] < ranked[0][1]) ? ranked[0][0] : null;
+  return { total, copyright2000: has2000 && !has1999 ? true : has1999 && !has2000 ? false : null };
+}
 
 async function defaultVisualSearch(canvas, language) {
   if (typeof document === "undefined") return null;
@@ -191,6 +220,7 @@ export async function recognizeCardPhoto({
         ocr: result.ocr,
         parsedNumber: result.parsedNumber,
         visual: result.language === "en" ? visual : null,
+        totalConsensus: result.parsedNumber ? null : footerEvidenceFrom(result.ocr.numberPasses ?? [], knownTotals).total,
         limit: 30
       });
       fused.push(...result.fusedCandidates);
@@ -198,6 +228,7 @@ export async function recognizeCardPhoto({
     fused.sort((a, b) => b.score - a.score || (b.ownVisualScore ?? -1) - (a.ownVisualScore ?? -1) || a.record.recordId.localeCompare(b.record.recordId));
   }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
+  const footerEvidence = footerEvidenceFrom(sharedNumber?.passes ?? [], knownTotals);
   const identification = fused.length || recordsByLanguage.size
     ? decideIdentity(fused, { visual, parsedNumber })
     : null;
@@ -209,7 +240,7 @@ export async function recognizeCardPhoto({
       onStage?.("Drukvariant controleren");
       try {
         const context = detection.canvas.getContext("2d", { willReadFrequently: true });
-        identification.printing = suggestPrinting(top.record, context.getImageData(0, 0, detection.canvas.width, detection.canvas.height));
+        identification.printing = suggestPrinting(top.record, context.getImageData(0, 0, detection.canvas.width, detection.canvas.height), { copyright2000: footerEvidence.copyright2000 });
       } catch (error) {
         identification.printing = { printingId: null, candidates: [], evidence: ["Drukvariant niet bepaald: " + error.message] };
       }

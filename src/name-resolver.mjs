@@ -109,7 +109,7 @@ export function resolveNameFromReads(reads, vocabulary) {
   if ((top.count >= 2 || speciesSupport >= 2) && (second ? top.count > second.count || speciesSupport > competing : true) && competing < speciesSupport) {
     return { status: "consensus", name: top.entry.name, dexIds: top.entry.dexIds, support: Math.max(top.count, speciesSupport), ...summary };
   }
-  if (ranked.length === 1 && top.count === 1 && top.best >= 0.9) {
+  if (ranked.length === 1 && top.count === 1 && top.best >= 0.85) {
     return { status: "single", name: top.entry.name, dexIds: top.entry.dexIds, support: 1, ...summary };
   }
   return { status: ranked.length > 1 ? "conflict" : "none", name: "", dexIds: [], support: 0, ...summary };

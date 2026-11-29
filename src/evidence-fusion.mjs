@@ -117,7 +117,7 @@ export function knownPrintedTotals(recordsBySet, setMetadata, language) {
  * @param {object} [input.visual]           VisualIndex.search() result
  * @param {number} [input.limit]
  */
-export function fuseCandidates({ language, records, setMetadata, ocr = null, parsedNumber = null, visual = null, limit = 30 }) {
+export function fuseCandidates({ language, records, setMetadata, ocr = null, parsedNumber = null, visual = null, totalConsensus = null, limit = 30 }) {
   const setMeta = setMetadata?.languages?.[language] ?? {};
   const nameStrings = nameEvidenceStrings(ocr);
   const queryNumber = parsedNumber ? normalizeCollectorNumber(parsedNumber.number) : "";
@@ -184,6 +184,20 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
           contradict.add("total");
           evidence.push("Gelezen settotaal /" + queryTotal + " ≠ /" + meta.printedTotal);
         }
+      }
+    }
+
+    // ---- printed total agreed by several footer passes (no agreed number)
+    if (!queryNumber && totalConsensus && printsFraction && meta.printedTotal) {
+      if (meta.printedTotal === totalConsensus) {
+        totalMatch = true;
+        score += FUSION_WEIGHTS.totalMatch / 2;
+        support.add("total");
+        evidence.push("Settotaal /" + totalConsensus + " (meerdere lezingen) past bij " + (record.set?.name ?? record.set?.setId));
+      } else {
+        score += FUSION_WEIGHTS.totalContradiction / 2;
+        contradict.add("total");
+        evidence.push("Gelezen settotaal /" + totalConsensus + " ≠ /" + meta.printedTotal);
       }
     }
 

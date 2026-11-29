@@ -117,7 +117,7 @@ export function detectFirstEditionStamp(image) {
 export const MISPRINTS = new Set(["missing-expansion-symbol", "aoki-error", "no-holo-error", "energy-symbol-error",
   "missing-hp", "shifted-energy-cost", "d-ink-dot-error", "evolution-box-error"]);
 
-export function suggestPrinting(record, image) {
+export function suggestPrinting(record, image, { copyright2000 = null } = {}) {
   const setId = record?.set?.setId;
   const printings = record?.printings ?? [];
   const evidence = [];
@@ -136,8 +136,16 @@ export function suggestPrinting(record, image) {
   // Rare misprints (no set symbol, Aoki error, ...) are not visually checked
   // yet: when exactly one standard printing remains, preselect that one and
   // leave the misprint as an explicit user choice.
-  const standard = candidates.filter(printing => !MISPRINTS.has(printing.variant?.other));
-  const preferred = candidates.length === 1 ? candidates[0] : standard.length === 1 ? standard[0] : null;
+  // Copyright line read from the footer: "©1999-2000" marks the later run.
+  let pool = candidates;
+  if (copyright2000 !== null) {
+    const matching = pool.filter(p => (p.variant?.other === "1999-2000-copyright") === copyright2000);
+    if (matching.length) { pool = matching; evidence.push(copyright2000 ? "©1999-2000 gelezen" : "©1999 gelezen"); }
+  }
+  const standard = pool.filter(printing => !MISPRINTS.has(printing.variant?.other) && printing.variant?.other !== "1999-2000-copyright" || copyright2000 === true && printing.variant?.other === "1999-2000-copyright");
+  // Prefer the regular finish over reverse-holo variants.
+  const regular = standard.filter(printing => printing.variant?.finish !== "reverse");
+  const preferred = pool.length === 1 ? pool[0] : regular.length === 1 ? regular[0] : standard.length === 1 ? standard[0] : null;
   return {
     printingId: preferred ? preferred.printingId : null,
     misprintAlternatives: preferred && candidates.length > 1 ? candidates.filter(p => p !== preferred).map(p => p.printingId) : [],
