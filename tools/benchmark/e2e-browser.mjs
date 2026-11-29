@@ -112,6 +112,8 @@ for (const [position, id] of ids.entries()) {
         ocrNamePasses: (en?.ocr?.namePasses ?? []).map(p => p.text + " @" + p.confidence),
         ocrNumber: en?.parsedNumber ? en.parsedNumber.number + "/" + en.parsedNumber.total : null,
         ocrNumberPasses: (en?.ocr?.numberPasses ?? []).map(p => p.text + " @" + p.confidence),
+        firstEdition: r.identification?.printing?.firstEdition ?? null,
+        stampConfidence: r.identification?.printing?.stamp?.confidence ?? null,
         visualTop: r.visual?.top?.recordId ?? null, visualMs: r.visual?.timingMs ?? null, visualRanIn: r.visual?.ranIn ?? null,
         visualError: r.visualError ?? null
       };
@@ -146,6 +148,12 @@ const summary = {
   ocrNameCorrect: pct(rows.filter(r => r.nameCorrect).length),
   ocrNumberCorrect: pct(rows.filter(r => r.numberCorrect === true).length),
   ocrNumberWrong: pct(rows.filter(r => r.numberCorrect === false).length),
+  // Query scans of sets with a 1st Edition run are 1st Edition prints
+  // (stamp verified on 527/528 clean scans); other sets have no 1st Edition.
+  stampOnFirstEditionSets: (() => {
+    const subset = rows.filter(r => r.identification?.status === "confirmed" && ["base1","base2","base3","base5","gym1","gym2","neo1","neo2","neo3","neo4"].includes(r.id.split(":")[1].split("-")[0]));
+    return { runs: subset.length, detected: subset.filter(r => r.firstEdition === true).length, missed: subset.filter(r => r.firstEdition === false).length, undecided: subset.filter(r => r.firstEdition === null).length };
+  })(),
   elapsedMs: { median: sorted[Math.floor(n / 2)], p95: sorted[Math.floor(n * 0.95)] },
   peakJsHeapMB: Math.max(...rows.map(r => r.memory ?? 0)),
   byCondition: Object.fromEntries(conditions.map(condition => {

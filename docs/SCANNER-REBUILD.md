@@ -161,3 +161,38 @@ Diglett-family cards only.
   (the Diglett family) are also in the end-to-end set.
 * iPhone memory/time were not measured on a device: OpenCV (13 MB) and the
   Japanese model (16 MB) remain the dominant costs.
+
+## 5. Update — printing (edition) detection and table photos (2026-11-29)
+
+Triggered by a real iPhone photo of a 1st Edition Base Set Machamp on a
+wooden table between other cards.
+
+* **Detection on wood / between cards.** The wide yellow HSV range also
+  matched the wood, so card and table merged. A strict range (measured: card
+  yellow H 19–21, V 184–232; wood H 13–16, V 68–160) is tried first. When the
+  card's outer edge still touches the photo border through a neighbouring
+  card, the inner edge of the yellow border is used and the scanner walks
+  outward along each side to the end of the yellow band, fitting robust lines
+  (outliers rejected). Both real photos are rectified with the full border.
+* **1st Edition stamp** (`src/printing-detector.mjs`): normalised
+  cross-correlation with a stamp template averaged from 68 Base Set scans,
+  6 scales, only for sets that had a 1st Edition run.
+
+  | Scans | Stamp found |
+  |---|---:|
+  | Sets with 1st Edition prints (Base, Jungle, Fossil, Rocket, Gym, Neo) | 527/528 (p10 correlation 0.86) |
+  | Sets without 1st Edition (Base Set 2, LC, Expedition, SI, BoG) | 0/318 (max 0.54) |
+  | Real photo, 1st Edition Machamp | found (0.84) |
+  | Real photo, Unlimited Diglett | not found (0.46) |
+  | E2E generated photos, confirmed cards of 1st-Edition sets | 104/104 |
+
+  Threshold 0.62. The template was built from Base Set scans, so the Base Set
+  row is not independent; the other sets are.
+* **Shadowless is not detected automatically.** A drop-shadow measurement was
+  tried and rejected: type-background textures (e.g. Fighting) are as dark as
+  the shadow, and no labelled Unlimited-shadowless photos were available. A
+  stamped Base Set card is shadowless by definition; for an unstamped Base Set
+  card the user chooses Unlimited or Shadowless.
+* **UI.** A confirmed card opens the registration with the printing
+  preselected when it is unique (1st Edition when stamped; Unlimited for
+  unstamped Jungle/Fossil/Rocket/Gym/Neo).

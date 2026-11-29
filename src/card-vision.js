@@ -60,6 +60,78 @@
    return out;
   }catch(e){return quad}
  }
+ // Yellow border of WotC-era cards, measured on 60 scans (Base–Neo, Gym, LC):
+ // ~3.3 % of the card width left/right, ~2.5 % of the height top/bottom.
+ const BORDER_X=.033,BORDER_Y=.025;
+ function expandInnerQuad(cv,inner){
+  const from=cv.matFromArray(4,1,cv.CV_32FC2,[BORDER_X,BORDER_Y,1-BORDER_X,BORDER_Y,1-BORDER_X,1-BORDER_Y,BORDER_X,1-BORDER_Y]);
+  const to=cv.matFromArray(4,1,cv.CV_32FC2,inner.flatMap(p=>[p.x,p.y]));
+  const m=cv.getPerspectiveTransform(from,to);const h=m.data64F;
+  const map=(u,v)=>{const d=h[6]*u+h[7]*v+h[8];return {x:(h[0]*u+h[1]*v+h[2])/d,y:(h[3]*u+h[4]*v+h[5])/d}};
+  const out=[map(0,0),map(1,0),map(1,1),map(0,1)];
+  // Midline of the border, used to verify the expansion lands on yellow.
+  const mid=[];for(let k=1;k<20;k++){const t=k/20;mid.push(map(t,BORDER_Y/2),map(t,1-BORDER_Y/2),map(BORDER_X/2,t),map(1-BORDER_X/2,t))}
+  from.delete();to.delete();m.delete();
+  return {out,mid};
+ }
+ // From an approximate quad inside the yellow border, walk outward along each
+ // side's normal to the end of the yellow band (= the physical card edge),
+ // fit a line through those edge points with outlier rejection, and
+ // intersect neighbouring lines. Points where a neighbouring card or a glare
+ // streak continues the band are rejected as outliers.
+ function walkToOuterEdge(mask,quad){
+  const cols=mask.cols,rows=mask.rows;
+  const at=(x,y)=>{x=Math.round(x);y=Math.round(y);return x>=0&&y>=0&&x<cols&&y<rows&&mask.ucharPtr(y,x)[0]>0};
+  const cx=quad.reduce((a,p)=>a+p.x,0)/4,cy=quad.reduce((a,p)=>a+p.y,0)/4;
+  const width=(Math.hypot(quad[1].x-quad[0].x,quad[1].y-quad[0].y)+Math.hypot(quad[2].x-quad[3].x,quad[2].y-quad[3].y))/2;
+  const maxWalk=width*.14,minBand=width*.008,maxBand=width*.09;
+  const lines=[];
+  for(let s=0;s<4;s++){
+   const a=quad[s],b=quad[(s+1)%4];
+   const L=Math.hypot(b.x-a.x,b.y-a.y);if(L<10)return null;
+   const ux=(b.x-a.x)/L,uy=(b.y-a.y)/L;let nx=-uy,ny=ux;
+   const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}
+   const pts=[];
+   for(let k=2;k<=38;k++){
+    const px=a.x+(b.x-a.x)*k/40,py=a.y+(b.y-a.y)*k/40;
+    let t=-width*.02,start=null,end=null,gap=0;
+    for(;t<maxWalk;t+=1){
+     const y=at(px+nx*t,py+ny*t);
+     if(start===null){if(y)start=t;continue}
+     if(y){end=t;gap=0}else if(++gap>2)break;
+    }
+    if(start!==null&&end!==null&&end-start>=minBand&&end-start<=maxBand)pts.push([px+nx*end,py+ny*end]);
+   }
+   note({stage:'walk-side',side:s,points:pts.length});
+   if(pts.length<10)return null;
+   let fit=fitLine(pts);
+   for(let iter=0;iter<2;iter++){
+    const d=pts.map(([x,y])=>Math.abs((x-fit.x)*-fit.dy+(y-fit.y)*fit.dx));
+    const med=d.slice().sort((p,q)=>p-q)[d.length>>1];
+    const kept=pts.filter((p,i)=>d[i]<=Math.max(2,med*3));
+    if(kept.length<8){note({stage:'walk-outliers',side:s,kept:kept.length});return null}
+    fit=fitLine(kept);
+   }
+   lines.push(fit);
+  }
+  const out=[];
+  for(let i=0;i<4;i++){
+   const l1=lines[(i+3)%4],l2=lines[i];
+   const det=l1.dx*l2.dy-l1.dy*l2.dx;if(Math.abs(det)<1e-6)return null;
+   const t=((l2.x-l1.x)*l2.dy-(l2.y-l1.y)*l2.dx)/det;
+   out.push({x:l1.x+t*l1.dx,y:l1.y+t*l1.dy});
+  }
+  return out.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))?out:null;
+ }
+ function fitLine(pts){
+  let mx=0,my=0;for(const [x,y] of pts){mx+=x;my+=y}mx/=pts.length;my/=pts.length;
+  let sxx=0,syy=0,sxy=0;for(const [x,y] of pts){sxx+=(x-mx)**2;syy+=(y-my)**2;sxy+=(x-mx)*(y-my)}
+  const angle=.5*Math.atan2(2*sxy,sxx-syy);
+  return {x:mx,y:my,dx:Math.cos(angle),dy:Math.sin(angle)};
+ }
+ // Opt-in diagnostics: set window.__kantoVisionDebug=[] to collect why each
+ // candidate contour was rejected.
+ function note(entry){if(Array.isArray(window.__kantoVisionDebug))window.__kantoVisionDebug.push(entry)}
  async function detect(sourceCanvas,fullResolutionCanvas){
   const cv=await loadOpenCV();
   const maxEdge=1100,scale=Math.min(1,maxEdge/Math.max(sourceCanvas.width,sourceCanvas.height));
@@ -79,19 +151,34 @@
   let yellowLow=null,yellowHigh=null;
   const yellowKernelSize=Math.max(5,(Math.round(Math.min(src.cols,src.rows)*.012)|1));
   const yellowKernel=cv.getStructuringElement(cv.MORPH_RECT,new cv.Size(yellowKernelSize,yellowKernelSize));
-  const yellowContours=new cv.MatVector(),yellowHierarchy=new cv.Mat();
   try{
    cv.cvtColor(src,rgb,cv.COLOR_RGBA2RGB);
    cv.cvtColor(rgb,hsv,cv.COLOR_RGB2HSV);
-   yellowLow=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[8,35,55,0]);
-   yellowHigh=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[48,255,255,0]);
+   // Strict card-yellow first: on a wooden table the wide range also selects
+   // the wood, merging card and table into one component (real photo of a
+   // 1st Edition Machamp). The wide range remains the fallback for faded,
+   // dim or warm-lit cards.
+   // Measured: card yellow H 19-21 S 160-185 V 184-232; wood H 13-16 V 68-160.
+   // [low, high, closing iterations]: one closing step in the strict pass so
+   // the narrow gap to a neighbouring card is not bridged.
+   const yellowRanges=[[[18,120,170,0],[38,255,255,0],1],[[17,90,120,0],[38,255,255,0],2],[[8,35,55,0],[48,255,255,0],2]];
+   for(const [low,high,closeIterations] of yellowRanges){
+   if(best)break;
+   yellowLow?.delete();yellowHigh?.delete();
+   yellowLow=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),low);
+   yellowHigh=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),high);
    cv.inRange(hsv,yellowLow,yellowHigh,yellowMask);
-   cv.morphologyEx(yellowMask,yellowClosed,cv.MORPH_CLOSE,yellowKernel,new cv.Point(-1,-1),2);
-   cv.findContours(yellowClosed,yellowContours,yellowHierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_NONE);
+   cv.morphologyEx(yellowMask,yellowClosed,cv.MORPH_CLOSE,yellowKernel,new cv.Point(-1,-1),closeIterations);
+   const yellowContours=new cv.MatVector(),yellowHierarchy=new cv.Mat();
+   try{
+   cv.findContours(yellowClosed,yellowContours,yellowHierarchy,cv.RETR_CCOMP,cv.CHAIN_APPROX_NONE);
+   const holes=[];
    for(let i=0;i<yellowContours.size();i++){
+    if(yellowHierarchy.data32S[i*4+3]!==-1){holes.push(i);continue}
     const contour=yellowContours.get(i),area=cv.contourArea(contour),rect=cv.boundingRect(contour);
     if(area<imageArea*.08||area>imageArea*.90||rect.width<src.cols*.34||rect.height<src.rows*.38||
        rect.x<2||rect.y<2||rect.x+rect.width>src.cols-2||rect.y+rect.height>src.rows-2){
+     if(area>imageArea*.02)note({stage:'yellow-filter',range:low,area:+(area/imageArea).toFixed(3),rect:[rect.x,rect.y,rect.width,rect.height],img:[src.cols,src.rows]});
      contour.delete();continue;
     }
     // A large, card-shaped yellow component means the card itself is visible.
@@ -109,7 +196,7 @@
      approx.delete();
     }
     hull.delete();
-    if(!accepted){contour.delete();continue}
+    if(!accepted){note({stage:'yellow-no-quad',range:low});contour.delete();continue}
     const data=accepted.data32S,points=[];
     for(let p=0;p<4;p++)points.push({x:data[p*2],y:data[p*2+1]});
     const ordered=refineQuad(contour,orderPoints(points));
@@ -121,6 +208,7 @@
     const minSide=Math.min(top,bottom,left,right);
     const rectangularity=area/Math.max(1,rect.width*rect.height);
     if(ratio<.58||ratio>.84||minSide<Math.min(src.cols,src.rows)*.09||rectangularity<.55){
+     note({stage:'yellow-geometry',range:low,ratio,rectangularity});
      accepted.delete();contour.delete();continue;
     }
     const ratioFit=Math.exp(-Math.abs(Math.log(ratio/.714))*7);
@@ -128,8 +216,47 @@
     if(!best||score>best.score)best={points:ordered,area,ratio,score,rectangularity,method:'yellow-border-hsv'};
     accepted.delete();contour.delete();
    }
+   // Fallback: the outer edge touched the photo border through a neighbouring
+   // card or table (real photo: Machamp between other cards on wood). The
+   // inner edge of the yellow border is a clean rectangle; expand it by the
+   // measured border width and check the border midline is really yellow.
+   if(!best){
+    for(const i of holes){
+     const contour=yellowContours.get(i),area=cv.contourArea(contour),rect=cv.boundingRect(contour);
+     if(area<imageArea*.06||area>imageArea*.85||rect.x<2||rect.y<2||rect.x+rect.width>src.cols-2||rect.y+rect.height>src.rows-2){contour.delete();continue}
+     const hull=new cv.Mat();cv.convexHull(contour,hull,false,true);
+     const perimeter=cv.arcLength(hull,true);let accepted=null;
+     for(const eps of [.01,.018,.025,.035,.05,.07]){const approx=new cv.Mat();cv.approxPolyDP(hull,approx,perimeter*eps,true);if(approx.rows===4&&cv.isContourConvex(approx)){accepted=approx;break}approx.delete()}
+     hull.delete();
+     if(!accepted){note({stage:'inner-no-quad',range:low});contour.delete();continue}
+     const d=accepted.data32S,pts=[];for(let p=0;p<4;p++)pts.push({x:d[p*2],y:d[p*2+1]});accepted.delete();
+     const inner=refineQuad(contour,orderPoints(pts));contour.delete();
+     const cxIn=inner.reduce((a,p)=>a+p.x,0)/4,cyIn=inner.reduce((a,p)=>a+p.y,0)/4;
+     const expanded=expandInnerQuad(cv,inner);
+     const walked=walkToOuterEdge(yellowClosed,inner);
+     const quadRatio=q=>((Math.hypot(q[1].x-q[0].x,q[1].y-q[0].y)+Math.hypot(q[2].x-q[3].x,q[2].y-q[3].y))/2)/Math.max(1,(Math.hypot(q[3].x-q[0].x,q[3].y-q[0].y)+Math.hypot(q[2].x-q[1].x,q[2].y-q[1].y))/2);
+     // The walked edge must enclose the inner quad and have a card shape.
+     const encloses=walked&&inner.every((p,k)=>Math.hypot(walked[k].x-cxIn,walked[k].y-cyIn)>Math.hypot(p.x-cxIn,p.y-cyIn));
+     note({stage:'inner-walk-geometry',walkedRatio:walked?quadRatio(walked):null,encloses});
+     const out=walked&&encloses&&quadRatio(walked)>.64&&quadRatio(walked)<.78?walked:expanded.out;
+     const mid=expanded.mid;
+     note({stage:'inner-walk',walked:Boolean(walked&&out===walked)});
+     if(out.some(p=>p.x<-2||p.y<-2||p.x>src.cols+1||p.y>src.rows+1)){note({stage:'inner-outside'});continue}
+     let yellowHits=0;for(const q of mid){const x=Math.round(q.x),y=Math.round(q.y);if(x>=0&&y>=0&&x<src.cols&&y<src.rows&&yellowClosed.ucharPtr(y,x)[0])yellowHits++}
+     const top=Math.hypot(out[1].x-out[0].x,out[1].y-out[0].y),bottom=Math.hypot(out[2].x-out[3].x,out[2].y-out[3].y);
+     const left=Math.hypot(out[3].x-out[0].x,out[3].y-out[0].y),right=Math.hypot(out[2].x-out[1].x,out[2].y-out[1].y);
+     const ratio=((top+bottom)/2)/Math.max(1,(left+right)/2),yellowShare=yellowHits/mid.length;
+     note({stage:'inner-candidate',ratio,yellowShare});
+     if(ratio<.62||ratio>.80||yellowShare<.6)continue;
+     const outerArea=((top+bottom)/2)*((left+right)/2);
+     const score=outerArea*Math.exp(-Math.abs(Math.log(ratio/.714))*7)*yellowShare;
+     if(!best||score>best.score)best={points:out,area:outerArea,ratio,score,rectangularity:yellowShare,method:'yellow-border-inner'};
+    }
+   }
+   }finally{yellowContours.delete();yellowHierarchy.delete();}
+   }
   }finally{
-   [rgb,hsv,yellowMask,yellowClosed,yellowLow,yellowHigh,yellowKernel,yellowContours,yellowHierarchy].forEach(m=>{if(m&&m.delete)try{m.delete()}catch(e){}});
+   [rgb,hsv,yellowMask,yellowClosed,yellowLow,yellowHigh,yellowKernel].forEach(m=>{if(m&&m.delete)try{m.delete()}catch(e){}});
   }
   // If a substantial yellow card-shaped component was found but could not be
   // validated, fail closed. Canny would otherwise happily select a larger sleeve edge.

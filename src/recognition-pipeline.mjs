@@ -1,6 +1,7 @@
 import { recognizeCardText } from "./ocr-adapter.mjs";
 import { fuseCandidates, decideIdentity, knownPrintedTotals } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
+import { suggestPrinting } from "./printing-detector.mjs";
 
 const vocabularyCache = new WeakMap();
 function vocabularyFor(records) {
@@ -200,6 +201,20 @@ export async function recognizeCardPhoto({
   const identification = fused.length || recordsByLanguage.size
     ? decideIdentity(fused, { visual, parsedNumber })
     : null;
+
+  // Printing (1st Edition stamp) for the identified card only.
+  if (identification?.candidateRecordId && typeof detection.canvas?.getContext === "function") {
+    const top = fused.find(candidate => candidate.record.recordId === identification.candidateRecordId);
+    if (top) {
+      onStage?.("Drukvariant controleren");
+      try {
+        const context = detection.canvas.getContext("2d", { willReadFrequently: true });
+        identification.printing = suggestPrinting(top.record, context.getImageData(0, 0, detection.canvas.width, detection.canvas.height));
+      } catch (error) {
+        identification.printing = { printingId: null, candidates: [], evidence: ["Drukvariant niet bepaald: " + error.message] };
+      }
+    }
+  }
 
   // Legacy text-only ranking stays available for comparison and fallback.
   const legacyCandidates = results.flatMap(result => result.candidates.map(candidate => ({

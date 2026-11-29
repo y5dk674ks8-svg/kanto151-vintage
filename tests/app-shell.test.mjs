@@ -149,7 +149,8 @@ test("yellow-border detection uses a real HSV conversion and full-size bounds", 
   // yellow mask was always empty and the sleeve-safe path never ran.
   assert.doesNotMatch(vision, /cv\.COLOR_RGBA2HSV/);
   assert.match(vision, /cv\.cvtColor\(rgb,hsv,cv\.COLOR_RGB2HSV\)/);
-  assert.match(vision, /new cv\.Mat\(hsv\.rows,hsv\.cols,hsv\.type\(\),\[8,35,55,0\]\)/);
+  assert.match(vision, /new cv\.Mat\(hsv\.rows,hsv\.cols,hsv\.type\(\),low\)/);
+  assert.match(vision, /\[\[8,35,55,0\],\[48,255,255,0\],2\]/);
   assert.match(vision, /cv\.convexHull\(contour,hull,false,true\)/);
 });
 
@@ -158,7 +159,8 @@ test("a scan prefills the identified card; the user only checks and saves", () =
   assert.match(script, /await applyScanIdentification\(result,scanCandidates\)/);
   // Only a confirmed identity opens the registration form automatically.
   assert.match(script, /if\(id\.status!=='confirmed'\)return;/);
-  assert.match(script, /Controleer alleen de drukvariant/);
+  assert.match(script, /stempel herkend/);
+  assert.match(script, /regvariant\.value=pick/);
   // Saving still requires the explicit button; nothing is stored automatically.
   assert.doesNotMatch(script, /applyScanIdentification[\s\S]{0,1500}commitCard\(/);
 });

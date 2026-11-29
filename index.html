@@ -228,7 +228,13 @@ async function applyScanIdentification(result,candidates){
  const box=document.getElementById('registerbox');if(!box)return;
  const regdex=document.getElementById('regdex');if(regdex&&dex)regdex.value=String(dex);
  const c=top.record;
- box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. Controleer alleen de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited) en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
+ // Printing: a recognised 1st Edition stamp (or its clear absence on a set
+ // that had 1st Editions) narrows the printing; preselect it when unique.
+ const printing=id.printing||{};const regvariant=document.getElementById('regvariant');
+ const pick=printing.printingId||(printing.firstEdition===false?printing.candidates?.[0]:null);
+ if(regvariant&&pick&&[...regvariant.options].some(o=>o.value===pick))regvariant.value=pick;
+ const printingText=printing.firstEdition===true?'Drukvariant: <b>1st Edition</b> (stempel herkend) — automatisch geselecteerd.':printing.firstEdition===false?(printing.printingId?'Drukvariant: geen 1st Edition-stempel gezien — <b>Unlimited</b> automatisch geselecteerd.':'Geen 1st Edition-stempel gezien. Kies zelf of het Unlimited of Shadowless is.'):'Controleer de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited).';
+ box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. '+printingText+' Controleer en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 // Warm-up: load OpenCV, the English OCR worker and the catalog in the
