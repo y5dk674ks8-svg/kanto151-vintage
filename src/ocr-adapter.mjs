@@ -260,6 +260,17 @@ export function interpretCollectorNumberRead(text, { knownTotals = null } = {}) 
     const fraction = Number(left) + "/" + Number(right);
     if (isValidFraction(fraction) && !hypotheses.has(fraction)) hypotheses.set(fraction, "slash-read-as-one");
   }
+  // Six or more digits cannot be one fraction without a misread slash; the
+  // slash may come out as any digit ("505102", "500102", "294102" on real
+  // photos). Try each inner position; uniqueness is still required.
+  if (raw.length >= 6) {
+    for (let i = 1; i < raw.length - 1; i++) {
+      const left = raw.slice(0, i), right = raw.slice(i + 1);
+      if (left.length > 3 || right.length > 3) continue;
+      const fraction = Number(left) + "/" + Number(right);
+      if (isValidFraction(fraction) && !hypotheses.has(fraction)) hypotheses.set(fraction, "slash-misread");
+    }
+  }
   if (hypotheses.size !== 1) return null;
   const [[fraction, kind]] = [...hypotheses.entries()];
   return { fraction, kind };

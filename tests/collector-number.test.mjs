@@ -60,3 +60,13 @@ test("vote summary is exposed so the ranker can see OCR dissent", () => {
   assert.equal(result.dissent, 1);
   assert.deepEqual(result.votes, [{ fraction: "47/102", count: 2 }, { fraction: "41/102", count: 1 }]);
 });
+
+test("a six-digit read with the slash misread as any digit resolves only when unique", () => {
+  const knownTotals = new Map([[102, 102], [64, 64], [62, 62], [130, 130], [110, 110]]);
+  // Real Gastly photo: 50/102 read as 505102 and 500102.
+  assert.equal(interpretCollectorNumberRead("505102", { knownTotals })?.fraction, "50/102");
+  assert.equal(interpretCollectorNumberRead("500102", { knownTotals })?.fraction, "50/102");
+  assert.equal(interpretCollectorNumberRead("294102", { knownTotals })?.fraction, "29/102");
+  // Five digits keep the stricter rules (no 'any digit' guess).
+  assert.equal(interpretCollectorNumberRead("29462", { knownTotals })?.fraction ?? null, null);
+});

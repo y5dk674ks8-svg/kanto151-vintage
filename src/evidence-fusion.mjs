@@ -318,7 +318,7 @@ export function decideIdentity(ranked, { visual = null, parsedNumber = null } = 
   // ---- identity
   const independent = new Set(top.support.map(signal => signal === "total" ? "number" : signal));
   const contradicted = top.contradict.length > 0;
-  const clearMargin = result.margin >= FUSION_WEIGHTS.confirmMargin;
+  const clearMargin = result.margin >= FUSION_WEIGHTS.confirmMargin - 1e-9; // float-safe
   // Same artwork, number is the only separator, and no printed set total
   // backs the number (e.g. Black Star promos Mew 8 / Mew 9): one misread
   // digit would silently confirm the wrong card, so do not confirm.
