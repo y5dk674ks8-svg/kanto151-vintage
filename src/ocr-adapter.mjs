@@ -209,7 +209,8 @@ export function selectCollectorNumberRead(reads, options = {}) {
  * Japanese early-era cards often have no printed collector number; an empty
  * number result is therefore valid and must not hard-exclude candidates.
  */
-export async function recognizeCardText(cardCanvas, language = "en", numberCanvas = cardCanvas) {
+export async function recognizeCardText(cardCanvas, language = "en", numberCanvas = cardCanvas, options = {}) {
+  const { knownTotals = null, numberResult = null } = options;
   if (!cardCanvas || !cardCanvas.width || !cardCanvas.height) {
     throw new Error("Geen geldige, rechtgezette kaartafbeelding ontvangen.");
   }
@@ -253,7 +254,12 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
   // A single crop is brittle, so read overlapping regions with different
   // page-segmentation modes and accept only an unambiguous fraction.
   let number = { text: "", confidence: null, passes: [] };
-  try {
+  if (numberResult) {
+    // The footer number is language-independent and always read with the
+    // English model; reuse the first language's reads instead of repeating
+    // all footer passes (halves OCR time in automatic language mode).
+    number = { ...numberResult, passes: numberResult.passes ?? [], reused: true };
+  } else try {
     const numberWorker = await getWorker("en");
     const attempts = [
       { bounds: [0.73, 0.925, 0.985, 0.998], mode: "7" },
@@ -288,7 +294,7 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
       }
     }
 
-    number = { ...selectCollectorNumberRead(number.passes), passes: number.passes };
+    number = { ...selectCollectorNumberRead(number.passes, { knownTotals }), passes: number.passes };
   } catch (error) {
     number = { ...number, text: number.passes.map(read => read.text).filter(Boolean).join("\n"), error: error.message };
   }
@@ -301,6 +307,8 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     numberText: number.text,
     numberConfidence: number.confidence,
     numberPasses: number.passes,
+    numberVotes: number.votes ?? [],
+    numberDissent: number.dissent ?? 0,
     numberError: number.error ?? null
   };
 }

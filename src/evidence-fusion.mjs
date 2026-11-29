@@ -1,0 +1,292 @@
+import { normalizeCollectorNumber, textSimilarity } from "./catalog-loader.mjs";
+
+/**
+ * Evidence fusion: combines independent recognition signals into one ranked
+ * candidate list with explicit, field-level uncertainty.
+ *
+ * Signal families (each can support OR contradict a candidate):
+ *   name    – OCR of the card name, matched against card and species names
+ *   number  – OCR consensus of the collector number numerator
+ *   total   – OCR consensus of the printed set total ("102" in 47/102),
+ *             checked against catalog/set-metadata.json
+ *   visual  – similarity to the offline reference descriptor, normalised
+ *             against the whole catalog for this photo (z-score)
+ *
+ * Principles:
+ *   - The catalog is the only source of identities; nothing is invented.
+ *   - One OCR read never decides alone: a contradicting signal costs points.
+ *   - Visual similarity identifies ARTWORK, not a set. Reprints that share
+ *     artwork (artGroup) get the same visual support; only number/total can
+ *     separate them.
+ *   - "confirmed" requires two independent families and a clear margin.
+ *     Everything else is shown as uncertain. The user always confirms.
+ */
+
+export const FUSION_WEIGHTS = Object.freeze({
+  nameStrong: 3.0,      // full-strength name agreement (similarity 1.0)
+  nameSingleRead: 0.5,  // multiplier when only a single, non-consensus read supports the name
+  nameContradiction: -2.0, // a two-pass name consensus that clearly names another card
+  numberMatch: 2.0,
+  totalMatch: 2.0,
+  totalContradiction: -2.0,
+  numberContradiction: -2.0,
+  visualPerZ: 0.8,      // per standard deviation above the catalog mean, beyond visualZFloor
+  visualZFloor: 2.0,
+  visualZCap: 6.0,
+  visualTopArtBonus: 1.5,
+  visualContradiction: -1.5, // decisive visual match to a DIFFERENT artwork
+  confirmMargin: 2.0
+});
+
+export const SIGNAL_LABELS = Object.freeze({
+  name: "naam",
+  number: "kaartnummer",
+  total: "settotaal",
+  visual: "afbeelding"
+});
+
+// "Brock's Diglett", "Dark Dugtrio", "Lt. Surge's ..." print an owner/prefix
+// that is part of the card name. A bare species read must not score those
+// as highly as the plain-named card.
+const PREFIXED_NAME = /('s\s|^dark\s|^light\s|^shining\s)/i;
+
+function bestNameSimilarity(text, record) {
+  if (!text) return 0;
+  const cardName = record.cardIdentity?.name ?? "";
+  let best = textSimilarity(text, cardName);
+  const aliasDiscount = record.language === "en" && PREFIXED_NAME.test(cardName) ? 0.85 : 1;
+  for (const names of record.pokemonNames ?? []) {
+    best = Math.max(best, aliasDiscount * Math.max(textSimilarity(text, names.en), textSimilarity(text, names.ja)));
+  }
+  return best;
+}
+
+/**
+ * Name evidence strings. A two-pass consensus is strong; individual reads that
+ * did not agree are still usable as weak evidence, never as strong evidence.
+ */
+function nameEvidenceStrings(ocr) {
+  const strings = [];
+  if (ocr?.nameText) strings.push({ text: ocr.nameText, weight: 1 });
+  else {
+    for (const pass of ocr?.namePasses ?? []) {
+      const text = String(pass?.text ?? "").trim();
+      if (text.replace(/[^\p{L}]/gu, "").length >= 4 && Number(pass.confidence) > 0) {
+        strings.push({ text, weight: FUSION_WEIGHTS.nameSingleRead });
+      }
+    }
+  }
+  return strings;
+}
+
+function nameScore(similarity) {
+  // Below 0.6 a Levenshtein match on short names is mostly noise.
+  if (similarity < 0.6) return 0;
+  return FUSION_WEIGHTS.nameStrong * Math.min(1, (similarity - 0.6) / 0.4);
+}
+
+/** Builds the Map<printedTotal, maxNumber> used by the OCR number validator. */
+export function knownPrintedTotals(recordsBySet, setMetadata, language) {
+  const totals = new Map();
+  for (const [setId, meta] of Object.entries(setMetadata?.languages?.[language] ?? {})) {
+    if (!meta.printedTotal) continue;
+    const numbers = (recordsBySet.get(setId) ?? [])
+      .map(record => Number(record.collectorNumber?.raw)).filter(Number.isFinite);
+    const maxNumber = Math.max(meta.printedTotal, meta.sourceTotalWithSecrets ?? 0, ...numbers);
+    totals.set(meta.printedTotal, Math.max(totals.get(meta.printedTotal) ?? 0, maxNumber));
+  }
+  return totals;
+}
+
+/**
+ * @param {object} input
+ * @param {string} input.language
+ * @param {object[]} input.records          all catalog records of this language
+ * @param {object} input.setMetadata        catalog/set-metadata.json
+ * @param {object} [input.ocr]              recognizeCardText() result
+ * @param {{number:string,total:string}|null} [input.parsedNumber]
+ * @param {object} [input.numberVotes]      selectCollectorNumberRead() votes/dissent
+ * @param {object} [input.visual]           VisualIndex.search() result
+ * @param {number} [input.limit]
+ */
+export function fuseCandidates({ language, records, setMetadata, ocr = null, parsedNumber = null, visual = null, limit = 30 }) {
+  const setMeta = setMetadata?.languages?.[language] ?? {};
+  const nameStrings = nameEvidenceStrings(ocr);
+  const queryNumber = parsedNumber ? normalizeCollectorNumber(parsedNumber.number) : "";
+  const queryTotal = parsedNumber?.total ? Number(parsedNumber.total) : null;
+  const visualById = new Map((visual?.results ?? []).map(item => [item.recordId, item]));
+  const topArtGroup = visual?.top?.artGroup ?? null;
+  const visualDecisive = visual?.top && (visual.artMarginZ ?? 0) >= 1.0 && visual.top.z >= 3;
+
+  const scored = [];
+  for (const record of records) {
+    const meta = setMeta[record.set?.setId] ?? {};
+    const support = new Set(), contradict = new Set();
+    const evidence = [];
+    let score = 0;
+
+    // ---- name
+    let nameSim = 0, nameWeight = 0, nameComponent = 0;
+    for (const item of nameStrings) {
+      const similarity = bestNameSimilarity(item.text, record);
+      const component = nameScore(similarity) * item.weight;
+      if (component > nameComponent) {
+        nameComponent = component; nameSim = similarity; nameWeight = item.weight;
+      }
+    }
+    if (nameComponent > 0) {
+      score += nameComponent;
+      if (nameWeight === 1 && nameSim >= 0.8) support.add("name");
+      evidence.push((nameWeight === 1 ? "Naam-OCR" : "Losse naam-OCR-lezing") + " komt overeen (" + Math.round(nameSim * 100) + "%)");
+    } else if (ocr?.nameText && nameStrings[0]?.weight === 1 && bestNameSimilarity(ocr.nameText, record) < 0.5) {
+      score += FUSION_WEIGHTS.nameContradiction;
+      contradict.add("name");
+      evidence.push("Naam-OCR \u201c" + ocr.nameText + "\u201d past niet bij deze kaart");
+    }
+
+    // ---- collector number + printed total
+    const recordNumber = normalizeCollectorNumber(record.collectorNumber?.raw);
+    const printsFraction = meta.printedNumbering === "fraction";
+    let numberMatch = false, totalMatch = false;
+    if (queryNumber) {
+      if (recordNumber && recordNumber === queryNumber) {
+        numberMatch = true;
+        score += FUSION_WEIGHTS.numberMatch;
+        support.add("number");
+        evidence.push("Kaartnummer " + queryNumber + " komt overeen");
+      } else if (printsFraction && recordNumber) {
+        score += FUSION_WEIGHTS.numberContradiction;
+        contradict.add("number");
+        evidence.push("Gelezen kaartnummer " + queryNumber + " ≠ " + recordNumber);
+      }
+      if (queryTotal && printsFraction && meta.printedTotal) {
+        if (meta.printedTotal === queryTotal) {
+          totalMatch = true;
+          score += numberMatch ? FUSION_WEIGHTS.totalMatch : FUSION_WEIGHTS.totalMatch / 2;
+          support.add("total");
+          evidence.push("Settotaal /" + queryTotal + " past bij " + (record.set?.name ?? record.set?.setId));
+        } else {
+          score += FUSION_WEIGHTS.totalContradiction;
+          contradict.add("total");
+          evidence.push("Gelezen settotaal /" + queryTotal + " ≠ /" + meta.printedTotal);
+        }
+      }
+    }
+
+    // ---- visual
+    const vis = visualById.get(record.recordId) ?? null;
+    if (vis) {
+      const z = Math.min(FUSION_WEIGHTS.visualZCap, vis.z);
+      const visualComponent = Math.max(0, z - FUSION_WEIGHTS.visualZFloor) * FUSION_WEIGHTS.visualPerZ;
+      score += visualComponent;
+      const sameTopArt = topArtGroup && vis.artGroup === topArtGroup;
+      if (sameTopArt && visualDecisive) {
+        score += FUSION_WEIGHTS.visualTopArtBonus;
+        support.add("visual");
+      }
+      if (visualDecisive && !sameTopArt && vis.z < visual.top.z - 2) {
+        score += FUSION_WEIGHTS.visualContradiction;
+        contradict.add("visual");
+        evidence.push("Afbeelding lijkt duidelijk meer op een andere illustratie");
+      }
+      if (visualComponent > 0 || sameTopArt) {
+        evidence.push("Afbeelding lijkt " + (sameTopArt ? "het sterkst (dezelfde illustratie)" : "sterk") + " · z=" + vis.z.toFixed(1));
+      }
+    }
+
+    const inPool = nameComponent > 0 || numberMatch || (vis && vis.rank <= 30);
+    if (!inPool) continue;
+    scored.push({
+      record, language, score,
+      fusedScore: score,
+      support: [...support], contradict: [...contradict],
+      evidence,
+      nameSimilarity: nameSim,
+      numberMatch, totalMatch,
+      visualScore: vis?.score ?? null, visualZ: vis?.z ?? null, visualRank: vis?.rank ?? null,
+      artGroup: vis?.artGroup ?? null
+    });
+  }
+  scored.sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
+  return scored.slice(0, limit);
+}
+
+/**
+ * Field-level decision over a fused, ranked list (possibly multi-language).
+ * Returns what is actually known — never fills gaps by guessing.
+ */
+export function decideIdentity(ranked, { visual = null, parsedNumber = null } = {}) {
+  const top = ranked[0] ?? null;
+  const second = ranked[1] ?? null;
+  const result = {
+    status: "unknown",
+    pokemon: { status: "unknown", dexIds: [] },
+    set: { status: "unknown", setId: null, setName: null },
+    number: { status: parsedNumber ? "read" : "unreadable", value: parsedNumber ? parsedNumber.number + (parsedNumber.total ? "/" + parsedNumber.total : "") : null },
+    candidateRecordId: null,
+    margin: null,
+    reasons: []
+  };
+  if (!top) {
+    result.reasons.push("Geen kandidaat met voldoende bewijs.");
+    return result;
+  }
+  result.margin = second ? top.score - second.score : top.score;
+
+  // ---- Pokémon: species agreement among the leading candidates
+  const leaders = ranked.filter(candidate => candidate.score >= top.score - FUSION_WEIGHTS.confirmMargin);
+  const speciesKey = candidate => (candidate.record.pokemonDexIds ?? []).slice().sort((a, b) => a - b).join("+");
+  const leaderSpecies = new Set(leaders.map(speciesKey));
+  const topSpeciesSupport = top.support.filter(signal => signal === "name" || signal === "visual");
+  if (leaderSpecies.size === 1 && (topSpeciesSupport.length >= 1 || top.support.length >= 2)) {
+    result.pokemon = {
+      status: topSpeciesSupport.length >= 1 && !top.contradict.includes("name") ? "recognized" : "probable",
+      dexIds: top.record.pokemonDexIds ?? []
+    };
+  } else if (leaderSpecies.size > 1) {
+    result.pokemon = { status: "ambiguous", dexIds: [] };
+    result.reasons.push("Meerdere Pokémon scoren vergelijkbaar.");
+  }
+
+  // ---- number vs catalog
+  if (parsedNumber && !top.numberMatch) {
+    result.number.status = ranked.some(candidate => candidate.numberMatch) ? "read" : "read-not-matched";
+  }
+
+  // ---- set: separate cards that share artwork only with number/total
+  const leaderSets = new Set(leaders.map(candidate => candidate.language + ":" + candidate.record.set?.setId));
+  const setEvidence = top.totalMatch && top.numberMatch;
+  if (setEvidence || (leaderSets.size === 1 && top.support.length >= 2)) {
+    result.set = { status: "recognized", setId: top.record.set?.setId, setName: top.record.set?.name };
+  } else if (leaderSets.size > 1) {
+    result.set = { status: "ambiguous", setId: null, setName: null };
+    const sharedArt = top.artGroup && leaders.some(candidate => candidate !== top && candidate.artGroup === top.artGroup);
+    result.reasons.push(sharedArt
+      ? "Dezelfde illustratie bestaat in meerdere sets; het kaartnummer is nodig om de set te bepalen."
+      : "Meerdere sets blijven mogelijk.");
+  } else {
+    result.set = { status: "probable", setId: top.record.set?.setId, setName: top.record.set?.name };
+  }
+
+  // ---- identity
+  const independent = new Set(top.support.map(signal => signal === "total" ? "number" : signal));
+  const contradicted = top.contradict.length > 0;
+  const clearMargin = result.margin >= FUSION_WEIGHTS.confirmMargin;
+  if (independent.size >= 2 && !contradicted && clearMargin) {
+    result.status = "confirmed";
+  } else if (top.support.length >= 1 && !contradicted) {
+    result.status = "ambiguous";
+    if (!clearMargin) result.reasons.push("Verschil met de tweede kandidaat is te klein.");
+    if (independent.size < 2) result.reasons.push("Slechts één onafhankelijk signaal ondersteunt de beste kandidaat.");
+  } else if (contradicted && top.support.length >= 1) {
+    result.status = "conflict";
+    result.reasons.push("Signalen spreken elkaar tegen: " + top.contradict.map(signal => SIGNAL_LABELS[signal]).join(", ") + " past niet bij de beste kandidaat.");
+  } else {
+    result.status = "unknown";
+  }
+  result.candidateRecordId = result.status === "unknown" ? null : top.record.recordId;
+  if (visual && visual.top && visual.artMarginZ != null && visual.artMarginZ < 0.5) {
+    result.reasons.push("Beeldvergelijking geeft geen duidelijke voorkeur voor één illustratie.");
+  }
+  return result;
+}

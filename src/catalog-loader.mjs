@@ -198,7 +198,23 @@ export class KantoCatalog {
     return rankCatalogCandidates(records, query).slice(0, limit);
   }
 
+  /** Printed set totals / numbering style (catalog/set-metadata.json); null when absent. */
+  async loadSetMetadata() {
+    if (this.setMetadata !== undefined) return this.setMetadata;
+    const cached = await cacheGet("set-metadata").catch(() => null);
+    try {
+      const response = await this.fetchImpl(this.baseUrl + "set-metadata.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      this.setMetadata = await response.json();
+      await cachePut("set-metadata", this.setMetadata).catch(() => undefined);
+    } catch {
+      this.setMetadata = cached ?? null;
+    }
+    return this.setMetadata;
+  }
+
   async clearMemoryCache() {
+    this.setMetadata = undefined;
     this.loadedSets.clear();
     this.index = null;
   }

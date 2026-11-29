@@ -1,6 +1,13 @@
 import { recognizeCardText } from "./ocr-adapter.mjs";
+import { fuseCandidates, decideIdentity, knownPrintedTotals } from "./evidence-fusion.mjs";
 
 const MAX_VINTAGE_SET_TOTAL = 250;
+
+async function defaultVisualSearch(canvas, language) {
+  if (typeof document === "undefined") return null;
+  const { visualSearch } = await import("./visual-search.mjs");
+  return visualSearch(canvas, language);
+}
 
 export function parseCollectorNumber(ocrText) {
   const text = String(ocrText ?? "").replace(/[|Il]/g, "/");
@@ -63,7 +70,9 @@ export async function recognizeCardPhoto({
   fullResolutionCanvas = sourceCanvas,
   language = "auto",
   catalog,
-  onStage = null
+  onStage = null,
+  visualSearchImpl = defaultVisualSearch,
+  ocrImpl = recognizeCardText
 }) {
   if (!catalog || typeof catalog.search !== "function") {
     throw new Error("Een geladen KantoCatalog is vereist.");
@@ -83,14 +92,46 @@ export async function recognizeCardPhoto({
   }
 
   const languages = language === "auto" ? ["en", "ja"] : [language];
+  const setMetadata = typeof catalog.loadSetMetadata === "function" ? await catalog.loadSetMetadata() : null;
+  const recordsByLanguage = new Map();
+  const knownTotals = new Map();
+  if (typeof catalog.loadLanguage === "function") {
+    for (const currentLanguage of languages) {
+      const records = await catalog.loadLanguage(currentLanguage);
+      recordsByLanguage.set(currentLanguage, records);
+      const bySet = new Map();
+      for (const record of records) {
+        const list = bySet.get(record.set?.setId) ?? [];
+        list.push(record);
+        bySet.set(record.set?.setId, list);
+      }
+      for (const [total, max] of knownPrintedTotals(bySet, setMetadata, currentLanguage)) {
+        knownTotals.set(total, Math.max(knownTotals.get(total) ?? 0, max));
+      }
+    }
+  }
+
+  // Visual retrieval runs in parallel with OCR (Web Worker when available).
+  // Only English has reference images; a missing index is not an error.
+  let visualError = null;
+  const visualPromise = languages.includes("en") && visualSearchImpl
+    ? visualSearchImpl(detection.canvas, "en").catch(error => { visualError = error.message; return null; })
+    : Promise.resolve(null);
+
   const results = [];
+  let sharedNumber = null;
   for (const currentLanguage of languages) {
     onStage?.(currentLanguage === "ja" ? "Japanse kaarttekst uitlezen" : "Engelse kaarttekst uitlezen");
-    const ocr = await recognizeCardText(
+    const ocr = await ocrImpl(
       detection.canvas,
       currentLanguage,
-      detection.numberCanvas ?? detection.canvas
+      detection.numberCanvas ?? detection.canvas,
+      { knownTotals: knownTotals.size ? knownTotals : null, numberResult: sharedNumber }
     );
+    sharedNumber ??= {
+      text: ocr.numberText, confidence: ocr.numberConfidence, passes: ocr.numberPasses,
+      votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError
+    };
     const parsedNumber = parseTrustedCollectorNumber(ocr);
     const query = {
       name: ocr.nameText,
@@ -107,10 +148,35 @@ export async function recognizeCardPhoto({
     results.push({ language: currentLanguage, ocr, parsedNumber, candidates, numberFallbackUsed });
   }
 
-  const candidates = results.flatMap(result => result.candidates.map(candidate => ({
+  onStage?.("Afbeelding vergelijken met de catalogus");
+  const visual = await visualPromise;
+  let fused = [];
+  if (recordsByLanguage.size) {
+    for (const result of results) {
+      result.fusedCandidates = fuseCandidates({
+        language: result.language,
+        records: recordsByLanguage.get(result.language),
+        setMetadata,
+        ocr: result.ocr,
+        parsedNumber: result.parsedNumber,
+        visual: result.language === "en" ? visual : null,
+        limit: 30
+      });
+      fused.push(...result.fusedCandidates);
+    }
+    fused.sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
+  }
+  const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
+  const identification = fused.length || recordsByLanguage.size
+    ? decideIdentity(fused, { visual, parsedNumber })
+    : null;
+
+  // Legacy text-only ranking stays available for comparison and fallback.
+  const legacyCandidates = results.flatMap(result => result.candidates.map(candidate => ({
     ...candidate,
     language: result.language
   }))).sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
+  const candidates = fused.length ? fused : legacyCandidates;
 
   return {
     status: candidates.length ? "candidate-review" : "no-candidates",
@@ -121,6 +187,17 @@ export async function recognizeCardPhoto({
     },
     results,
     candidates: candidates.slice(0, 60),
+    legacyCandidates: legacyCandidates.slice(0, 60),
+    identification,
+    visual: visual ? {
+      top: visual.top ? { recordId: visual.top.recordId, score: visual.top.score, z: visual.top.z, artGroup: visual.top.artGroup } : null,
+      artMargin: visual.artMargin,
+      artMarginZ: visual.artMarginZ,
+      timingMs: visual.timingMs ?? null,
+      ranIn: visual.ranIn ?? null
+    } : null,
+    visualError,
+    rankingMethod: fused.length ? "evidence-fusion" : "legacy-text",
     visualCanvas: detection.canvas,
     autoConfirmed: false
   };
