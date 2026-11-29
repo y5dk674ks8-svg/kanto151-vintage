@@ -75,7 +75,7 @@ if(!Array.isArray(state.cards))state={cards:[]};
 let selectedSet=null, selectedSetLang='en', currentImage=null, ocrText='';
 function save(){localStorage.setItem(DBKEY,JSON.stringify(state));renderAll()}
 function ownedIds(){return new Set(state.cards.map(c=>Number(c.dex)).filter(n=>n>=1&&n<=151))}
-function show(id){['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
+function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
 function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'}</small></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
 function renderDex(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('dexfilter')?.value||'all',own=ownedIds();let ids=NAMES.map((n,i)=>i).filter(i=>(NAMES[i].toLowerCase().includes(q)||String(i+1).includes(q))&&(f==='all'||(f==='owned'?own.has(i+1):!own.has(i+1))));document.getElementById('dex').innerHTML=ids.map(dexCard).join('')||'<p>Geen resultaten.</p>'}
 function renderInventory(){let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>#${String(c.dex).padStart(3,'0')} ${NAMES[c.dex-1]||c.name}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small>${esc(c.variant||'Variant niet opgegeven')}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
@@ -216,6 +216,38 @@ function retryScanMatch(){
  findScannedCandidates(dex||null,number,nameText);
 }
 async function scanChooseCard(setId,cardId,lang='en'){try{const {KantoCatalog}=await import('./src/catalog-loader.mjs');window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});const records=await window.kanto151Catalog.loadSet(lang,setId);const record=records.find(r=>r.source?.sourceCardId===cardId);if(!record)throw Error('Kaart ontbreekt in de lokale catalogus.');selectedSet={id:record.set.setId,name:record.set.name,releaseDate:record.set.releaseDate};selectedSetLang=lang;const localCard={id:cardId,recordId:record.recordId,name:record.cardIdentity.name,localId:record.collectorNumber.raw,set:{id:record.set.setId,name:record.set.name},dexId:record.pokemonDexIds,image:record.images.sourceBaseUrl,variants_detailed:record.printings.map(p=>({...((p.sourceDetailedVariants&&typeof p.sourceDetailedVariants==='object')?p.sourceDetailedVariants:{}),variantId:p.printingId,normalizedVariant:p.variant}))};show('catalog');await chooseCard(cardId,localCard)}catch(e){document.getElementById('scanstatus').textContent='Kaart kon niet worden geopend: '+e.message}}
+// Fill in what the scanner established; the user only checks and saves.
+// A confirmed identity opens the prefilled registration form directly.
+async function applyScanIdentification(result,candidates){
+ const id=result?.identification;if(!id)return;
+ const dex=id.pokemon?.dexIds?.length===1&&['recognized','probable'].includes(id.pokemon.status)?id.pokemon.dexIds[0]:null;
+ if(dex){scanDexGuess=dex;const sel=document.getElementById('scandex');if(sel)sel.value=String(dex);}
+ if(id.status!=='confirmed')return;
+ const top=candidates.find(c=>c.record.recordId===id.candidateRecordId);if(!top)return;
+ await scanChooseCard(top.record.set.setId,top.record.source.sourceCardId,top.language);
+ const box=document.getElementById('registerbox');if(!box)return;
+ const regdex=document.getElementById('regdex');if(regdex&&dex)regdex.value=String(dex);
+ const c=top.record;
+ box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. Controleer alleen de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited) en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+// Warm-up: load OpenCV, the English OCR worker and the catalog in the
+// background as soon as the scanner screen opens, so a photo can be processed
+// immediately instead of waiting for ~30 MB of runtime to load first.
+let scannerWarmUp=null;
+function warmUpScanner(){
+ if(scannerWarmUp)return scannerWarmUp;
+ scannerWarmUp=(async()=>{
+  try{
+   await window.KantoCardVision?.loadOpenCV();
+   const {warmUpOcr}=await import('./src/ocr-adapter.mjs');await warmUpOcr('en');
+   const {KantoCatalog}=await import('./src/catalog-loader.mjs');
+   window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
+   await Promise.all([window.kanto151Catalog.loadLanguage('en'),window.kanto151Catalog.loadSetMetadata()]);
+  }catch(e){scannerWarmUp=null}
+ })();
+ return scannerWarmUp;
+}
 async function scanPhoto(file){
  if(!file)return;
  photoFile=file;const url=URL.createObjectURL(file);
@@ -272,6 +304,7 @@ async function scanPhoto(file){
   scanDexGuess=null;
   const manual='<div class="panel"><b>Gecontroleerde zoekgegevens</b><p class="muted" style="white-space:pre-wrap">'+esc(ocrSummary)+'</p><label>Bevestig de Pokémon</label><select id="scandex"><option value="">Niet bevestigd — kies Pokémon</option>'+NAMES.map((n,i)=>'<option value="'+(i+1)+'">#'+String(i+1).padStart(3,'0')+' '+n+'</option>').join('')+'</select><label>Kaartnummer (optioneel)</label><input id="scannumber" type="text" inputmode="numeric" value="'+esc(scanNumberGuess)+'" placeholder="Bijvoorbeeld 67"><p class="muted">Bij veel oudere Japanse kaarten ontbreekt een gedrukt kaartnummer. De naamherkenning blijft dan bruikbaar.</p><button class="btn green" onclick="runFreeMatch()">Zoek in beide catalogi</button></div>';
   document.getElementById('scanresult').innerHTML=renderIdentification(result.identification)+manual+renderScanCandidateList(scanCandidates);
+  await applyScanIdentification(result,scanCandidates);
   document.getElementById('scanstatus').textContent=result.candidates.length+' kandidaten gevonden. Controleer de kaart en drukvariant voordat je registreert.';
  }catch(e){
   document.getElementById('scanstatus').textContent='Scannen mislukt: '+e.message;

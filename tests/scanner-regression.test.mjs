@@ -128,11 +128,15 @@ test("9. similar but different artworks stay separate art groups", () => {
   assert.equal(visualIndex.artGroupOf("en:base1-1"), visualIndex.artGroupOf("en:base4-1"));
 });
 
-test("10. automatic language mode keeps English and Japanese candidates, fused", async () => {
-  const result = await scan({ visual: "en:base1-47", en: { name: "Diglett", number: "47/102" }, ja: { name: "ディグダ" } });
-  assert.equal(result.candidates[0].record.recordId, "en:base1-47");
-  assert.ok(result.candidates.some(c => c.language === "ja"));
-  assert.equal(result.identification.status, "confirmed");
+test("10. automatic language mode: Japanese OCR only runs when the English name is not resolved", async () => {
+  const english = await scan({ visual: "en:base1-47", en: { name: "Diglett", number: "47/102" }, ja: { name: "ディグダ" } });
+  assert.equal(english.candidates[0].record.recordId, "en:base1-47");
+  assert.equal(english.identification.status, "confirmed");
+  assert.deepEqual(english.results.map(r => r.language), ["en"], "Japanese OCR skipped for a resolved English card");
+
+  const japanese = await scan({ en: { name: "" }, ja: { name: "ディグダ" } });
+  assert.deepEqual(japanese.results.map(r => r.language), ["en", "ja"]);
+  assert.ok(japanese.candidates.some(c => c.record.recordId === "ja:PMCG1-052"));
 });
 
 test("a confident visual match of the WRONG card cannot override name + number", async () => {
@@ -151,4 +155,14 @@ test("offline visual index matches the current catalog", async () => {
   assert.deepEqual(missingFromCatalog, [], "index has records the catalog no longer has: rebuild catalog/visual/en.json");
   const coverage = visualIndex.entries.length / records.length;
   assert.ok(coverage > 0.95, "visual index covers only " + Math.round(coverage * 100) + "% of English records");
+});
+
+test("a dropped leading digit (71/130 read as 1/130) is a partial read, not a contradiction", async () => {
+  const result = await scan({ visual: "en:base4-71", en: { name: "Diglett", number: "1/130" } });
+  assert.equal(result.candidates[0].record.recordId, "en:base4-71");
+  assert.deepEqual(result.candidates[0].contradict, []);
+  assert.ok(result.candidates[0].evidence.some(item => /deels gelezen/.test(item)));
+  // Base Set Diglett has the same artwork but a /102 total: it must lose.
+  const baseSet = result.candidates.find(c => c.record.recordId === "en:base1-47");
+  assert.ok(baseSet.contradict.includes("total"));
 });

@@ -162,6 +162,12 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
         score += FUSION_WEIGHTS.numberMatch;
         support.add("number");
         evidence.push("Kaartnummer " + queryNumber + " komt overeen");
+      } else if (printsFraction && recordNumber && recordNumber.length > queryNumber.length &&
+                 recordNumber.endsWith(queryNumber) && queryTotal && meta.printedTotal === queryTotal) {
+        // Tesseract drops a thin leading digit next to the slash: 71/130 is
+        // read as 1/130. With a matching printed total this is a partial
+        // read — neither support nor contradiction.
+        evidence.push("Kaartnummer deels gelezen (" + queryNumber + " van " + recordNumber + ")");
       } else if (printsFraction && recordNumber) {
         score += FUSION_WEIGHTS.numberContradiction;
         contradict.add("number");

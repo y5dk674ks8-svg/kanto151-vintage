@@ -152,3 +152,13 @@ test("yellow-border detection uses a real HSV conversion and full-size bounds", 
   assert.match(vision, /new cv\.Mat\(hsv\.rows,hsv\.cols,hsv\.type\(\),\[8,35,55,0\]\)/);
   assert.match(vision, /cv\.convexHull\(contour,hull,false,true\)/);
 });
+
+test("a scan prefills the identified card; the user only checks and saves", () => {
+  assert.match(script, /async function applyScanIdentification\(result,candidates\)/);
+  assert.match(script, /await applyScanIdentification\(result,scanCandidates\)/);
+  // Only a confirmed identity opens the registration form automatically.
+  assert.match(script, /if\(id\.status!=='confirmed'\)return;/);
+  assert.match(script, /Controleer alleen de drukvariant/);
+  // Saving still requires the explicit button; nothing is stored automatically.
+  assert.doesNotMatch(script, /applyScanIdentification[\s\S]{0,1500}commitCard\(/);
+});

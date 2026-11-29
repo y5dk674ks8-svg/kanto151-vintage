@@ -28,6 +28,38 @@
   if(out[1].y>out[3].y)return [out[0],out[3],out[2],out[1]];
   return out;
  }
+ // Corner refinement: approxPolyDP on a card with rounded or worn corners
+ // places vertices a few percent inside the card. Fit a straight line through
+ // the contour points along the middle of each side (total least squares) and
+ // intersect neighbouring lines; the corners then lie on the real card edge.
+ function refineQuad(contour,quad){
+  try{
+   const data=contour.data32S;if(!data||data.length<80)return quad;
+   const pts=[];for(let i=0;i<data.length;i+=2)pts.push([data[i],data[i+1]]);
+   const lines=[];
+   for(let s=0;s<4;s++){
+    const a=quad[s],b=quad[(s+1)%4];
+    const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<10)return quad;
+    const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+    const sel=pts.filter(([x,y])=>{const t=(x-a.x)*ux+(y-a.y)*uy,d=Math.abs((x-a.x)*nx+(y-a.y)*ny);return t>L*.15&&t<L*.85&&d<L*.05;});
+    if(sel.length<12)return quad;
+    let mx=0,my=0;for(const [x,y] of sel){mx+=x;my+=y}mx/=sel.length;my/=sel.length;
+    let sxx=0,syy=0,sxy=0;for(const [x,y] of sel){sxx+=(x-mx)**2;syy+=(y-my)**2;sxy+=(x-mx)*(y-my)}
+    const angle=.5*Math.atan2(2*sxy,sxx-syy);
+    lines.push({x:mx,y:my,dx:Math.cos(angle),dy:Math.sin(angle)});
+   }
+   const out=[];
+   for(let i=0;i<4;i++){
+    const l1=lines[(i+3)%4],l2=lines[i];
+    const det=l1.dx*l2.dy-l1.dy*l2.dx;if(Math.abs(det)<1e-6)return quad;
+    const t=((l2.x-l1.x)*l2.dy-(l2.y-l1.y)*l2.dx)/det;
+    out.push({x:l1.x+t*l1.dx,y:l1.y+t*l1.dy});
+   }
+   const minSide=Math.min(...[0,1,2,3].map(i=>Math.hypot(quad[(i+1)%4].x-quad[i].x,quad[(i+1)%4].y-quad[i].y)));
+   if(out.some((p,i)=>!Number.isFinite(p.x)||Math.hypot(p.x-quad[i].x,p.y-quad[i].y)>minSide*.1))return quad;
+   return out;
+  }catch(e){return quad}
+ }
  async function detect(sourceCanvas,fullResolutionCanvas){
   const cv=await loadOpenCV();
   const maxEdge=1100,scale=Math.min(1,maxEdge/Math.max(sourceCanvas.width,sourceCanvas.height));
@@ -55,7 +87,7 @@
    yellowHigh=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[48,255,255,0]);
    cv.inRange(hsv,yellowLow,yellowHigh,yellowMask);
    cv.morphologyEx(yellowMask,yellowClosed,cv.MORPH_CLOSE,yellowKernel,new cv.Point(-1,-1),2);
-   cv.findContours(yellowClosed,yellowContours,yellowHierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+   cv.findContours(yellowClosed,yellowContours,yellowHierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_NONE);
    for(let i=0;i<yellowContours.size();i++){
     const contour=yellowContours.get(i),area=cv.contourArea(contour),rect=cv.boundingRect(contour);
     if(area<imageArea*.08||area>imageArea*.90||rect.width<src.cols*.34||rect.height<src.rows*.38||
@@ -80,7 +112,7 @@
     if(!accepted){contour.delete();continue}
     const data=accepted.data32S,points=[];
     for(let p=0;p<4;p++)points.push({x:data[p*2],y:data[p*2+1]});
-    const ordered=orderPoints(points);
+    const ordered=refineQuad(contour,orderPoints(points));
     const top=Math.hypot(ordered[1].x-ordered[0].x,ordered[1].y-ordered[0].y);
     const bottom=Math.hypot(ordered[2].x-ordered[3].x,ordered[2].y-ordered[3].y);
     const left=Math.hypot(ordered[3].x-ordered[0].x,ordered[3].y-ordered[0].y);

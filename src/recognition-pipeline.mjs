@@ -128,12 +128,26 @@ export async function recognizeCardPhoto({
   const results = [];
   let sharedNumber = null;
   for (const currentLanguage of languages) {
+    // Automatic mode: an English card whose name was resolved needs no
+    // Japanese OCR (saves loading the 16 MB Japanese model on every scan).
+    if (language === "auto" && currentLanguage === "ja" &&
+        results.some(result => result.language === "en" && result.ocr.nameResolution?.status === "consensus")) {
+      continue;
+    }
     onStage?.(currentLanguage === "ja" ? "Japanse kaarttekst uitlezen" : "Engelse kaarttekst uitlezen");
+    const languageVocabulary = recordsByLanguage.get(currentLanguage)?.length
+      ? vocabularyFor(recordsByLanguage.get(currentLanguage)) : null;
     const ocr = await ocrImpl(
       detection.canvas,
       currentLanguage,
       detection.numberCanvas ?? detection.canvas,
-      { knownTotals: knownTotals.size ? knownTotals : null, numberResult: sharedNumber }
+      {
+        knownTotals: knownTotals.size ? knownTotals : null,
+        numberResult: sharedNumber,
+        nameIsSettled: languageVocabulary
+          ? passes => resolveNameFromReads(passes, languageVocabulary).status === "consensus"
+          : null
+      }
     );
     // Resolve the name passes against the catalog vocabulary. Only a
     // multi-pass agreement on one catalog name becomes the name query.
