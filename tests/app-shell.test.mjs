@@ -202,3 +202,12 @@ test("collection: per-set owned/missing overview with a Cardmarket value indicat
   assert.match(script, /cm\.avg30\?\?cm\.avg7\?\?cm\.avg\?\?cm\.trend/);
   assert.match(script, /prijs geldt voor meerdere drukken/);
 });
+
+test("back-up: reminder, dated export via share sheet, merging import", () => {
+  assert.match(html, /id="backupreminder"/);
+  assert.match(script, /function renderBackupReminder\(\)/);
+  assert.match(script, /navigator\.share\(\{files:\[file\]/);
+  assert.match(script, /'kanto151-backup-'\+stamp/);
+  assert.match(script, /samenvoegen/);
+  assert.match(script, /navigator\.storage\?\.persist/);
+});

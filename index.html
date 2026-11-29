@@ -56,7 +56,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. OpenCV en Engelse/Japanse Tesseract OCR draaien lokaal; kaartgegevens staan in de lokale catalogus. Je foto wordt niet geüpload. Je collectie blijft op je iPhone.</div>
 </section>
 <section id="inventory" class="hidden">
-<div class="sectiontitle">Mijn kaarten</div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option></select></div><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
+<div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option></select></div><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
 </section>
 <section id="settings" class="hidden">
 <div class="sectiontitle">Gegevens & back-up</div>
@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-21';
+const SCANNER_BUILD='2026.11.29-22';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -91,7 +91,7 @@ const DBKEY='kanto151_v2';
 let state=JSON.parse(localStorage.getItem(DBKEY)||'{"cards":[]}');
 if(!Array.isArray(state.cards))state={cards:[]};
 let selectedSet=null, selectedSetLang='en', currentImage=null, ocrText='';
-function save(){localStorage.setItem(DBKEY,JSON.stringify(state));renderAll()}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(state));renderAll();renderBackupReminder()}
 function ownedIds(){return new Set(state.cards.map(c=>Number(c.dex)).filter(n=>n>=1&&n<=151))}
 function show(id){if(id==='scanner')setTimeout(warmUpScanner,0);['home','collection','catalog','scanner','inventory','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));let nav=id==='catalog'?'collection':id==='scanner'?'scanner':id==='inventory'?'inventory':id==='settings'?'settings':id==='collection'?'collection':'home';document.getElementById('nav-'+nav).classList.add('active');if(id==='collection')renderDex();if(id==='inventory')renderInventory()}
 function dexCard(i){let has=ownedIds().has(i+1);let count=state.cards.filter(c=>Number(c.dex)===i+1).length;return `<div class="poke ${has?'owned':''}"><div class="ball">${has?'✓':'?'}</div><div><small>#${String(i+1).padStart(3,'0')}</small><b>${NAMES[i]}</b><small>${has?count+' kaart(en)':'Nog ontbrekend'}</small></div><button class="check" onclick="show('catalog')">${has?'✓':'+'}</button></div>`}
@@ -480,9 +480,35 @@ async function scanPhoto(file){
 function setManualDex(n){document.getElementById('scandex').value=n}
 function continueScanToCatalog(){let n=Number(document.getElementById('scandex').value);let name=NAMES[n-1];show('catalog');document.getElementById('setquery').value='';document.getElementById('setstatus').textContent='Je bevestigde Pokémon is '+name+'. Kies de juiste taal en vintage set. Filter daarna de kaarten op de Pokémon-naam.';document.getElementById('setquery').focus();}
 document.getElementById('camera').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('upload').addEventListener('change',e=>scanPhoto(e.target.files[0]));document.getElementById('uploadbatch').addEventListener('change',e=>{batchScan([...e.target.files]);e.target.value=''});
-function exportData(){let blob=new Blob([JSON.stringify({app:'Kanto 151 Vintage',version:2,cards:state.cards},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kanto151-backup.json';a.click();URL.revokeObjectURL(a.href)}
-document.getElementById('importfile').addEventListener('change',async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.cards))throw Error();if(confirm('Back-up importeren en huidige collectie vervangen?')){state={cards:x.cards};save();alert('Back-up geïmporteerd.')}}catch{alert('Ongeldig back-upbestand.')}});
+const BACKUPKEY='kanto151_lastbackup';
+function lastBackup(){try{return JSON.parse(localStorage.getItem(BACKUPKEY)||'null')}catch(e){return null}}
+async function exportData(){
+ const stamp=new Date().toISOString().slice(0,10);
+ const name='kanto151-backup-'+stamp+'-'+state.cards.length+'kaarten.json';
+ const text=JSON.stringify({app:'Kanto 151 Vintage',version:2,exportedAt:new Date().toISOString(),cards:state.cards},null,2);
+ const file=new File([text],name,{type:'application/json'});
+ let done=false;
+ // iPhone: the share sheet offers "Bewaar in Bestanden", iCloud Drive, mail, ...
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Kanto 151 back-up'});done=true}}catch(e){if(e&&e.name==='AbortError')return}
+ if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ try{localStorage.setItem(BACKUPKEY,JSON.stringify({at:new Date().toISOString(),count:state.cards.length}))}catch(e){}
+ renderBackupReminder();
+}
+// Reminder when cards were added since the last back-up.
+function renderBackupReminder(){
+ const el=document.getElementById('backupreminder');if(!el)return;
+ const lb=lastBackup(),n=state.cards.length,since=lb?n-lb.count:n;
+ if(!n){el.innerHTML='';return}
+ const when=lb?new Date(lb.at).toLocaleDateString('nl-NL'):null;
+ const warn=!lb||since>=10||Date.now()-new Date(lb.at).getTime()>14*864e5;
+ el.innerHTML='<div class="'+(warn?'notice':'panel')+'"><b>Back-up</b><p class="muted">'+(lb?'Laatste back-up: '+when+' ('+lb.count+' kaarten). '+(since>0?since+' kaart(en) erbij sinds toen.':'Alles is geback-upt.'):'Je hebt nog geen back-up gemaakt. Je verzameling staat alleen in Safari op deze telefoon.')+'</p><div class="actions"><button class="btn'+(warn?' green':' light')+'" onclick="exportData()">Back-up maken</button></div></div>';
+}
+document.getElementById('importfile').addEventListener('change',async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.cards))throw Error();
+ const known=new Set(state.cards.map(c=>c.uid));const fresh=x.cards.filter(c=>!known.has(c.uid));
+ if(!state.cards.length||confirm('Back-up met '+x.cards.length+' kaarten.\n\nOK = samenvoegen ('+fresh.length+' nieuwe kaarten toevoegen, niets verwijderen)\nAnnuleren = kiezen voor vervangen'))state.cards=state.cards.concat(fresh);
+ else if(confirm('Huidige verzameling ('+state.cards.length+' kaarten) VERVANGEN door de back-up?'))state={cards:x.cards};else return;
+ save();alert('Back-up ingelezen. Je verzameling bevat nu '+state.cards.length+' kaarten.')}catch{alert('Ongeldig back-upbestand.')}finally{e.target.value=''}});
 function resetData(){if(confirm('Weet je zeker dat je alle geregistreerde kaarten wilt verwijderen?')){state={cards:[]};save()}}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-renderQuickSets();renderAll();
+renderQuickSets();renderAll();renderBackupReminder();try{navigator.storage?.persist?.()}catch(e){}
 </script></body></html>
