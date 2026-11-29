@@ -176,7 +176,12 @@
    const holes=[];
    for(let i=0;i<yellowContours.size();i++){
     if(yellowHierarchy.data32S[i*4+3]!==-1){holes.push(i);continue}
-    const contour=yellowContours.get(i),area=cv.contourArea(contour),rect=cv.boundingRect(contour);
+    const contour=yellowContours.get(i),rect=cv.boundingRect(contour);
+    // A faded border or a glare streak can break the yellow band open (real
+    // photos: Oddish, Magnemite). The contour then encloses only the band, so
+    // judge size and rectangularity on its convex hull, which is the card.
+    const areaHull=new cv.Mat();cv.convexHull(contour,areaHull,false,true);
+    const area=Math.max(cv.contourArea(contour),cv.contourArea(areaHull));areaHull.delete();
     if(area<imageArea*.08||area>imageArea*.90||rect.width<src.cols*.34||rect.height<src.rows*.38||
        rect.x<2||rect.y<2||rect.x+rect.width>src.cols-2||rect.y+rect.height>src.rows-2){
      if(area>imageArea*.02)note({stage:'yellow-filter',range:low,area:+(area/imageArea).toFixed(3),rect:[rect.x,rect.y,rect.width,rect.height],img:[src.cols,src.rows]});
@@ -208,7 +213,9 @@
     const ratio=((top+bottom)/2)/Math.max(1,(left+right)/2);
     const minSide=Math.min(top,bottom,left,right);
     const rectangularity=area/Math.max(1,rect.width*rect.height);
-    if(ratio<.58||ratio>.84||minSide<Math.min(src.cols,src.rows)*.09||rectangularity<.55){
+    // Real cards measure 0.71-0.73; a quad far from that is a cut-off card
+    // (e.g. a glare-broken side), which gives wrong OCR crops: reject it.
+    if(ratio<.62||ratio>.82||minSide<Math.min(src.cols,src.rows)*.09||rectangularity<.55){
      note({stage:'yellow-geometry',range:low,ratio,rectangularity});
      accepted.delete();contour.delete();continue;
     }
