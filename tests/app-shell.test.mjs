@@ -217,3 +217,10 @@ test("Pokédex theme is applied and the dex-art feature is removed", () => {
   assert.match(html, /---- Pokédex theme ----/);
   assert.doesNotMatch(script, /pixelArtFrom|saveDexArt/);
 });
+
+test("help page: reachable from Meer, offered once on first launch", () => {
+  assert.match(html, /<section id="help" class="hidden">/);
+  assert.match(html, /Hoe werkt het\?/);
+  assert.match(script, /'settings','help'\]/);
+  assert.match(script, /kanto151_seenhelp/);
+});
