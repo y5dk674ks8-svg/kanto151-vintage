@@ -1,0 +1,43 @@
+name: Weekly price and catalog refresh
+
+# Refreshes Cardmarket price snapshots (and card data) from TCGdex once a
+# week on the production branch. Data files only; a refresh is committed
+# only when every test passes, so a TCGdex outage or a catalog change that
+# would break the scanner (e.g. records the visual index does not know)
+# leaves production untouched.
+on:
+  schedule:
+    - cron: "23 3 * * 1"   # Mondays 03:23 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-prices
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Refresh Kanto catalog from TCGdex
+        run: node tools/catalog-audit.mjs
+      - name: Refresh trainer catalog from TCGdex
+        run: node tools/build-trainer-catalog.mjs
+      - name: Run all tests
+        run: for f in tests/*.test.mjs; do node --test "$f" || exit 1; done
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/cards/ catalog/index.json catalog/audit/ catalog/trainers/
+          git diff --cached --quiet && exit 0
+          git commit -m "Weekly price and catalog refresh"
+          git push origin HEAD:main
