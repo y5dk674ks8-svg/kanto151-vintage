@@ -70,7 +70,7 @@ input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:1
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-16';
+const SCANNER_BUILD='2026.11.29-17';
 document.getElementById('buildid').textContent=SCANNER_BUILD;
 async function checkForNewBuild(){
  try{
@@ -333,7 +333,7 @@ async function batchScan(files){
     row.status=id.status==='confirmed'?'confirmed':r.candidates.length?'uncertain':'none';
     row.candidates=r.candidates.filter(c=>c.language==='en'||c.language==='ja').slice(0,5).map(c=>c.record);
     const idx=row.candidates.findIndex(c=>c.recordId===id.candidateRecordId);row.chosen=idx>=0?idx:0;
-    const pr=id.printing||{};row.printingId=pr.printingId||(pr.firstEdition===false?pr.candidates?.[0]:null);
+    const pr=id.printing||{};row.printingId=pr.printingId||defaultPrintingId(row.candidates[row.chosen]);
     row.firstEdition=pr.firstEdition;
     row.dex=id.pokemon?.dexIds?.length===1?id.pokemon.dexIds[0]:null;
     row.include=row.status==='confirmed';
@@ -344,11 +344,13 @@ async function batchScan(files){
  status.textContent=files.length+' foto(\'s) verwerkt. Controleer de lijst en voeg de geselecteerde kaarten toe.';
 }
 function batchRecord(row){return row.candidates[row.chosen]||null}
+// Regular printing first: not 1st Edition, not reverse, no special/misprint tag.
+function defaultPrintingId(rec){const ps=rec?.printings||[];const isFirst=p=>p.variant?.edition==='1st Edition';const pick=ps.find(p=>!isFirst(p)&&p.variant?.finish!=='reverse'&&!p.variant?.other)||ps.find(p=>!isFirst(p))||ps[0];return pick?.printingId||null}
 function renderBatch(){
  const badge={confirmed:'<b style="color:#1d7a3d">Herkend</b>',uncertain:'<b style="color:#8a5a00">Onzeker — kies zelf</b>',none:'<b style="color:#a33">Niet herkend</b>',nodetect:'<b style="color:#a33">Geen kaart gevonden</b>',error:'<b style="color:#a33">Fout</b>'};
  const rows=batchRows.map((row,i)=>{
   const rec=batchRecord(row);
-  const cands=row.status!=='confirmed'&&row.candidates.length?'<select onchange="batchRows['+i+'].chosen=Number(this.value);batchRows['+i+'].printingId=null;renderBatch()">'+row.candidates.map((c,k)=>'<option value="'+k+'"'+(k===row.chosen?' selected':'')+'>'+esc(c.cardIdentity?.name+' · '+(c.set?.name||'')+' · '+(c.collectorNumber?.raw||'–'))+'</option>').join('')+'</select>':'';
+  const cands=row.status!=='confirmed'&&row.candidates.length?'<select onchange="batchRows['+i+'].chosen=Number(this.value);batchRows['+i+'].printingId=defaultPrintingId(batchRecord(batchRows['+i+']));renderBatch()">'+row.candidates.map((c,k)=>'<option value="'+k+'"'+(k===row.chosen?' selected':'')+'>'+esc(c.cardIdentity?.name+' · '+(c.set?.name||'')+' · '+(c.collectorNumber?.raw||'–'))+'</option>').join('')+'</select>':'';
   const prints=rec?'<select onchange="batchRows['+i+'].printingId=this.value">'+(rec.printings||[]).map(p=>'<option value="'+esc(p.printingId)+'"'+(p.printingId===row.printingId?' selected':'')+'>'+esc(printingLabel(rec,p))+'</option>').join('')+'</select>':'';
   const pNote=row.firstEdition===true?'1st Edition-stempel gezien':row.firstEdition===false?'geen 1st Edition-stempel gezien':'';
   return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan" style="width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';

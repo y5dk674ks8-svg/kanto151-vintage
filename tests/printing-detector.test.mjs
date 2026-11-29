@@ -64,7 +64,12 @@ test("sets without a 1st Edition run are never checked for a stamp", () => {
   const record = JSON.parse(fs.readFileSync("catalog/cards/en/base4.json", "utf8"))[0];
   const result = suggestPrinting(record, card({ stamp: true }));
   assert.equal(result.firstEdition, null);
-  assert.equal(result.printingId, null);
+  // No stamp check, but the regular (non-reverse, non-special) printing may be preselected.
+  if (result.printingId) {
+    const chosen = record.printings.find(p => p.printingId === result.printingId);
+    assert.notEqual(chosen.variant.finish, "reverse");
+    assert.ok(!chosen.variant.other);
+  }
 });
 
 test("a rare misprint never displaces the standard printing", () => {

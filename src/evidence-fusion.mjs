@@ -50,6 +50,17 @@ export const SIGNAL_LABELS = Object.freeze({
 // as highly as the plain-named card.
 const PREFIXED_NAME = /('s\s|^dark\s|^light\s|^shining\s)/i;
 
+// Base Set 2 and Legendary Collection reprint Base/Jungle/Fossil artwork. When
+// the evidence is exactly equal, list the original first (ordering only; the
+// status stays uncertain and the user decides).
+const REPRINT_SETS = new Set(["base4", "lc"]);
+export function compareFused(a, b) {
+  return b.score - a.score ||
+    (REPRINT_SETS.has(a.record.set?.setId) ? 1 : 0) - (REPRINT_SETS.has(b.record.set?.setId) ? 1 : 0) ||
+    (b.ownVisualScore ?? -1) - (a.ownVisualScore ?? -1) ||
+    a.record.recordId.localeCompare(b.record.recordId);
+}
+
 function bestNameSimilarity(text, record) {
   if (!text) return 0;
   const cardName = record.cardIdentity?.name ?? "";
@@ -243,7 +254,7 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
     });
   }
   // Equal evidence (shared artwork): the record's own reference scan breaks the tie.
-  scored.sort((a, b) => b.score - a.score || (b.ownVisualScore ?? -1) - (a.ownVisualScore ?? -1) || a.record.recordId.localeCompare(b.record.recordId));
+  scored.sort(compareFused);
   return scored.slice(0, limit);
 }
 

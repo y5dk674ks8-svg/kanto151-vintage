@@ -122,7 +122,10 @@ export function suggestPrinting(record, image, { copyright2000 = null } = {}) {
   const printings = record?.printings ?? [];
   const evidence = [];
   if (!image || !printings.length || !FIRST_EDITION_SETS.has(setId)) {
-    return { printingId: null, candidates: printings.map(p => p.printingId), firstEdition: null, stamp: null, evidence };
+    // No stamp check for this set: still prefer the one regular printing
+    // (not reverse holo, not a special/misprint variant) when unique.
+    const regular = printings.filter(p => p.variant?.finish !== "reverse" && !p.variant?.other);
+    return { printingId: regular.length === 1 ? regular[0].printingId : null, candidates: printings.map(p => p.printingId), firstEdition: null, stamp: null, evidence };
   }
   const stamp = detectFirstEditionStamp(image);
   // Between "found" and clearly absent the result stays undecided.

@@ -1,5 +1,5 @@
 import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.mjs";
-import { fuseCandidates, decideIdentity, knownPrintedTotals } from "./evidence-fusion.mjs";
+import { fuseCandidates, decideIdentity, knownPrintedTotals, compareFused } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
 
@@ -225,7 +225,7 @@ export async function recognizeCardPhoto({
       });
       fused.push(...result.fusedCandidates);
     }
-    fused.sort((a, b) => b.score - a.score || (b.ownVisualScore ?? -1) - (a.ownVisualScore ?? -1) || a.record.recordId.localeCompare(b.record.recordId));
+    fused.sort(compareFused);
   }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
   const footerEvidence = footerEvidenceFrom(sharedNumber?.passes ?? [], knownTotals);
