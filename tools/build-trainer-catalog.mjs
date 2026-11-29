@@ -33,7 +33,7 @@ async function getJson(url, attempts = 4) {
       last = new Error("HTTP " + response.status);
       if (response.status === 404) break;
     } catch (error) { last = error; }
-    await new Promise(resolve => setTimeout(resolve, 400 * 2 ** i));
+    await new Promise(resolve => setTimeout(resolve, 300 * (i + 1)));
   }
   throw last;
 }
