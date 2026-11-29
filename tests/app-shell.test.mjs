@@ -211,3 +211,12 @@ test("back-up: reminder, dated export via share sheet, merging import", () => {
   assert.match(script, /samenvoegen/);
   assert.match(script, /navigator\.storage\?\.persist/);
 });
+
+test("dex art comes only from the user's own scans; missing Pokémon get a neutral tile", () => {
+  assert.match(script, /function pixelArtFrom\(card\)/);
+  assert.match(script, /saveDexArt\(dex,pixelArtFrom\(window\.lastScanVisualCanvas\)\)/);
+  assert.match(script, /dexart-empty/);
+  assert.match(html, /image-rendering:pixelated/);
+  // No catalog/remote image is used for the dex tiles.
+  assert.doesNotMatch(script, /dexArt\[[^\]]*\]\s*=\s*[^;]*images\./);
+});
