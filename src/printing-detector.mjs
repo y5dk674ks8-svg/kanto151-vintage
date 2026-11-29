@@ -113,6 +113,10 @@ export function detectFirstEditionStamp(image) {
  * Combines the evidence for one catalog record into a printing suggestion.
  * Returns { printingId|null, edition, shadowless, confidence, evidence[] }.
  */
+// TCGdex "other" tags that mark error/misprint variants of a printing.
+export const MISPRINTS = new Set(["missing-expansion-symbol", "aoki-error", "no-holo-error", "energy-symbol-error",
+  "missing-hp", "shifted-energy-cost", "d-ink-dot-error", "evolution-box-error"]);
+
 export function suggestPrinting(record, image) {
   const setId = record?.set?.setId;
   const printings = record?.printings ?? [];
@@ -129,8 +133,14 @@ export function suggestPrinting(record, image) {
     (printing.sourceDetailedVariants?.stamp ?? []).some(value => /1st[ -]?edition/i.test(value));
   const candidates = firstEdition === null ? printings
     : printings.filter(printing => isFirst(printing) === firstEdition);
+  // Rare misprints (no set symbol, Aoki error, ...) are not visually checked
+  // yet: when exactly one standard printing remains, preselect that one and
+  // leave the misprint as an explicit user choice.
+  const standard = candidates.filter(printing => !MISPRINTS.has(printing.variant?.other));
+  const preferred = candidates.length === 1 ? candidates[0] : standard.length === 1 ? standard[0] : null;
   return {
-    printingId: candidates.length === 1 ? candidates[0].printingId : null,
+    printingId: preferred ? preferred.printingId : null,
+    misprintAlternatives: preferred && candidates.length > 1 ? candidates.filter(p => p !== preferred).map(p => p.printingId) : [],
     candidates: candidates.map(printing => printing.printingId),
     firstEdition,
     stamp: { confidence: Math.round(stamp.confidence * 100) / 100, box: stamp.box },

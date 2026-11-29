@@ -195,7 +195,7 @@ export async function recognizeCardPhoto({
       });
       fused.push(...result.fusedCandidates);
     }
-    fused.sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
+    fused.sort((a, b) => b.score - a.score || (b.ownVisualScore ?? -1) - (a.ownVisualScore ?? -1) || a.record.recordId.localeCompare(b.record.recordId));
   }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
   const identification = fused.length || recordsByLanguage.size

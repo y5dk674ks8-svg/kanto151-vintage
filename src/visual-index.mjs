@@ -25,6 +25,11 @@ export class VisualIndex {
       descriptor: deserializeDescriptor(entry.descriptor)
     }));
     this.byRecordId = new Map(this.entries.map(entry => [entry.recordId, entry]));
+    const counts = new Map();
+    for (const entry of this.entries) counts.set(entry.artGroup, (counts.get(entry.artGroup) ?? 0) + 1);
+    this.sharedGroups = new Set([...counts].filter(([, count]) => count > 1).map(([group]) => group));
+    // recordId -> artGroup, only for artworks shared by several records.
+    this.groupOf = Object.fromEntries(this.entries.filter(entry => this.sharedGroups.has(entry.artGroup)).map(entry => [entry.recordId, entry.artGroup]));
   }
 
   static async load(language, { baseUrl = "./catalog/", fetchImpl = (...args) => globalThis.fetch(...args) } = {}) {
@@ -63,11 +68,20 @@ export class VisualIndex {
       item.rank = index + 1;
       item.z = (item.score - mean) / std;
     });
+    // Best result per shared artwork: reprints / holo+non-holo pairs get the
+    // same visual evidence, even if one reference scan ranks lower.
+    const groupBest = {};
+    for (const item of scored) {
+      if (!this.sharedGroups.has(item.artGroup)) continue;
+      if (!groupBest[item.artGroup]) groupBest[item.artGroup] = { score: item.score, z: item.z, rank: item.rank, recordId: item.recordId };
+    }
     // Best score achieved by a DIFFERENT artwork: the real visual margin.
     const top = scored[0];
     const otherArt = scored.find(item => item.artGroup !== top?.artGroup);
     return {
       results: scored,
+      groupOf: this.groupOf,
+      groupBest,
       top: top ?? null,
       artMargin: top && otherArt ? top.score - otherArt.score : null,
       artMarginZ: top && otherArt ? top.z - otherArt.z : null

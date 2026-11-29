@@ -188,7 +188,13 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
     }
 
     // ---- visual
-    const vis = visualById.get(record.recordId) ?? null;
+    // A shared artwork carries the best visual evidence of its group.
+    let vis = visualById.get(record.recordId) ?? null;
+    const sharedGroup = visual?.groupOf?.[record.recordId];
+    const groupBest = sharedGroup ? visual.groupBest?.[sharedGroup] : null;
+    if (groupBest && (!vis || groupBest.z > vis.z)) {
+      vis = { ...(vis ?? {}), score: groupBest.score, z: groupBest.z, rank: Math.min(vis?.rank ?? Infinity, groupBest.rank), artGroup: sharedGroup };
+    }
     if (vis) {
       const z = Math.min(FUSION_WEIGHTS.visualZCap, vis.z);
       const visualComponent = Math.max(0, z - FUSION_WEIGHTS.visualZFloor) * FUSION_WEIGHTS.visualPerZ;
@@ -218,10 +224,12 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
       nameSimilarity: nameSim,
       numberMatch, totalMatch,
       visualScore: vis?.score ?? null, visualZ: vis?.z ?? null, visualRank: vis?.rank ?? null,
+      ownVisualScore: visualById.get(record.recordId)?.score ?? null,
       artGroup: vis?.artGroup ?? null
     });
   }
-  scored.sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
+  // Equal evidence (shared artwork): the record's own reference scan breaks the tie.
+  scored.sort((a, b) => b.score - a.score || (b.ownVisualScore ?? -1) - (a.ownVisualScore ?? -1) || a.record.recordId.localeCompare(b.record.recordId));
   return scored.slice(0, limit);
 }
 
@@ -286,7 +294,16 @@ export function decideIdentity(ranked, { visual = null, parsedNumber = null } = 
   const independent = new Set(top.support.map(signal => signal === "total" ? "number" : signal));
   const contradicted = top.contradict.length > 0;
   const clearMargin = result.margin >= FUSION_WEIGHTS.confirmMargin;
-  if (independent.size >= 2 && !contradicted && clearMargin) {
+  // Same artwork, number is the only separator, and no printed set total
+  // backs the number (e.g. Black Star promos Mew 8 / Mew 9): one misread
+  // digit would silently confirm the wrong card, so do not confirm.
+  const sameArtSibling = top.artGroup && ranked.slice(1).some(candidate =>
+    candidate.artGroup === top.artGroup && candidate.score >= top.score - 2 * FUSION_WEIGHTS.confirmMargin - FUSION_WEIGHTS.numberMatch);
+  const numberUncorroborated = top.numberMatch && !top.totalMatch;
+  if (sameArtSibling && numberUncorroborated) {
+    result.reasons.push("Dezelfde illustratie bestaat onder een ander kaartnummer en er is geen settotaal ter controle.");
+  }
+  if (independent.size >= 2 && !contradicted && clearMargin && !(sameArtSibling && numberUncorroborated)) {
     result.status = "confirmed";
   } else if (top.support.length >= 1 && !contradicted) {
     result.status = "ambiguous";

@@ -113,6 +113,28 @@ for (let i = 0; i < built.length; i++) {
   }
 }
 
+// Catalog rule: Jungle, Fossil and Team Rocket print the same artwork as a
+// holo (low numbers) and a non-holo (higher numbers). Foil makes the two
+// reference scans look different, so pair them from the catalog: same set,
+// same card name, same illustrator, one holo and one non-holo printing.
+// Grouping only ever makes the visual signal less decisive (safe direction).
+const finishOf = record => (record.printings ?? []).some(p => p.variant?.finish === "holo") ? "holo" : "non-holo";
+const byKey = new Map();
+for (const item of built) {
+  const r = item.record;
+  const key = [r.set?.setId, r.cardIdentity?.name, r.cardIdentity?.illustrator ?? ""].join("|");
+  if (!byKey.has(key)) byKey.set(key, []);
+  byKey.get(key).push(r);
+}
+let catalogPairs = 0;
+for (const group of byKey.values()) {
+  if (group.length !== 2) continue;
+  const finishes = new Set(group.map(finishOf));
+  if (finishes.size !== 2 || !group[0].cardIdentity?.illustrator) continue;
+  const ra = find(group[0].recordId), rb = find(group[1].recordId);
+  if (ra !== rb) { parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb); catalogPairs++; }
+}
+
 const payload = {
   language,
   descriptorVersion: DESCRIPTOR_VERSION,
@@ -121,6 +143,7 @@ const payload = {
   catalogGeneratedAt: index.generatedAt,
   imageSource: sourceLabel + " (descriptors only; images not redistributed)",
   artGroupThreshold: { art: ART_GROUP_THRESHOLD, hash: HASH_GROUP_THRESHOLD },
+  artGroupCatalogRule: "same set + card name + illustrator, one holo and one non-holo printing",
   records: built.map(item => ({
     recordId: item.record.recordId,
     artGroup: find(item.record.recordId),
@@ -138,5 +161,6 @@ for (const item of payload.records) groups.set(item.artGroup, (groups.get(item.a
 console.log(JSON.stringify({
   language, indexed: payload.records.length, missing: payload.missing.length,
   sharedArtGroups: [...groups.values()].filter(count => count > 1).length,
+  catalogPairs,
   pairArtSimilarityTop: pairs.sort((x, y) => y.art - x.art).slice(0, 5)
 }, null, 1));

@@ -66,3 +66,13 @@ test("sets without a 1st Edition run are never checked for a stamp", () => {
   assert.equal(result.firstEdition, null);
   assert.equal(result.printingId, null);
 });
+
+test("a rare misprint never displaces the standard printing", () => {
+  const kangaskhan = JSON.parse(fs.readFileSync("catalog/cards/en/base2.json", "utf8")).find(r => r.recordId === "en:base2-5");
+  const result = suggestPrinting(kangaskhan, card());
+  const chosen = kangaskhan.printings.find(p => p.printingId === result.printingId);
+  assert.equal(chosen.variant.edition, null);
+  assert.equal(chosen.variant.other, null);
+  assert.equal(result.misprintAlternatives.length, 1);
+  assert.equal(kangaskhan.printings.find(p => p.printingId === result.misprintAlternatives[0]).variant.other, "missing-expansion-symbol");
+});

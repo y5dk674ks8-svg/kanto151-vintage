@@ -196,3 +196,34 @@ wooden table between other cards.
 * **UI.** A confirmed card opens the registration with the printing
   preselected when it is unique (1st Edition when stamped; Unlimited for
   unstamped Jungle/Fossil/Rocket/Gym/Neo).
+
+## 6. Update — holo / non-holo pairs and misprints (2026-11-29)
+
+Real photo: Dutch-language Jungle Kangaskhan holo 5/64 was identified but
+not confirmed (margin 0.3 over the non-holo 21/64).
+
+* Jungle / Fossil / Team Rocket print one artwork as holo and non-holo. Foil
+  made the two reference scans differ, so they were in different art groups
+  and only the non-holo received visual support. The index now also groups
+  by a catalog rule (same set, name and illustrator; one holo, one non-holo):
+  50 extra pairs. Shared artworks carry their group's best visual evidence;
+  the record's own visual score only breaks ties.
+* New safety rule: when only an uncorroborated number (no printed set total,
+  e.g. Black Star promos) separates two cards with the same artwork, the
+  card is not confirmed. This removed the one false confirmation (Mew 8 vs 9
+  with a simulated misread) seen in the synthetic benchmark.
+* Rare misprints (missing set symbol, Aoki error, ...) are no longer
+  preselected over the standard printing; they stay in the list, named in
+  Dutch.
+
+| | Before | After |
+|---|---:|---:|
+| E2E top-1 (150 generated photos) | 96.7 % | **100 %** |
+| E2E false confirmations | 0 | 0 |
+| Synthetic visual-only top-1 (300 cards × 8 conditions) | 87.7 % | **96.3 %** |
+| Synthetic false confirmations (12 000 decisions) | 0.3 % in one scenario (intermediate build) | **0** |
+| Real photos confirmed with correct printing | 3/4 | **4/4** |
+
+Language: the catalog has English and Japanese records only. A Dutch print
+is identified as the English card (same set, number and artwork); the
+language field is not detected yet.

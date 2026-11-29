@@ -166,3 +166,18 @@ test("a dropped leading digit (71/130 read as 1/130) is a partial read, not a co
   const baseSet = result.candidates.find(c => c.record.recordId === "en:base1-47");
   assert.ok(baseSet.contradict.includes("total"));
 });
+
+test("holo and non-holo prints of one artwork share visual evidence; the number decides", async () => {
+  // Real Jungle Kangaskhan holo 5/64 photo: the non-holo 21/64 has the same art.
+  assert.equal(visualIndex.artGroupOf("en:base2-5"), visualIndex.artGroupOf("en:base2-21"));
+  const result = await scan({ visual: "en:base2-21", en: { name: "Kangaskhan", number: "5/64" } });
+  assert.equal(result.candidates[0].record.recordId, "en:base2-5");
+  assert.equal(result.identification.status, "confirmed");
+});
+
+test("same-art promos separated only by an uncorroborated number are not confirmed", async () => {
+  // Black Star promos print no set total: a single misread digit must not confirm.
+  if (visualIndex.artGroupOf("en:basep-8") !== visualIndex.artGroupOf("en:basep-9")) return;
+  const result = await scan({ visual: "en:basep-8", en: { name: "Mew", number: "9" } });
+  assert.notEqual(result.identification.status, "confirmed");
+});
