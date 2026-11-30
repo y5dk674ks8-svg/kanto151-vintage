@@ -81,3 +81,14 @@ test("'one other printing' needs the candidate to be supported by artwork or nam
   applyTrainerSymbol([a, b], { state: "present" });
   assert.ok(!b.support.includes("symbol"));
 });
+
+test("'unknown' from dirt (few dark pixels, nothing symbol-like) counts as no symbol", () => {
+  const a = cand("base1", 5), b = cand("base4", 5);
+  applyTrainerSymbol([a, b], { state: "unknown", darkFraction: 0.025, identity: null });
+  assert.ok(a.support.includes("symbol") && b.contradict.includes("symbol"));
+});
+
+test("'unknown' with a symbol-like shape stays undecided", () => {
+  const a = cand("base1", 5), b = cand("base4", 5);
+  assert.equal(applyTrainerSymbol([a, b], { state: "unknown", darkFraction: 0.05, identity: { setId: null, score: 0.8 } }), false);
+});

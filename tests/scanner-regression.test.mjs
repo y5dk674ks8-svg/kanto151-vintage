@@ -181,3 +181,12 @@ test("same-art promos separated only by an uncorroborated number are not confirm
   const result = await scan({ visual: "en:basep-8", en: { name: "Mew", number: "9" } });
   assert.notEqual(result.identification.status, "confirmed");
 });
+
+test("3e. a misread number does not block a card that name, artwork, set symbol and total all support", async () => {
+  const { decideIdentity } = await import("../src/evidence-fusion.mjs");
+  const mk = (id, score, support, contradict) => ({ record: { recordId: id, set: { setId: id.split(":")[1].split("-")[0] }, pokemonDexIds: [] }, language: "en", score, support, contradict, totalMatch: support.includes("total"), numberMatch: false });
+  const strong = decideIdentity([mk("en:base5-79", 9, ["name", "total", "visual", "symbol"], ["number"]), mk("en:base5-19", 2, ["number", "total"], [])], { parsedNumber: { number: "19", total: "82" } });
+  assert.equal(strong.status, "confirmed");
+  const weak = decideIdentity([mk("en:base1-47", 7, ["name", "total", "visual"], ["number"]), mk("en:base1-41", 2, ["number", "total"], [])], { parsedNumber: { number: "41", total: "102" } });
+  assert.notEqual(weak.status, "confirmed");
+});

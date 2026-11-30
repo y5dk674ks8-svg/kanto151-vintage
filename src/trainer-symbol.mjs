@@ -42,7 +42,16 @@ export function measureTrainerSymbol(img) {
  * shape itself is not identified).
  */
 export function applyTrainerSymbol(fused, symbol, weight = 2) {
-  if (!symbol || symbol.state === "unknown") return false;
+  if (!symbol) return false;
+  // "Unknown" from dirt or wear: few dark pixels and nothing in the area
+  // that looks like any set symbol (no blob, or best template < 0.35;
+  // measured: worn Base Set Pokédex 0.025/no blob, Potion 0.024/0.29; real
+  // symbols that came out "unknown" scored 0.8-0.98). Treat as absent.
+  if (symbol.state === "unknown") {
+    const looksAbsent = symbol.darkFraction != null && symbol.darkFraction < 0.04 && (!symbol.identity || symbol.identity.score < 0.35);
+    if (!looksAbsent) return false;
+    symbol = { ...symbol, state: "absent" };
+  }
   let changed = false;
   for (const candidate of fused) {
     const record = candidate.record;
