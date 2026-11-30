@@ -243,3 +243,14 @@ test("Mijn kaarten shows a value indication per owned card", () => {
   assert.match(script, /function fillInventoryPrices\(byKey\)/);
   assert.match(script, /class=\\"cardvalue\\"|class="cardvalue"/);
 });
+
+test("friends via share link, wishlist, trade list, condition and value history", () => {
+  assert.match(script, /async function packCollection\(\)/);
+  assert.match(script, /async function addFriendFromCode\(code\)/);
+  assert.match(script, /window\.addEventListener\('hashchange',handleFriendHash\)/);
+  assert.match(script, /function toggleWish\(key\)/);
+  assert.match(script, /async function copyTradeList\(\)/);
+  assert.match(script, /const CONDITIONS=\[/);
+  assert.match(script, /function recordValueSnapshot\(avg,trend\)/);
+  assert.match(html, /<option value="friends">Mis ik, vriend heeft<\/option>/);
+});

@@ -93,7 +93,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <div class="notice">De foto wordt alleen in je browser verwerkt en niet naar een herkenningsserver verstuurd. OpenCV en Engelse/Japanse Tesseract OCR draaien lokaal; kaartgegevens staan in de lokale catalogus. Je foto wordt niet geüpload. Je collectie blijft op je iPhone.</div>
 </section>
 <section id="inventory" class="hidden">
-<div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option><option value="dupes">Dubbelen</option></select></div><input id="invsearch" placeholder="Zoek op naam…" oninput="renderSetView()" style="margin-top:8px"><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
+<div class="sectiontitle">Mijn kaarten</div><div id="backupreminder"></div><p class="muted">Elke kaart is een afzonderlijke registratie. Dubbelen tellen mee in je kaartenaantal, maar niet dubbel in je 151-voortgang.</p><div class="panel"><div class="row"><select id="setview" onchange="renderSetView()"><option value="">Alle kaarten (lijst)</option></select><select id="setfilter" onchange="renderSetView()"><option value="all">Alles</option><option value="owned">Heb ik</option><option value="missing">Mis ik</option><option value="dupes">Dubbelen</option><option value="wish">Verlanglijst</option><option value="friends">Mis ik, vriend heeft</option></select></div><input id="invsearch" placeholder="Zoek op naam…" oninput="renderSetView()" style="margin-top:8px"><div id="collectionvalue" class="muted" style="margin-top:8px"></div></div><div class="panel" id="setviewbox" style="display:none"></div><div class="panel" id="inventorylist">Nog geen kaarten geregistreerd.</div>
 </section>
 <section id="help" class="hidden">
 <div class="sectiontitle">Hoe werkt het?</div>
@@ -107,6 +107,8 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <div class="actions"><button class="btn" onclick="show('scanner')">Start met scannen</button></div>
 </section>
 <section id="settings" class="hidden">
+<div class="sectiontitle">Vrienden</div>
+<div class="panel"><p class="muted">Deel je verzameling met een link. Je vrienden zien dan in "Mijn kaarten" welke kaarten jij hebt, en jij die van hen. Er is geen account of server: wil je de nieuwste stand van een vriend, laat hem de link opnieuw sturen en open die, of kopieer hem en tik op <b>Ververs</b>.</p><div class="actions"><button class="btn" onclick="shareMyCollection()">Deel mijn verzameling</button><button class="btn light" onclick="refreshFriendFromClipboard()">Ververs / voeg vriend toe</button><button class="btn light" onclick="copyTradeList()">Kopieer ruillijst</button></div><div id="friendstatus" class="muted"></div><div id="friendlist"></div></div>
 <div class="panel"><h2>Hoe werkt het?</h2><p class="muted">Uitleg over scannen, controleren en back-ups.</p><div class="actions"><button class="btn" onclick="show('help')">Lees de uitleg</button></div></div>
 <div class="sectiontitle">Gegevens & back-up</div>
 <div class="panel"><h2>Lokale opslag</h2><p class="muted">Je verzameling wordt lokaal in Safari opgeslagen. Maak regelmatig een back-up. Bij wissen van browsergegevens kan je collectie verloren gaan.</p><div class="actions"><button class="btn" onclick="exportData()">Exporteer back-up</button><label class="btn light">Importeer back-up<input id="importfile" type="file" accept="application/json" hidden></label></div></div>
@@ -119,7 +121,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-03';
+const SCANNER_BUILD='2026.11.30-04';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -210,8 +212,87 @@ function fillInventoryPrices(byKey){
  for(const el of document.querySelectorAll('#inventorylist .cardvalue')){
   const c=state.cards.find(x=>x.uid===el.dataset.uid);if(!c)continue;
   const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);
-  el.innerHTML=pr?'Gem. 30 dgn: <b>'+euro(pr.eur)+'</b>'+(pr.trend?' · trend '+euro(pr.trend):'')+(pr.low?' · laagste '+euro(pr.low):'')+(pr.shared?' *':''):'Geen prijsdata';
+  const played=/Played|Poor/.test(c.condition||'');el.innerHTML=pr?(played&&pr.low?'Bij '+esc(c.condition)+' eerder rond de laagste prijs. ':'')+'Gem. 30 dgn: <b>'+euro(pr.eur)+'</b>'+(pr.trend?' · trend '+euro(pr.trend):'')+(pr.low?' · laagste '+euro(pr.low):'')+(pr.shared?' *':''):'Geen prijsdata';
  }
+}
+// ================= Friends (no server): share code / link =================
+const FRIENDKEY='kanto151_friends',WISHKEY='kanto151_wish',HISTKEY='kanto151_valuehist';
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function myId(){let id=lsGet('kanto151_myid',null);if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)).slice(0,12);lsSet('kanto151_myid',id)}return id}
+const b64u={enc:b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
+async function packCollection(){
+ const counts={};for(const c of state.cards){if(!c.setId)continue;const k=c.setId+'|'+Number(c.cardNo)+'|'+(c.lang||'en');counts[k]=(counts[k]||0)+1}
+ let name=lsGet('kanto151_myname','');if(!name){name=(prompt('Welke naam zien je vrienden?')||'').trim().slice(0,24);if(!name)return null;lsSet('kanto151_myname',name)}
+ const json=JSON.stringify({v:1,id:myId(),n:name,t:new Date().toISOString().slice(0,10),c:Object.entries(counts).map(([k,n])=>k.split('|').concat(n))});
+ let bytes=new TextEncoder().encode(json),z='0';
+ if(window.CompressionStream){bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z='1'}
+ return z+b64u.enc(bytes);
+}
+async function unpackCollection(code){
+ code=String(code||'').trim();const m=code.match(/vriend=([A-Za-z0-9_-]+)/);if(m)code=m[1];
+ if(!/^[01][A-Za-z0-9_-]+$/.test(code))throw Error('Geen geldige vriendcode.');
+ let bytes=b64u.dec(code.slice(1));
+ if(code[0]==='1')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+ const d=JSON.parse(new TextDecoder().decode(bytes));if(d.v!==1||!d.id||!Array.isArray(d.c))throw Error('Onbekend codeformaat.');
+ return d;
+}
+async function addFriendFromCode(code){
+ const d=await unpackCollection(code);
+ if(d.id===myId())throw Error('Dit is je eigen code.');
+ const friends=lsGet(FRIENDKEY,{});const known=Boolean(friends[d.id]);
+ friends[d.id]={name:String(d.n||'Vriend').slice(0,24),at:d.t,cards:Object.fromEntries(d.c.map(([set,no,lang,n])=>[set+'|'+Number(no),(Number(n)||1)]))};
+ lsSet(FRIENDKEY,friends);renderFriends();renderSetView().catch(()=>{});
+ return (known?'Bijgewerkt: ':'Toegevoegd: ')+friends[d.id].name+' ('+d.c.length+' kaarten, '+d.t+')';
+}
+function friendsHaving(setId,no){const f=lsGet(FRIENDKEY,{});return Object.values(f).map(x=>({name:x.name,count:x.cards[setId+'|'+Number(no)]||0})).filter(x=>x.count>0)}
+async function shareMyCollection(){
+ const st=document.getElementById('friendstatus');
+ try{const code=await packCollection();if(!code)return;const url=location.origin+location.pathname+'#vriend='+code;
+  if(navigator.share){try{await navigator.share({title:'Mijn Kanto 151-verzameling',text:'Voeg mijn verzameling toe in Kanto 151:',url});st.textContent='Gedeeld.';return}catch(e){if(e.name==='AbortError')return}}
+  await navigator.clipboard.writeText(url);st.textContent='Link gekopieerd. Stuur hem naar je vrienden.';
+ }catch(e){st.textContent='Delen mislukt: '+e.message}
+}
+async function refreshFriendFromClipboard(){
+ const st=document.getElementById('friendstatus');
+ try{const text=await navigator.clipboard.readText();st.textContent=await addFriendFromCode(text)}
+ catch(e){const code=prompt('Plak hier de link of code van je vriend:');if(!code)return;try{st.textContent=await addFriendFromCode(code)}catch(err){st.textContent=err.message}}
+}
+function removeFriend(id){const f=lsGet(FRIENDKEY,{});if(!f[id]||!confirm(f[id].name+' verwijderen?'))return;delete f[id];lsSet(FRIENDKEY,f);renderFriends();renderSetView().catch(()=>{})}
+function renderFriends(){
+ const el=document.getElementById('friendlist');if(!el)return;const f=lsGet(FRIENDKEY,{});const ids=Object.keys(f);
+ el.innerHTML=ids.length?ids.map(id=>'<div class="cardentry"><div style="flex:1"><b>'+esc(f[id].name)+'</b><small>'+Object.values(f[id].cards).reduce((a,b)=>a+b,0)+' kaarten · stand van '+esc(f[id].at||'?')+'</small></div><button class="btn light" onclick="removeFriend(\''+id+'\')">Verwijder</button></div>').join(''):'<p class="muted">Nog geen vrienden toegevoegd.</p>';
+}
+// open a shared link: #vriend=...
+async function handleFriendHash(){const h=location.hash;if(!h.startsWith('#vriend='))return;history.replaceState(null,'',location.pathname);try{const msg=await addFriendFromCode(h);alert(msg)}catch(e){alert('Vriendcode niet gelezen: '+e.message)}}
+handleFriendHash();window.addEventListener('hashchange',handleFriendHash);
+
+// ================= Wishlist =================
+function wishKey(r){return r.set.setId+'|'+Number(r.collectorNumber?.raw)}
+function isWished(r){return lsGet(WISHKEY,[]).includes(wishKey(r))}
+function toggleWish(key){const w=lsGet(WISHKEY,[]);const i=w.indexOf(key);if(i>=0)w.splice(i,1);else w.push(key);lsSet(WISHKEY,w);renderSetView().catch(()=>{})}
+
+// ================= Trade list =================
+async function copyTradeList(){
+ const st=document.getElementById('friendstatus');const records=await loadSetViewRecords();const byKey=new Map(records.map(r=>[wishKey(r),r]));
+ const counts=new Map();for(const c of state.cards){const k=c.setId+'|'+Number(c.cardNo);counts.set(k,(counts.get(k)||0)+1)}
+ const dupes=[...counts].filter(([,n])=>n>1).map(([k,n])=>{const r=byKey.get(k);return r?'• '+r.cardIdentity.name+' — '+r.set.name+' #'+r.collectorNumber.raw+' ('+(n-1)+'× over)':null}).filter(Boolean);
+ const wish=lsGet(WISHKEY,[]).filter(k=>!counts.has(k)).map(k=>{const r=byKey.get(k);return r?'• '+r.cardIdentity.name+' — '+r.set.name+' #'+r.collectorNumber.raw:null}).filter(Boolean);
+ const text='Mijn ruillijst (Kanto 151)\n\nTe ruil:\n'+(dupes.join('\n')||'• (geen dubbelen)')+'\n\nIk zoek:\n'+(wish.join('\n')||'• (verlanglijst is leeg)');
+ try{await navigator.clipboard.writeText(text);st.textContent='Ruillijst gekopieerd ('+dupes.length+' te ruil, '+wish.length+' gezocht).'}catch(e){st.textContent='Kopiëren mislukt: '+e.message}
+}
+
+// ================= Condition =================
+const CONDITIONS=['Onbekend','Near Mint','Excellent','Good','Light Played','Played','Poor'];
+function setCondition(uid,value){const c=state.cards.find(x=>x.uid===uid);if(!c)return;c.condition=value;save()}
+
+// ================= Value history (per catalog price snapshot) =================
+function recordValueSnapshot(avg,trend){
+ const at=window.kanto151Catalog?.index?.generatedAt;if(!at||!state.cards.length)return null;
+ const h=lsGet(HISTKEY,[]);const last=h[h.length-1];
+ if(!last||last.at!==at){h.push({at,avg:Math.round(avg*100)/100,trend:Math.round(trend*100)/100,cards:state.cards.length});lsSet(HISTKEY,h.slice(-52))}
+ else{last.avg=Math.round(avg*100)/100;last.trend=Math.round(trend*100)/100;last.cards=state.cards.length;lsSet(HISTKEY,h)}
+ const prev=h.length>1?h[h.length-2]:null;return prev;
 }
 async function renderSetView(){
  const sel=document.getElementById('setview'),box=document.getElementById('setviewbox'),valueEl=document.getElementById('collectionvalue');
@@ -221,7 +302,8 @@ async function renderSetView(){
  let total=0,priced=0,unpriced=0;const byKey=new Map(records.map(r=>[r.set.setId+'|'+Number(r.collectorNumber?.raw),r]));
  let tTrend=0,tLow=0;
  for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;tTrend+=pr.trend??pr.eur;tLow+=pr.low??pr.eur;priced++}else unpriced++}
- valueEl.innerHTML='Waarde-indicatie verzameling: gem. 30 dgn <b>'+euro(total)+'</b> · trend <b>'+euro(tTrend)+'</b> · laagste <b>'+euro(tLow)+'</b><br>'+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'. Cardmarket, alle condities; ontbreekt trend of laagste prijs bij een kaart, dan telt het gemiddelde mee.';
+ const prevSnap=recordValueSnapshot(total,tTrend);
+ valueEl.innerHTML=(prevSnap?'<div>Vorige prijsupdate ('+esc(String(prevSnap.at).slice(0,10))+'): trend '+euro(prevSnap.trend)+' → nu '+euro(tTrend)+' ('+(tTrend-prevSnap.trend>=0?'+':'−')+euro(Math.abs(tTrend-prevSnap.trend))+')</div>':'')+'Waarde-indicatie verzameling: gem. 30 dgn <b>'+euro(total)+'</b> · trend <b>'+euro(tTrend)+'</b> · laagste <b>'+euro(tLow)+'</b><br>'+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'. Cardmarket, alle condities; ontbreekt trend of laagste prijs bij een kaart, dan telt het gemiddelde mee.';
  const setId=sel.value;
  if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';fillInventoryPrices(byKey);filterInventoryList();return}
  document.getElementById('inventorylist').style.display='none';box.style.display='';
@@ -229,12 +311,12 @@ async function renderSetView(){
  const list=records.filter(r=>r.set.setId===setId).sort((a,b)=>Number(a.collectorNumber?.raw)-Number(b.collectorNumber?.raw));
  const have=list.filter(r=>ownedEntries(r).length).length;
  const q=(document.getElementById('invsearch')?.value||'').trim().toLowerCase();
- const shown=list.filter(r=>{const n=ownedEntries(r).length;const o=n>0;if(q&&!String(r.cardIdentity?.name||'').toLowerCase().includes(q))return false;return filter==='all'||(filter==='owned'?o:filter==='dupes'?n>1:!o)});
+ const shown=list.filter(r=>{const n=ownedEntries(r).length;const o=n>0;if(q&&!String(r.cardIdentity?.name||'').toLowerCase().includes(q))return false;if(filter==='wish')return isWished(r);if(filter==='friends')return !o&&friendsHaving(r.set.setId,r.collectorNumber?.raw).length>0;return filter==='all'||(filter==='owned'?o:filter==='dupes'?n>1:!o)});
  window.lastSetViewMissing=list.filter(r=>!ownedEntries(r).length);
  const rows=shown.map(r=>{
-  const own=ownedEntries(r);
+  const own=ownedEntries(r);const fr=friendsHaving(r.set.setId,r.collectorNumber?.raw);
   const prices=(r.printings||[]).map(p=>{const pr=printingPrice(r,p);return pr?esc(printingLabel(r,p))+': '+euro(pr.eur)+(pr.shared?'*':''):''}).filter(Boolean).join(' · ');
-  return '<div class="cardentry"><div style="width:34px;text-align:center;font-weight:700;color:'+(own.length?'#1d7a3d':'#a33')+'">'+(own.length?'✓':'—')+'</div><div style="flex:1;min-width:0"><b>'+esc(r.collectorNumber?.raw)+' · '+esc(r.cardIdentity?.name)+'</b>'+(own.length?'<small><b>In bezit: '+own.length+'×</b> · '+esc(own.map(c=>c.variant).join(', '))+'</small>':'<small>Mis ik</small>')+(prices?'<small>'+prices+'</small>':'<small>Geen prijsdata</small>')+'</div></div>';
+  return '<div class="cardentry"><div style="width:34px;text-align:center;font-weight:700;color:'+(own.length?'#1d7a3d':'#a33')+'">'+(own.length?'✓':'—')+'</div><div style="flex:1;min-width:0"><b>'+esc(r.collectorNumber?.raw)+' · '+esc(r.cardIdentity?.name)+'</b>'+(own.length?'<small><b>In bezit: '+own.length+'×</b> · '+esc(own.map(c=>c.variant).join(', '))+'</small>':'<small>Mis ik</small>')+(prices?'<small>'+prices+'</small>':'<small>Geen prijsdata</small>')+(fr.length?'<small style="color:'+(own.length?'#4a4a4a':'#1d6b35')+'"><b>Vrienden:</b> '+fr.map(x=>esc(x.name)+(x.count>1?' '+x.count+'× (dubbel)':'')).join(', ')+'</small>':'')+'</div><button class="check" aria-label="Verlanglijst" onclick="toggleWish(\''+wishKey(r)+'\')" style="font-size:18px">'+(isWished(r)?'★':'☆')+'</button></div>';
  }).join('');
  box.innerHTML='<b>'+esc(list[0]?.set?.name||setId)+'</b><div class="actions"><button class="btn" onclick="copySetMissing()">Kopieer wat ik mis ('+(list.length-have)+')</button></div><div id="setcopystatus" class="muted"></div><p class="muted">'+have+' van '+list.length+' kaarten in bezit (Kanto-Pokémon en trainers; energy telt niet mee). * = prijs geldt voor meerdere drukken (niet apart beschikbaar).</p>'+(rows||'<p class="muted">Geen kaarten in deze selectie.</p>');
 }
@@ -246,7 +328,7 @@ function filterInventoryList(){
  const rows=[...document.querySelectorAll('#inventorylist .cardentry')];const cards=state.cards.slice().reverse();
  rows.forEach((row,i)=>{const c=cards[i];if(!c)return;const text=(c.cardName||c.name||'').toLowerCase()+' '+(c.setName||'').toLowerCase();const dupe=counts.get(key(c))>1;row.style.display=(!q||text.includes(q))&&(f!=='dupes'||dupe)&&f!=='missing'?'':'none'});
 }
-function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>${c.dex?'#'+String(c.dex).padStart(3,'0')+' '+(NAMES[c.dex-1]||c.name):'Trainer · '+esc(c.name||'')}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small><small class="cardvalue" data-uid="${esc(c.uid)}"></small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
+function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>${c.dex?'#'+String(c.dex).padStart(3,'0')+' '+(NAMES[c.dex-1]||c.name):'Trainer · '+esc(c.name||'')}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small><small class="cardvalue" data-uid="${esc(c.uid)}"></small><select aria-label="Conditie" style="margin-top:4px;min-height:36px;padding:4px 8px;font-size:12px" onchange="setCondition('${esc(c.uid)}',this.value)">${CONDITIONS.map(x=>`<option${(c.condition||'Onbekend')===x?' selected':''}>${x}</option>`).join('')}</select></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
 // ---- Home progress per set (Pokémon + Trainers; Energy not in catalog).
 const HOME_SETS=[['dex','Pokédex 151'],['base1','Base Set'],['base2','Jungle'],['base3','Fossil'],['base5','Team Rocket'],['gym1','Gym Heroes'],['gym2','Gym Challenge'],['base4','Base Set 2'],['lc','Legendary Coll.'],['neo1','Neo Genesis'],['neo2','Neo Discovery'],['neo3','Neo Revelation'],['neo4','Neo Destiny']];
 let homeSet=(()=>{try{return localStorage.getItem('kanto151_homeset')||'dex'}catch(e){return 'dex'}})();
@@ -301,10 +383,10 @@ if(only==='pokemon'){
  list=list.filter(c=>window.cardDetailCache[c.id]?.category==='Pokemon');
 }
 document.getElementById('setcards').innerHTML=list.map(c=>`<div class="tcgcard">${c.image?`<img src="${c.image}/low.webp" loading="lazy" onerror="this.style.display='none'">`:'<div style="width:66px"></div>'}<div style="min-width:0"><b>${esc(c.name)}</b><small>${esc(c.localId)} · ${esc(c.id)}</small><button class="btn green" style="padding:7px 9px;margin-top:6px" onclick="chooseCard('${esc(c.id)}')">Voeg toe</button></div></div>`).join('')||'<p>Geen kaarten gevonden.</p>'}
-async function chooseCard(id,localCard=null){try{let c=localCard||await api(`https://api.tcgdex.net/v2/${selectedSetLang}/cards/${encodeURIComponent(id)}`);let possible=(c.dexId||[]).filter(x=>x>=1&&x<=151);let dex=possible.length===1?possible[0]:null;let date=selectedSet?.releaseDate||'';let vintage=date&&Number(date.slice(0,4))>=1996&&Number(date.slice(0,4))<=2002;let note=vintage?'':'Deze set is niet bevestigd als 1996–2002. Wil je hem toch registreren?';let sourceVariants=Array.isArray(c.variants_detailed)?c.variants_detailed:(Array.isArray(c.variants)?c.variants:[]);window.pendingCardVariants=sourceVariants.map((v,i)=>{let stamps=Array.isArray(v.stamp)?v.stamp:[];let normalized=v.normalizedVariant||{};let edition=normalized.edition||(stamps.some(x=>/1st[ -]?edition/i.test(x))?'1st Edition':v.subtype==='no-rarity'?'No Rarity':v.subtype==='unlimited'?'Unlimited':v.subtype==='shadowless'?'Shadowless':'');let finish=normalized.finish||(v.type==='holo'?'Holo':v.type==='reverse'?'Reverse holo':v.type==='normal'?'Normaal':'');let subtype=normalized.other||(v.subtype&&!['no-rarity','unlimited','shadowless'].includes(v.subtype)?v.subtype:'');let other=[subtype,normalized.promoStamp,stamps.filter(x=>!/1st[ -]?edition/i.test(x)).join(', ')].filter(Boolean).join(', ');let label=[edition,finish,other,v.foil].filter(Boolean).join(' · ')||'Variant '+(i+1);return{id:String(v.variantId||i),label,data:{type:v.type||null,subtype:v.subtype||null,stamp:stamps,foil:v.foil||null,normalizedVariant:normalized}}});if(!window.pendingCardVariants.length)window.pendingCardVariants=['Normaal','Holo','Reverse holo','1st Edition','Shadowless','No Rarity','Promo','Anders / onbekend'].map(label=>({id:label,label,data:null}));let variantOptions=window.pendingCardVariants.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.label)+'</option>').join('');let html=`<div class="panel"><h2>Kaart registreren</h2>${c.image?`<figure style="float:right;width:125px;margin:0 0 8px 8px"><img src="${c.image}/high.webp" style="width:125px;max-height:190px;object-fit:contain" onerror="this.style.display='none'"><figcaption class="muted" style="font-size:11px">Voorbeeld uit de catalogus; kan een andere druk tonen.</figcaption></figure>`:''}<p><b>${esc(c.name)}</b><br><span class="muted">${esc(c.set?.name||selectedSet?.name)} · ${esc(c.localId)} · ${esc(selectedSetLang)}</span></p>${note?'<div class="notice">'+note+'</div>':''}${c.category==='Trainer'?'<p class="badge">Trainerkaart</p>':''}<label${c.category==='Trainer'?' class="hidden"':''}>Bij welke originele Pokémon hoort deze kaart?</label><select id="regdex"${c.category==='Trainer'?' class="hidden"':''}><option value="" ${dex===null?'selected':''}>Selecteer de juiste Pokémon</option>${NAMES.map((n,i)=>`<option value="${i+1}" ${dex===i+1?'selected':''}>#${String(i+1).padStart(3,'0')} ${n}</option>`).join('')}</select><label>Drukvariant (controleer fysiek)</label><select id="regvariant">${variantOptions}</select><label><input id="savevisualref" type="checkbox"> Optioneel: bewaar een lokale visuele referentie voor volgende scans (alleen kenmerkgegevens, geen foto)</label><label>Aantal exemplaren</label><input id="regqty" type="number" min="1" max="99" value="1"><div class="actions"><button class="btn green" onclick="commitCard('${esc(c.id)}',${vintage})">Bewaar kaart</button><button class="btn light" onclick="document.getElementById('registerbox').innerHTML=''">Annuleren</button></div></div>`;
+async function chooseCard(id,localCard=null){try{let c=localCard||await api(`https://api.tcgdex.net/v2/${selectedSetLang}/cards/${encodeURIComponent(id)}`);let possible=(c.dexId||[]).filter(x=>x>=1&&x<=151);let dex=possible.length===1?possible[0]:null;let date=selectedSet?.releaseDate||'';let vintage=date&&Number(date.slice(0,4))>=1996&&Number(date.slice(0,4))<=2002;let note=vintage?'':'Deze set is niet bevestigd als 1996–2002. Wil je hem toch registreren?';let sourceVariants=Array.isArray(c.variants_detailed)?c.variants_detailed:(Array.isArray(c.variants)?c.variants:[]);window.pendingCardVariants=sourceVariants.map((v,i)=>{let stamps=Array.isArray(v.stamp)?v.stamp:[];let normalized=v.normalizedVariant||{};let edition=normalized.edition||(stamps.some(x=>/1st[ -]?edition/i.test(x))?'1st Edition':v.subtype==='no-rarity'?'No Rarity':v.subtype==='unlimited'?'Unlimited':v.subtype==='shadowless'?'Shadowless':'');let finish=normalized.finish||(v.type==='holo'?'Holo':v.type==='reverse'?'Reverse holo':v.type==='normal'?'Normaal':'');let subtype=normalized.other||(v.subtype&&!['no-rarity','unlimited','shadowless'].includes(v.subtype)?v.subtype:'');let other=[subtype,normalized.promoStamp,stamps.filter(x=>!/1st[ -]?edition/i.test(x)).join(', ')].filter(Boolean).join(', ');let label=[edition,finish,other,v.foil].filter(Boolean).join(' · ')||'Variant '+(i+1);return{id:String(v.variantId||i),label,data:{type:v.type||null,subtype:v.subtype||null,stamp:stamps,foil:v.foil||null,normalizedVariant:normalized}}});if(!window.pendingCardVariants.length)window.pendingCardVariants=['Normaal','Holo','Reverse holo','1st Edition','Shadowless','No Rarity','Promo','Anders / onbekend'].map(label=>({id:label,label,data:null}));let variantOptions=window.pendingCardVariants.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.label)+'</option>').join('');let html=`<div class="panel"><h2>Kaart registreren</h2>${c.image?`<figure style="float:right;width:125px;margin:0 0 8px 8px"><img src="${c.image}/high.webp" style="width:125px;max-height:190px;object-fit:contain" onerror="this.style.display='none'"><figcaption class="muted" style="font-size:11px">Voorbeeld uit de catalogus; kan een andere druk tonen.</figcaption></figure>`:''}<p><b>${esc(c.name)}</b><br><span class="muted">${esc(c.set?.name||selectedSet?.name)} · ${esc(c.localId)} · ${esc(selectedSetLang)}</span></p>${note?'<div class="notice">'+note+'</div>':''}${c.category==='Trainer'?'<p class="badge">Trainerkaart</p>':''}<label${c.category==='Trainer'?' class="hidden"':''}>Bij welke originele Pokémon hoort deze kaart?</label><select id="regdex"${c.category==='Trainer'?' class="hidden"':''}><option value="" ${dex===null?'selected':''}>Selecteer de juiste Pokémon</option>${NAMES.map((n,i)=>`<option value="${i+1}" ${dex===i+1?'selected':''}>#${String(i+1).padStart(3,'0')} ${n}</option>`).join('')}</select><label>Drukvariant (controleer fysiek)</label><select id="regvariant">${variantOptions}</select><label><input id="savevisualref" type="checkbox"> Optioneel: bewaar een lokale visuele referentie voor volgende scans (alleen kenmerkgegevens, geen foto)</label><label>Conditie</label><select id="regcondition">${CONDITIONS.map(x=>`<option>${x}</option>`).join('')}</select><label>Aantal exemplaren</label><input id="regqty" type="number" min="1" max="99" value="1"><div class="actions"><button class="btn green" onclick="commitCard('${esc(c.id)}',${vintage})">Bewaar kaart</button><button class="btn light" onclick="document.getElementById('registerbox').innerHTML=''">Annuleren</button></div></div>`;
 let old=document.getElementById('registerbox');if(!old){old=document.createElement('div');old.id='registerbox';document.getElementById('setdetail').appendChild(old)}old.innerHTML=html;old.scrollIntoView({behavior:'smooth',block:'center'});window.pendingCard=c;
 }catch(e){alert('Kaartdetails niet beschikbaar: '+e.message)}}
-function commitCard(id,isVintage){if(!isVintage&&!confirm('Deze set is niet aantoonbaar uit 1996–2002. Toch toevoegen?'))return;let dexValue=document.getElementById('regdex').value;const isTrainer=window.pendingCard?.category==='Trainer';if(!dexValue&&!isTrainer){alert('Selecteer eerst de juiste Pokémon.');return}let c=window.pendingCard,dex=Number(dexValue),qty=Math.max(1,Math.min(99,Number(document.getElementById('regqty').value)||1)),variantId=document.getElementById('regvariant').value,selectedVariant=(window.pendingCardVariants||[]).find(v=>v.id===variantId),variant=selectedVariant?.label||variantId;for(let i=0;i<qty;i++){state.cards.push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),dex:isTrainer?null:dex,category:isTrainer?'Trainer':'Pokemon',name:c.name,cardName:c.name,cardId:c.id,cardNo:c.localId,setId:c.set?.id||selectedSet?.id,setName:c.set?.name||selectedSet?.name,lang:selectedSetLang,variant,printingId:selectedVariant?.id||null,variantData:selectedVariant?.data||null,image:c.image||'',addedAt:new Date().toISOString()})}save();if(document.getElementById('savevisualref')?.checked&&window.lastScanVisualCanvas&&c.recordId){import('./src/visual-match.mjs').then(({storeUserReference})=>storeUserReference(c.recordId,variantId,window.lastScanVisualCanvas)).catch(()=>{});}document.getElementById('registerbox').innerHTML='<div class="notice">Kaart(en) opgeslagen op dit apparaat.</div>'}
+function commitCard(id,isVintage){if(!isVintage&&!confirm('Deze set is niet aantoonbaar uit 1996–2002. Toch toevoegen?'))return;let dexValue=document.getElementById('regdex').value;const isTrainer=window.pendingCard?.category==='Trainer';if(!dexValue&&!isTrainer){alert('Selecteer eerst de juiste Pokémon.');return}let c=window.pendingCard,dex=Number(dexValue),qty=Math.max(1,Math.min(99,Number(document.getElementById('regqty').value)||1)),variantId=document.getElementById('regvariant').value,selectedVariant=(window.pendingCardVariants||[]).find(v=>v.id===variantId),variant=selectedVariant?.label||variantId;for(let i=0;i<qty;i++){state.cards.push({uid:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),dex:isTrainer?null:dex,condition:document.getElementById('regcondition')?.value||'Onbekend',category:isTrainer?'Trainer':'Pokemon',name:c.name,cardName:c.name,cardId:c.id,cardNo:c.localId,setId:c.set?.id||selectedSet?.id,setName:c.set?.name||selectedSet?.name,lang:selectedSetLang,variant,printingId:selectedVariant?.id||null,variantData:selectedVariant?.data||null,image:c.image||'',addedAt:new Date().toISOString()})}save();if(document.getElementById('savevisualref')?.checked&&window.lastScanVisualCanvas&&c.recordId){import('./src/visual-match.mjs').then(({storeUserReference})=>storeUserReference(c.recordId,variantId,window.lastScanVisualCanvas)).catch(()=>{});}document.getElementById('registerbox').innerHTML='<div class="notice">Kaart(en) opgeslagen op dit apparaat.</div>'}
 function removeCard(uid){if(confirm('Deze kaart uit je verzameling verwijderen?')){state.cards=state.cards.filter(c=>c.uid!==uid);save()}}
 let photoFile=null;
 let scanDexGuess=null, scanNumberGuess=null;
@@ -643,5 +725,5 @@ document.getElementById('importfile').addEventListener('change',async e=>{try{co
  save();alert('Back-up ingelezen. Je verzameling bevat nu '+state.cards.length+' kaarten.')}catch{alert('Ongeldig back-upbestand.')}finally{e.target.value=''}});
 function resetData(){if(confirm('Weet je zeker dat je alle geregistreerde kaarten wilt verwijderen?')){state={cards:[]};save()}}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-renderQuickSets();renderAll();renderBackupReminder();renderHomeProgress();try{if(!localStorage.getItem('kanto151_seenhelp'))document.getElementById('firstrun').classList.remove('hidden')}catch(e){}try{navigator.storage?.persist?.()}catch(e){}
+renderQuickSets();renderAll();renderBackupReminder();renderHomeProgress();renderFriends();try{if(!localStorage.getItem('kanto151_seenhelp'))document.getElementById('firstrun').classList.remove('hidden')}catch(e){}try{navigator.storage?.persist?.()}catch(e){}
 </script></body></html>
