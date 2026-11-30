@@ -238,3 +238,8 @@ test("Pokédex: copyable list with sets and per-Pokémon set overview", () => {
   assert.match(script, /async function toggleDexSets\(dex\)/);
   assert.match(script, /checklist-knop/);
 });
+
+test("Mijn kaarten shows a value indication per owned card", () => {
+  assert.match(script, /function fillInventoryPrices\(byKey\)/);
+  assert.match(script, /class=\\"cardvalue\\"|class="cardvalue"/);
+});
