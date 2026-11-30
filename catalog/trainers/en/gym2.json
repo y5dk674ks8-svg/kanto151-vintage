@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-17",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-17",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Blaine",
@@ -123,7 +123,7 @@
      "variantId": "3a83wf50ts0izj268xwv3crwi",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.288Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274285,
        "avg": 40.03,
@@ -185,7 +185,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-18",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-18",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Giovanni",
@@ -302,7 +302,7 @@
      "variantId": "3a83wf50ts0izj268xwv3crwi",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274286,
        "avg": 57.33,
@@ -364,7 +364,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-19",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-19",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Koga",
@@ -481,7 +481,7 @@
      "variantId": "3a83wf50ts0izj268xwv3crwi",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274287,
        "avg": 36.15,
@@ -543,7 +543,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-20",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-20",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Sabrina",
@@ -722,7 +722,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-100",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-100",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Blaine",
@@ -901,7 +901,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-101",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-101",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Brock's Protection",
@@ -1018,7 +1018,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274369,
        "avg": 9.44,
@@ -1080,7 +1080,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-102",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Chaos Gym",
@@ -1197,7 +1197,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274370,
        "avg": 11.11,
@@ -1259,7 +1259,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-103",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Erika's Kindness",
@@ -1376,7 +1376,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274371,
        "avg": 25.53,
@@ -1438,7 +1438,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-104",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Giovanni",
@@ -1555,7 +1555,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274286,
        "avg": 57.33,
@@ -1617,7 +1617,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-105",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Giovanni's Last Resort",
@@ -1796,7 +1796,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-106",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-106",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Koga",
@@ -1913,7 +1913,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274287,
        "avg": 36.15,
@@ -1975,7 +1975,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-107",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-107",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Lt. Surge's Secret Plan",
@@ -2092,7 +2092,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274375,
        "avg": 10.17,
@@ -2154,7 +2154,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-108",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-108",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Misty's Wish",
@@ -2271,7 +2271,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274376,
        "avg": 16.58,
@@ -2333,7 +2333,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-109",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-109",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Resistance Gym",
@@ -2512,7 +2512,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-110",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-110",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Sabrina",
@@ -2629,7 +2629,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274288,
        "avg": 54.96,
@@ -2691,7 +2691,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-111",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-111",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Blaine's Quiz #2",
@@ -2808,7 +2808,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274379,
        "avg": 7.48,
@@ -2870,7 +2870,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-112",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-112",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Blaine's Quiz #3",
@@ -2987,7 +2987,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274380,
        "avg": 7.04,
@@ -3049,7 +3049,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-113",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-113",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Cinnabar City Gym",
@@ -3166,7 +3166,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274381,
        "avg": 1.88,
@@ -3228,7 +3228,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-114",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-114",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Fuchsia City Gym",
@@ -3345,7 +3345,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 274382,
        "avg": 1.77,
@@ -3407,7 +3407,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-115",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-115",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Koga's Ninja Trick",
@@ -3524,7 +3524,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274383,
        "avg": 4.33,
@@ -3586,7 +3586,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-116",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-116",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Master Ball",
@@ -3703,7 +3703,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 274384,
        "avg": 3.72,
@@ -3765,7 +3765,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-117",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-117",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Max Revive",
@@ -3882,7 +3882,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274385,
        "avg": 5.18,
@@ -3944,7 +3944,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-118",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-118",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Misty's Tears",
@@ -4061,7 +4061,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274386,
        "avg": 22.95,
@@ -4123,7 +4123,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-119",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-119",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Rocket's Minefield Gym",
@@ -4240,7 +4240,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274387,
        "avg": 2.56,
@@ -4359,7 +4359,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-120",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-120",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Rocket's Secret Experiment",
@@ -4476,7 +4476,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274388,
        "avg": 8.08,
@@ -4538,7 +4538,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-121",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-121",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Sabrina's Psychic Control",
@@ -4655,7 +4655,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274389,
        "avg": 7.03,
@@ -4717,7 +4717,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-122",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-122",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Saffron City Gym",
@@ -4896,7 +4896,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-123",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-123",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Viridian City Gym",
@@ -5013,7 +5013,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274391,
        "avg": 2.09,
@@ -5075,7 +5075,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-124",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-124",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Fervor",
@@ -5192,7 +5192,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 274392,
        "avg": 1.13,
@@ -5254,7 +5254,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-125",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-125",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Transparent Walls",
@@ -5371,7 +5371,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274393,
        "avg": 1.75,
@@ -5433,7 +5433,7 @@
    "provider": "TCGdex",
    "sourceCardId": "gym2-126",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/gym2-126",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Warp Point",
@@ -5550,7 +5550,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274394,
        "avg": 1.61,

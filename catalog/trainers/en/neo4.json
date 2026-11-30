@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-92",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-92",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Broken Ground Gym",
@@ -64,7 +64,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274744,
        "avg": 16.27,
@@ -140,7 +140,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274744,
        "avg": 16.27,
@@ -202,7 +202,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-93",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-93",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "EXP.ALL",
@@ -364,7 +364,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-94",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-94",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Impostor Professor Oak's Invention",
@@ -422,7 +422,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274746,
        "avg": 3.26,
@@ -498,7 +498,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274746,
        "avg": 3.26,
@@ -560,7 +560,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-95",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-95",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Radio Tower",
@@ -618,7 +618,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274747,
        "avg": 5.81,
@@ -694,7 +694,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274747,
        "avg": 5.81,
@@ -756,7 +756,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-96",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-96",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Thought Wave Machine (Rocket's Secret Machine)",
@@ -814,7 +814,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274748,
        "avg": 7.51,
@@ -890,7 +890,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274748,
        "avg": 7.51,
@@ -952,7 +952,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-97",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-97",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Counterattack Claws",
@@ -1010,7 +1010,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274749,
        "avg": 1.36,
@@ -1086,7 +1086,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274749,
        "avg": 1.36,
@@ -1148,7 +1148,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-98",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-98",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Amplifier",
@@ -1206,7 +1206,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274750,
        "avg": 1.53,
@@ -1282,7 +1282,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274750,
        "avg": 1.53,
@@ -1344,7 +1344,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-99",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-99",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Stadium",
@@ -1402,7 +1402,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274751,
        "avg": 3.8,
@@ -1478,7 +1478,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274751,
        "avg": 3.8,
@@ -1540,7 +1540,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-100",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-100",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Lucky Stadium",
@@ -1598,7 +1598,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274752,
        "avg": 7.19,
@@ -1674,7 +1674,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274752,
        "avg": 7.19,
@@ -1736,7 +1736,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-101",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-101",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Magnifier",
@@ -1932,7 +1932,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-102",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Pokémon Personality Test",
@@ -1989,7 +1989,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274754,
        "avg": 6.8,
@@ -2045,7 +2045,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274754,
        "avg": 6.8,
@@ -2088,7 +2088,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-103",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Team Rocket's Evil Deeds",
@@ -2146,7 +2146,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274755,
        "avg": 3.8,
@@ -2222,7 +2222,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274755,
        "avg": 3.8,
@@ -2284,7 +2284,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-104",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Heal Powder",
@@ -2342,7 +2342,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274756,
        "avg": 0.81,
@@ -2418,7 +2418,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274756,
        "avg": 0.81,
@@ -2480,7 +2480,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-105",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Mail from Bill",
@@ -2538,7 +2538,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274757,
        "avg": 0.76,
@@ -2614,7 +2614,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274757,
        "avg": 0.76,

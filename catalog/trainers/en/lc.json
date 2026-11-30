@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-102",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Pokémon Breeder",
@@ -64,7 +64,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274867,
        "avg": 6.39,
@@ -137,7 +137,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274867,
        "avg": 6.39,
@@ -199,7 +199,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-103",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Pokémon Trader",
@@ -392,7 +392,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-104",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Scoop Up",
@@ -450,7 +450,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274869,
        "avg": 8.98,
@@ -523,7 +523,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274869,
        "avg": 8.98,
@@ -585,7 +585,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-105",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "The Boss's Way",
@@ -643,7 +643,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 274870,
        "avg": 0.72,
@@ -716,7 +716,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 274870,
        "avg": 0.72,
@@ -778,7 +778,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-106",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-106",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Challenge!",
@@ -836,7 +836,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274871,
        "avg": 1.97,
@@ -909,7 +909,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 274871,
        "avg": 1.97,
@@ -971,7 +971,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-107",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-107",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Retrieval",
@@ -1029,7 +1029,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274872,
        "avg": 0.63,
@@ -1102,7 +1102,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274872,
        "avg": 0.63,
@@ -1164,7 +1164,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-108",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-108",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Bill",
@@ -1222,7 +1222,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274873,
        "avg": 3.46,
@@ -1295,7 +1295,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274873,
        "avg": 3.46,
@@ -1357,7 +1357,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-109",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-109",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Mysterious Fossil",
@@ -1415,7 +1415,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274874,
        "avg": 0.41,
@@ -1488,7 +1488,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274874,
        "avg": 0.41,
@@ -1550,7 +1550,7 @@
    "provider": "TCGdex",
    "sourceCardId": "lc-110",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/lc-110",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Potion",
@@ -1608,7 +1608,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.247Z",
        "unit": "EUR",
        "idProduct": 274875,
        "avg": 0.13,
@@ -1681,7 +1681,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.247Z",
        "unit": "EUR",
        "idProduct": 274875,
        "avg": 0.13,

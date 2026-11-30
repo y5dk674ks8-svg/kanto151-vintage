@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-137",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-137",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Bill's Maintenance",
@@ -64,7 +64,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.247Z",
        "unit": "EUR",
        "idProduct": 275012,
        "avg": 1.59,
@@ -137,7 +137,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.247Z",
        "unit": "EUR",
        "idProduct": 275012,
        "avg": 1.59,
@@ -199,7 +199,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-138",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-138",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Copycat",
@@ -257,7 +257,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275013,
        "avg": 1.12,
@@ -330,7 +330,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275013,
        "avg": 1.12,
@@ -406,7 +406,7 @@
      "variantId": "2fnyg4g536ti0ce2vdsbp0wdf2y",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 871837,
        "avg": 1.95,
@@ -463,7 +463,7 @@
      "variantId": "zqq5g2u9p8fny8v5045adylslmxf8388",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 871839,
        "avg": 7,
@@ -520,7 +520,7 @@
      "variantId": "1t06ikeqvv0boawin32pqrsc4t2ry",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 871838,
        "avg": 2.15,
@@ -571,7 +571,7 @@
      "variantId": "1jz5lzkp5fsobemosdg5jrlrwrhrmm",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 871565,
        "avg": null,
@@ -608,7 +608,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-139",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-139",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Dual Ball",
@@ -666,7 +666,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275014,
        "avg": 1.92,
@@ -739,7 +739,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275014,
        "avg": 1.92,
@@ -801,7 +801,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-140",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-140",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Removal 2",
@@ -859,7 +859,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275015,
        "avg": 1,
@@ -932,7 +932,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275015,
        "avg": 1,
@@ -994,7 +994,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-141",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-141",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Restore",
@@ -1052,7 +1052,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275016,
        "avg": 0.94,
@@ -1125,7 +1125,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275016,
        "avg": 0.94,
@@ -1187,7 +1187,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-142",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-142",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Mary's Impulse",
@@ -1245,7 +1245,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.228Z",
        "unit": "EUR",
        "idProduct": 275017,
        "avg": 1.84,
@@ -1318,7 +1318,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.228Z",
        "unit": "EUR",
        "idProduct": 275017,
        "avg": 1.84,
@@ -1380,7 +1380,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-143",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-143",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Master Ball",
@@ -1438,7 +1438,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275018,
        "avg": 0.81,
@@ -1511,7 +1511,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275018,
        "avg": 0.81,
@@ -1573,7 +1573,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-144",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-144",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Multi Technical Machine 01",
@@ -1631,7 +1631,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.228Z",
        "unit": "EUR",
        "idProduct": 275019,
        "avg": 1.22,
@@ -1704,7 +1704,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.228Z",
        "unit": "EUR",
        "idProduct": 275019,
        "avg": 1.22,
@@ -1766,7 +1766,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-145",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-145",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Pokémon Nurse",
@@ -2016,7 +2016,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-146",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-146",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Pokémon Reversal",
@@ -2074,7 +2074,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.288Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275021,
        "avg": 1.66,
@@ -2147,7 +2147,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.288Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275021,
        "avg": 1.66,
@@ -2209,7 +2209,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-147",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-147",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Power Charge",
@@ -2267,7 +2267,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275022,
        "avg": 0.76,
@@ -2340,7 +2340,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275022,
        "avg": 0.76,
@@ -2402,7 +2402,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-148",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-148",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Professor Elm's Training Method",
@@ -2460,7 +2460,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275023,
        "avg": 1.03,
@@ -2533,7 +2533,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275023,
        "avg": 1.03,
@@ -2609,7 +2609,7 @@
      "variantId": "2fnyg4g536ti0ce2vdsbp0wdf2y",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 871843,
        "avg": 49.99,
@@ -2666,7 +2666,7 @@
      "variantId": "23hmnvtwdrep22w3ym6a4tb2ritu",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 871844,
        "avg": 7.25,
@@ -2723,7 +2723,7 @@
      "variantId": "1t06ikeqvv0boawin32pqrsc4t2ry",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 871845,
        "avg": 35,
@@ -2766,7 +2766,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-149",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-149",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Professor Oak's Research",
@@ -2824,7 +2824,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275024,
        "avg": 0.99,
@@ -2897,7 +2897,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275024,
        "avg": 0.99,
@@ -2972,7 +2972,7 @@
      "variantId": "1t06ikeqvv0boawin32pqrsc4t2ry",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 871867,
        "avg": 0.99,
@@ -3015,7 +3015,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-150",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-150",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Strength Charm",
@@ -3208,7 +3208,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-151",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-151",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Super Scoop Up",
@@ -3266,7 +3266,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275026,
        "avg": 0.64,
@@ -3339,7 +3339,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275026,
        "avg": 0.64,
@@ -3401,7 +3401,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-152",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-152",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Warp Point",
@@ -3459,7 +3459,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275027,
        "avg": 1.2,
@@ -3532,7 +3532,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 275027,
        "avg": 1.2,
@@ -3594,7 +3594,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-153",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-153",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Search",
@@ -3652,7 +3652,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275028,
        "avg": 0.42,
@@ -3725,7 +3725,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.274Z",
        "unit": "EUR",
        "idProduct": 275028,
        "avg": 0.42,
@@ -3787,7 +3787,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-154",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-154",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Full Heal",
@@ -3845,7 +3845,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 275029,
        "avg": 0.32,
@@ -3918,7 +3918,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 275029,
        "avg": 0.32,
@@ -3980,7 +3980,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-155",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-155",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Moo-Moo Milk",
@@ -4038,7 +4038,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275030,
        "avg": 0.53,
@@ -4111,7 +4111,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.247Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275030,
        "avg": 0.53,
@@ -4173,7 +4173,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-156",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-156",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Potion",
@@ -4231,7 +4231,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275031,
        "avg": 0.23,
@@ -4304,7 +4304,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 275031,
        "avg": 0.23,
@@ -4366,7 +4366,7 @@
    "provider": "TCGdex",
    "sourceCardId": "ecard1-157",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/ecard1-157",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Switch",
@@ -4424,7 +4424,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.288Z",
+       "updated": "2026-11-29T16:33:32.228Z",
        "unit": "EUR",
        "idProduct": 275032,
        "avg": 0.79,
@@ -4497,7 +4497,7 @@
      "variantId": "cm4kqul3x1bwlz1f",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.288Z",
+       "updated": "2026-11-29T16:33:32.228Z",
        "unit": "EUR",
        "idProduct": 275032,
        "avg": 0.79,

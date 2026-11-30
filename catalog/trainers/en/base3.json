@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base3-58",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-58",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Mr. Fuji",
@@ -65,7 +65,7 @@
      "variantId": "qi4g3e7tzbkcyhfflvx7zmvunxwjcq3pvp",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273919,
        "avg": 2.4,
@@ -138,7 +138,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273919,
        "avg": 2.4,
@@ -214,7 +214,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273919,
        "avg": 2.4,
@@ -276,7 +276,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base3-59",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-59",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Energy Search",
@@ -335,7 +335,7 @@
      "variantId": "qi4g3e7tzbkcyhfflvx7zmvunxwjcq3pvp",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273920,
        "avg": 0.29,
@@ -408,7 +408,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273920,
        "avg": 0.29,
@@ -484,7 +484,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.232Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273920,
        "avg": 0.29,
@@ -546,7 +546,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base3-60",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-60",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Gambler",
@@ -605,7 +605,7 @@
      "variantId": "qi4g3e7tzbkcyhfflvx7zmvunxwjcq3pvp",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 273921,
        "avg": 2.62,
@@ -678,7 +678,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 273921,
        "avg": 2.62,
@@ -754,7 +754,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.288Z",
        "unit": "EUR",
        "idProduct": 273921,
        "avg": 2.62,
@@ -816,7 +816,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base3-61",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-61",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Recycle",
@@ -875,7 +875,7 @@
      "variantId": "qi4g3e7tzbkcyhfflvx7zmvunxwjcq3pvp",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 273922,
        "avg": 0.35,
@@ -948,7 +948,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 273922,
        "avg": 0.35,
@@ -1024,7 +1024,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 273922,
        "avg": 0.35,
@@ -1086,7 +1086,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base3-62",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base3-62",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Mysterious Fossil",
@@ -1145,7 +1145,7 @@
      "variantId": "qi4g3e7tzbkcyhfflvx7zmvunxwjcq3pvp",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273923,
        "avg": 0.34,
@@ -1218,7 +1218,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273923,
        "avg": 0.34,
@@ -1294,7 +1294,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 273923,
        "avg": 0.34,

@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-15",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-15",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Here Comes Team Rocket!",
@@ -64,7 +64,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 274068,
        "avg": 40.27,
@@ -140,7 +140,7 @@
      "variantId": "3a83wf50ts0izj268xwv3crwi",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.244Z",
        "unit": "EUR",
        "idProduct": 274068,
        "avg": 40.27,
@@ -202,7 +202,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-16",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-16",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Rocket's Sneak Attack",
@@ -260,7 +260,7 @@
      "variantId": "jr7oetx1mqug9",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274069,
        "avg": 32.96,
@@ -336,7 +336,7 @@
      "variantId": "3a83wf50ts0izj268xwv3crwi",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274069,
        "avg": 32.96,
@@ -398,7 +398,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-71",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-71",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Here Comes Team Rocket!",
@@ -594,7 +594,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-72",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-72",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Rocket's Sneak Attack",
@@ -652,7 +652,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274125,
        "avg": 12.53,
@@ -728,7 +728,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274069,
        "avg": 32.96,
@@ -790,7 +790,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-73",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-73",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "The Boss's Way",
@@ -848,7 +848,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274126,
        "avg": 1.69,
@@ -924,7 +924,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274126,
        "avg": 1.69,
@@ -986,7 +986,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-74",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-74",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Challenge!",
@@ -1044,7 +1044,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274127,
        "avg": 2.79,
@@ -1120,7 +1120,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274127,
        "avg": 2.79,
@@ -1182,7 +1182,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-75",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-75",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Digger",
@@ -1240,7 +1240,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274128,
        "avg": 1.61,
@@ -1316,7 +1316,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274128,
        "avg": 1.61,
@@ -1378,7 +1378,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-76",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-76",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Imposter Oak's Revenge",
@@ -1436,7 +1436,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274129,
        "avg": 4.29,
@@ -1512,7 +1512,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.325Z",
        "unit": "EUR",
        "idProduct": 274129,
        "avg": 4.29,
@@ -1574,7 +1574,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-77",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-77",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Nightly Garbage Run",
@@ -1770,7 +1770,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-78",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-78",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Goop Gas Attack",
@@ -1828,7 +1828,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274131,
        "avg": 0.56,
@@ -1904,7 +1904,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.214Z",
        "unit": "EUR",
        "idProduct": 274131,
        "avg": 0.56,
@@ -1966,7 +1966,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base5-79",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base5-79",
-   "retrievedAt": "2026-11-29T20:27:45.823Z"
+   "retrievedAt": "2026-11-30T04:43:15.405Z"
   },
   "cardIdentity": {
    "name": "Sleep!",
@@ -2024,7 +2024,7 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274132,
        "avg": 0.84,
@@ -2100,7 +2100,7 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.244Z",
+       "updated": "2026-11-29T16:33:32.241Z",
        "unit": "EUR",
        "idProduct": 274132,
        "avg": 0.84,
