@@ -119,7 +119,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-01';
+const SCANNER_BUILD='2026.11.30-02';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -192,7 +192,8 @@ function printingPrice(record,p){
  const cm=p?.sourceDetailedVariants?.pricing?.cardmarket;if(!cm)return null;
  const v=cm.avg30??cm.avg7??cm.avg??cm.trend;if(!Number.isFinite(v)||v<=0)return null;
  const shared=(record.printings||[]).some(o=>o!==p&&o.sourceDetailedVariants?.pricing?.cardmarket?.idProduct&&o.sourceDetailedVariants.pricing.cardmarket.idProduct===cm.idProduct&&o.variant?.edition!==p.variant?.edition);
- return {eur:v,shared,updated:cm.updated};
+ const ok=x=>Number.isFinite(x)&&x>0?x:null;
+ return {eur:v,trend:ok(cm.trend),low:ok(cm.low),shared,updated:cm.updated};
 }
 function ownedEntries(record){return state.cards.filter(c=>(c.lang||'en')==='en'&&c.setId===record.set?.setId&&String(Number(c.cardNo))===String(Number(record.collectorNumber?.raw)))}
 function priceOfOwned(record,c){const p=(record.printings||[]).find(x=>x.printingId===c.printingId)||(record.printings||[]).find(x=>x.variant?.edition!=='1st Edition')||record.printings?.[0];return printingPrice(record,p)}
@@ -209,7 +210,7 @@ function fillInventoryPrices(byKey){
  for(const el of document.querySelectorAll('#inventorylist .cardvalue')){
   const c=state.cards.find(x=>x.uid===el.dataset.uid);if(!c)continue;
   const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);
-  el.innerHTML=pr?'Waarde-indicatie: <b>'+euro(pr.eur)+'</b>'+(pr.shared?' *':''):'Geen prijsdata';
+  el.innerHTML=pr?'Gem. 30 dgn: <b>'+euro(pr.eur)+'</b>'+(pr.trend?' · trend '+euro(pr.trend):'')+(pr.low?' · laagste '+euro(pr.low):'')+(pr.shared?' *':''):'Geen prijsdata';
  }
 }
 async function renderSetView(){
