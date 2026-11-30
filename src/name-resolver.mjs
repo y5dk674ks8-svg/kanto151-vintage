@@ -95,6 +95,17 @@ export function resolveNameFromReads(reads, vocabulary) {
     item.best = Math.max(item.best, match.similarity);
     tally.set(match.entry.key, item);
   });
+  // A cut-off read ("Brock's Training") can resolve to a shorter name that
+  // is its prefix ("Brock"). When another read matched the full, longer name
+  // exactly, those prefix votes belong to the longer name.
+  for (const full of [...tally.values()].filter(item => item.best >= 0.95)) {
+    for (const [key, short] of tally) {
+      if (short !== full && full.entry.key.startsWith(key) && full.entry.key.length > key.length) {
+        full.count += short.count;
+        tally.delete(key);
+      }
+    }
+  }
   const ranked = [...tally.values()].sort((a, b) => b.count - a.count || b.best - a.best);
   const summary = { reads: matches.map(match => match ? { name: match.entry.name, similarity: Math.round(match.similarity * 100) / 100 } : null) };
   if (!ranked.length) return { status: "none", name: "", dexIds: [], support: 0, ...summary };

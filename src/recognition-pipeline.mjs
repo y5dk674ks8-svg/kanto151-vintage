@@ -190,9 +190,19 @@ export async function recognizeCardPhoto({
     }
     sharedNumber ??= {
       text: ocr.numberText, confidence: ocr.numberConfidence, passes: ocr.numberPasses,
-      votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError
+      votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError, singleRead: ocr.numberSingleRead
     };
-    const parsedNumber = parseTrustedCollectorNumber(ocr);
+    let parsedNumber = parseTrustedCollectorNumber(ocr);
+    // A number read only once is weak: when the resolved name has no card
+    // with that number, the read is the likelier error (real photo:
+    // Mysterious Fossil 62/62 read once as "42/62").
+    if (parsedNumber && (ocr.numberSingleRead || sharedNumber.singleRead) && ocr.nameResolution?.status === "consensus" && languageRecords?.length) {
+      const name = ocr.nameResolution.name;
+      const fits = languageRecords.some(record =>
+        (record.cardIdentity?.name === name || (record.pokemonNames ?? []).some(n => n.en === name || n.ja === name)) &&
+        String(Number(record.collectorNumber?.raw)) === String(Number(parsedNumber.number)));
+      if (!fits) parsedNumber = null;
+    }
     const query = {
       name: ocr.nameText,
       collectorNumber: parsedNumber?.number ?? ""

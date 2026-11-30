@@ -130,9 +130,13 @@ export const ENGLISH_NAME_PASSES = Object.freeze([
 
 /** Trainer name line, below the "TRAINER" banner (measured on Base Set, Fossil, Gym Heroes scans). */
 export const TRAINER_NAME_PASSES = Object.freeze([
+  // Narrow first (short names on a textured frame), then wide for long names
+  // ("Brock's Training Method" was cut to "Brock's Training"); the HP of
+  // Mysterious Fossil sits right of 0.8.
   { bounds: [0.08, 0.165, 0.55, 0.235], mode: "7", scale: 3 },
+  { bounds: [0.08, 0.165, 0.8, 0.235], mode: "7", scale: 3 },
   { bounds: [0.08, 0.165, 0.55, 0.235], mode: "7", scale: 4, contrast: true },
-  { bounds: [0.06, 0.15, 0.6, 0.25], mode: "6", scale: 3 }
+  { bounds: [0.08, 0.165, 0.8, 0.235], mode: "7", scale: 4, contrast: true }
 ]);
 
 /**
@@ -473,6 +477,7 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     numberText: number.text,
     numberConfidence: number.confidence,
     numberPasses: number.passes,
+    numberSingleRead: Boolean(number.singleRead),
     numberVotes: number.votes ?? [],
     numberDissent: number.dissent ?? 0,
     numberError: number.error ?? null

@@ -65,3 +65,12 @@ test("trainer names (no species) reach consensus on their card name", () => {
   assert.equal(result.status, "consensus");
   assert.equal(result.name, "Pokédex");
 });
+
+test("a cut-off read votes for the full name it is a prefix of, not for a shorter name", () => {
+  const vocabulary = buildNameVocabulary([
+    { cardIdentity: { name: "Brock" }, pokemonDexIds: [], pokemonNames: [] },
+    { cardIdentity: { name: "Brock's Training Method" }, pokemonDexIds: [], pokemonNames: [] }
+  ]);
+  const result = resolveNameFromReads([{ text: "Brock's Training" }, { text: "Brock's Training Method" }, { text: "Brock's Training" }], vocabulary);
+  assert.equal(result.name, "Brock's Training Method");
+});
