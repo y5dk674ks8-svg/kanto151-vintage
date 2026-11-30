@@ -169,6 +169,14 @@ export function estimateCondition(img, { detectionMethod } = {}) {
   }
 
   if (!measured) return { suggestion: null, reasons, limits, centering, wear };
+  // Nothing found is NOT evidence of Near Mint: worn vintage cards often
+  // show no measurable flaw on a phone photo (real Pokédex 87/102: clearly
+  // played, yet centering 61/39 and no white edges detectable). Only flaws
+  // the scanner can see lead to a suggestion; otherwise the user decides.
+  if (penalty === 0) {
+    limits.unshift("Geen gebreken gezien aan centrering en randen, maar dat bewijst geen Near Mint: vlekjes, witte plekjes en slijtage zijn op een foto vaak niet te zien. Kies de conditie zelf.");
+    return { suggestion: null, reasons, limits, centering, wear };
+  }
   const scale = ["Near Mint", "Excellent", "Good", "Light Played", "Played", "Poor"];
   const suggestion = scale[Math.min(penalty, 4)];
   return { suggestion, confidence: measured === 2 ? "redelijk" : "laag", reasons, limits, centering, wear };

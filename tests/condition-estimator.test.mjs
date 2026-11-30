@@ -15,9 +15,10 @@ function card({ left = 45, right = 45, top = 45, bottom = 45, paint } = {}) {
   return { width: W, height: H, data };
 }
 
-test("clean, centred card: Near Mint suggestion, 50/50", () => {
+test("clean, centred card: no suggestion (absence of visible flaws is not Near Mint), 50/50", () => {
   const r = estimateCondition(card(), { detectionMethod: "yellow-border-hsv" });
-  assert.equal(r.suggestion, "Near Mint");
+  assert.equal(r.suggestion, null);
+  assert.match(r.limits[0], /bewijst geen Near Mint/);
   assert.deepEqual(r.centering.leftRight, [50, 50]);
 });
 

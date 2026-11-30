@@ -130,8 +130,9 @@ export const ENGLISH_NAME_PASSES = Object.freeze([
 
 /** Trainer name line, below the "TRAINER" banner (measured on Base Set, Fossil, Gym Heroes scans). */
 export const TRAINER_NAME_PASSES = Object.freeze([
-  { bounds: [0.07, 0.16, 0.72, 0.23], mode: "7", scale: 4, contrast: true },
-  { bounds: [0.05, 0.15, 0.74, 0.24], mode: "6", scale: 4 }
+  { bounds: [0.08, 0.165, 0.55, 0.235], mode: "7", scale: 3 },
+  { bounds: [0.08, 0.165, 0.55, 0.235], mode: "7", scale: 4, contrast: true },
+  { bounds: [0.06, 0.15, 0.6, 0.25], mode: "6", scale: 3 }
 ]);
 
 /**
@@ -328,6 +329,19 @@ export function selectCollectorNumberRead(reads, options = {}) {
       dissent: ranked.slice(1).reduce((sum, [, entry]) => sum + entry.count, 0)
     };
   }
+  // One clear read and nothing else that parses: accept it only when its
+  // set total is a real catalog total and Tesseract was reasonably sure
+  // (real photo: Pokédex "87/102" read once at confidence 56, other crops
+  // were noise). Fusion still needs a second independent signal (name or
+  // artwork) before it confirms a card, so one read alone confirms nothing.
+  if (ranked.length === 1 && winner[1].count === 1 && options.knownTotals) {
+    const read = winner[1].supporters[0];
+    const total = Number(winner[0].split("/")[1]);
+    const knownTotal = typeof options.knownTotals.has === "function" ? options.knownTotals.has(total) : false;
+    if (knownTotal && Number.isFinite(read.confidence) && read.confidence >= 50) {
+      return { text: winner[0], confidence: read.confidence, agreement: 1, votes: voteSummary, dissent: 0, singleRead: true };
+    }
+  }
   return {
     text: reads.map(read => read.text).filter(Boolean).join("\n"),
     confidence: null,
@@ -379,6 +393,19 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     }
     // Early stop: two passes already agree on a catalog name.
     if (nameIsSettled && namePasses.length >= 2 && nameIsSettled(namePasses)) break;
+  }
+  // No Pokémon name found (and no TRAINER read): the banner may have been
+  // clipped, so also try the trainer name line before giving up.
+  if (language !== "ja" && !trainerLayout && nameIsSettled && !nameIsSettled(namePasses)) {
+    for (const attempt of TRAINER_NAME_PASSES) {
+      const nameCrop = cropRegion(cardCanvas, attempt.bounds, attempt.scale, { contrast: attempt.contrast });
+      try {
+        namePasses.push(await recognize(nameWorker, nameCrop, { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0", tessedit_char_whitelist: "" }, "Trainernaam herkennen"));
+      } catch (error) {
+        namePasses.push({ text: "", confidence: null, error: error.message });
+      } finally { nameCrop.width = 0; nameCrop.height = 0; }
+      if (nameIsSettled(namePasses)) break;
+    }
   }
   const name = language === "ja"
     ? (namePasses[0] ?? { text: "", confidence: null })
