@@ -119,7 +119,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-02';
+const SCANNER_BUILD='2026.11.30-03';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -219,8 +219,9 @@ async function renderSetView(){
  if(sel.options.length<=1){const names=new Map(records.map(r=>[r.set.setId,r.set.name]));for(const id of SETVIEW_SETS)if(names.has(id))sel.insertAdjacentHTML('beforeend','<option value="'+id+'">'+esc(names.get(id))+'</option>')}
  // Collection value over all owned English cards
  let total=0,priced=0,unpriced=0;const byKey=new Map(records.map(r=>[r.set.setId+'|'+Number(r.collectorNumber?.raw),r]));
- for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;priced++}else unpriced++}
- valueEl.innerHTML='Waarde-indicatie verzameling: <b>'+euro(total)+'</b> ('+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'). Cardmarket 30-dagen gemiddelde, alle condities; peildatum catalogus.';
+ let tTrend=0,tLow=0;
+ for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;tTrend+=pr.trend??pr.eur;tLow+=pr.low??pr.eur;priced++}else unpriced++}
+ valueEl.innerHTML='Waarde-indicatie verzameling: gem. 30 dgn <b>'+euro(total)+'</b> · trend <b>'+euro(tTrend)+'</b> · laagste <b>'+euro(tLow)+'</b><br>'+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'. Cardmarket, alle condities; ontbreekt trend of laagste prijs bij een kaart, dan telt het gemiddelde mee.';
  const setId=sel.value;
  if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';fillInventoryPrices(byKey);filterInventoryList();return}
  document.getElementById('inventorylist').style.display='none';box.style.display='';
