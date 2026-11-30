@@ -70,3 +70,13 @@ test("a six-digit read with the slash misread as any digit resolves only when un
   // Five digits keep the stricter rules (no 'any digit' guess).
   assert.equal(interpretCollectorNumberRead("29462", { knownTotals })?.fraction ?? null, null);
 });
+
+test("a garbled total with the same number supports the one clean read; a different number blocks it", async () => {
+  const { selectCollectorNumberRead } = await import("../src/ocr-adapter.mjs");
+  const knownTotals = new Map([[102, 102], [130, 130]]);
+  const agree = selectCollectorNumberRead([{ text: "87/ 32", confidence: 12 }, { text: "prds 87/102 &", confidence: 56 }], { knownTotals });
+  assert.equal(agree.text, "87/102");
+  assert.equal(agree.agreement, 2);
+  const disagree = selectCollectorNumberRead([{ text: "37/ 32", confidence: 12 }, { text: "prds 87/102 &", confidence: 56 }], { knownTotals });
+  assert.notEqual(disagree.text, "87/102");
+});

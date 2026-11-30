@@ -296,6 +296,19 @@ export function selectCollectorNumberRead(reads, options = {}) {
     entry.supporters.push(reads[index]);
     counts.set(vote, entry);
   });
+  // A crop whose total came out garbled ("87/ 32") still read the number in
+  // front of the slash. When exactly one valid fraction was read, such a
+  // crop with the same number supports it (real Pokédex photo: "87/102" +
+  // "87/ 32"). It never creates a fraction on its own.
+  if (counts.size === 1) {
+    const [[only, entry]] = [...counts.entries()];
+    const numerator = only.split("/")[0];
+    votes.forEach((vote, index) => {
+      if (vote) return;
+      const partial = [...String(reads[index].text ?? "").matchAll(/(\d{1,3})\s*[\/|]\s*\d{1,3}/g)].map(match => String(Number(match[1])));
+      if (partial.length === 1 && partial[0] === numerator) { entry.count++; entry.supporters.push(reads[index]); entry.partial = (entry.partial ?? 0) + 1; }
+    });
+  }
   const ranked = [...counts.entries()].sort((a, b) => b[1].count - a[1].count);
   const winner = ranked[0];
   const hasIndependentConsensus = winner?.[1].count >= 2;
@@ -338,7 +351,9 @@ export function selectCollectorNumberRead(reads, options = {}) {
     const read = winner[1].supporters[0];
     const total = Number(winner[0].split("/")[1]);
     const knownTotal = typeof options.knownTotals.has === "function" ? options.knownTotals.has(total) : false;
-    if (knownTotal && Number.isFinite(read.confidence) && read.confidence >= 50) {
+    const numerator = winner[0].split("/")[0];
+    const contradicting = reads.some(other => [...String(other.text ?? "").matchAll(/(\d{1,3})\s*[\/|]\s*\d{1,3}/g)].some(match => String(Number(match[1])) !== numerator));
+    if (knownTotal && !contradicting && Number.isFinite(read.confidence) && read.confidence >= 50) {
       return { text: winner[0], confidence: read.confidence, agreement: 1, votes: voteSummary, dissent: 0, singleRead: true };
     }
   }
