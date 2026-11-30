@@ -255,3 +255,8 @@ test("friends via share link, wishlist, trade list, condition and value history"
   assert.match(script, /function recordValueSnapshot\(avg,trend\)/);
   assert.match(html, /<option value="friends">Mis ik, vriend heeft<\/option>/);
 });
+
+test("scanner suggests a condition the user can change", () => {
+  assert.match(script, /id="conditionhint"/);
+  assert.match(script, /row\.condition=r\.condition\?\.suggestion/);
+});
