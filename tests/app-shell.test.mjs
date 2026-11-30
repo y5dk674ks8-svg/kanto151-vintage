@@ -255,3 +255,19 @@ test("friends via share link, wishlist, trade list, condition and value history"
   assert.match(script, /function recordValueSnapshot\(avg,trend\)/);
   assert.match(html, /<option value="friends">Mis ik, vriend heeft<\/option>/);
 });
+
+test("condition is chosen by hand, also per row in batch mode", () => {
+  assert.match(script, /batchRows\['\+i\+'\]\.condition=this\.value/);
+  assert.doesNotMatch(script, /conditionhint/);
+});
+
+test("trainer cards: name read below the TRAINER banner", async () => {
+  const { TRAINER_NAME_PASSES } = await import("../src/ocr-adapter.mjs");
+  assert.ok(TRAINER_NAME_PASSES.length >= 1);
+});
+
+test("scan thumbnails open a full-screen, full-resolution view", () => {
+  assert.match(script, /function zoomImage\(src\)/);
+  assert.match(script, /zoomImage\(batchRows\['\+i\+'\]\.big/);
+  assert.match(script, /window\.lastScanBig=/);
+});

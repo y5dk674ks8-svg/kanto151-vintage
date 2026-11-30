@@ -2,6 +2,7 @@ import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.m
 import { fuseCandidates, decideIdentity, knownPrintedTotals, compareFused } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
+import { measureTrainerSymbol, applyTrainerSymbol, identifySymbol, applySymbolIdentity } from "./trainer-symbol.mjs";
 
 const vocabularyCache = new WeakMap();
 function vocabularyFor(records) {
@@ -190,9 +191,19 @@ export async function recognizeCardPhoto({
     }
     sharedNumber ??= {
       text: ocr.numberText, confidence: ocr.numberConfidence, passes: ocr.numberPasses,
-      votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError
+      votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError, singleRead: ocr.numberSingleRead
     };
-    const parsedNumber = parseTrustedCollectorNumber(ocr);
+    let parsedNumber = parseTrustedCollectorNumber(ocr);
+    // A number read only once is weak: when the resolved name has no card
+    // with that number, the read is the likelier error (real photo:
+    // Mysterious Fossil 62/62 read once as "42/62").
+    if (parsedNumber && (ocr.numberSingleRead || sharedNumber.singleRead) && ocr.nameResolution?.status === "consensus" && languageRecords?.length) {
+      const name = ocr.nameResolution.name;
+      const fits = languageRecords.some(record =>
+        (record.cardIdentity?.name === name || (record.pokemonNames ?? []).some(n => n.en === name || n.ja === name)) &&
+        String(Number(record.collectorNumber?.raw)) === String(Number(parsedNumber.number)));
+      if (!fits) parsedNumber = null;
+    }
     const query = {
       name: ocr.nameText,
       collectorNumber: parsedNumber?.number ?? ""
@@ -226,6 +237,24 @@ export async function recognizeCardPhoto({
       fused.push(...result.fusedCandidates);
     }
     fused.sort(compareFused);
+  }
+  // Trainer cards: the set symbol in the text box separates Base Set from
+  // its reprints when the footer number is unreadable.
+  let trainerSymbol = null;
+  if (fused[0]?.record?.cardIdentity?.category === "Trainer" && typeof detection.canvas?.getContext === "function") {
+    try {
+      const context = detection.canvas.getContext("2d", { willReadFrequently: true });
+      const pixels = context.getImageData(0, 0, detection.canvas.width, detection.canvas.height);
+      trainerSymbol = measureTrainerSymbol(pixels);
+      const templates = typeof catalog.loadTrainerSymbols === "function" ? await catalog.loadTrainerSymbols() : null;
+      // A decisive shape match counts even when the presence check was unsure
+      // (a shifted warp puts part of the symbol outside the presence region).
+      trainerSymbol.identity = trainerSymbol.state !== "absent" ? identifySymbol(pixels, templates) : null;
+      const changed = trainerSymbol.identity?.setId
+        ? applySymbolIdentity(fused, trainerSymbol.identity)
+        : applyTrainerSymbol(fused, trainerSymbol);
+      if (changed) fused.sort(compareFused);
+    } catch { trainerSymbol = null; }
   }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
   const footerEvidence = footerEvidenceFrom(sharedNumber?.passes ?? [], knownTotals);
@@ -265,6 +294,7 @@ export async function recognizeCardPhoto({
     candidates: candidates.slice(0, 60),
     legacyCandidates: legacyCandidates.slice(0, 60),
     identification,
+    trainerSymbol,
     visual: visual ? {
       top: visual.top ? { recordId: visual.top.recordId, score: visual.top.score, z: visual.top.z, artGroup: visual.top.artGroup } : null,
       artMargin: visual.artMargin,
@@ -275,6 +305,8 @@ export async function recognizeCardPhoto({
     visualError,
     rankingMethod: fused.length ? "evidence-fusion" : "legacy-text",
     visualCanvas: detection.canvas,
+    // Full-resolution perspective-corrected card (also used for the footer number), for a zoomable view.
+    detailCanvas: detection.numberCanvas ?? detection.canvas,
     autoConfirmed: false
   };
 }

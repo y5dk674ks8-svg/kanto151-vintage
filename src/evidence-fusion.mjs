@@ -42,7 +42,8 @@ export const SIGNAL_LABELS = Object.freeze({
   name: "naam",
   number: "kaartnummer",
   total: "settotaal",
-  visual: "afbeelding"
+  visual: "afbeelding",
+  symbol: "setsymbool"
 });
 
 // "Brock's Diglett", "Dark Dugtrio", "Lt. Surge's ..." print an owner/prefix
@@ -328,7 +329,14 @@ export function decideIdentity(ranked, { visual = null, parsedNumber = null } = 
   if (sameArtSibling && numberUncorroborated) {
     result.reasons.push("Dezelfde illustratie bestaat onder een ander kaartnummer en er is geen settotaal ter controle.");
   }
-  if (independent.size >= 2 && !contradicted && clearMargin && !(sameArtSibling && numberUncorroborated)) {
+  // A misread footer digit ("19/82" for 79/82) must not block a card that
+  // three other independent families agree on (name, artwork, set symbol)
+  // with a matching printed total. Two families stay a conflict (test 3b).
+  const strongFamilies = ["name", "visual", "symbol"].filter(signal => top.support.includes(signal)).length;
+  const onlyNumberContradicts = top.contradict.length > 0 && top.contradict.every(signal => signal === "number");
+  const overridesNumber = onlyNumberContradicts && strongFamilies >= 3 && top.totalMatch;
+  if (overridesNumber) result.reasons.push("Het gelezen kaartnummer wijkt af, maar naam, afbeelding, setsymbool en settotaal passen alle vier bij deze kaart; controleer het nummer zelf.");
+  if ((independent.size >= 2 && (!contradicted || overridesNumber)) && clearMargin && !(sameArtSibling && numberUncorroborated)) {
     result.status = "confirmed";
   } else if (top.support.length >= 1 && !contradicted) {
     result.status = "ambiguous";

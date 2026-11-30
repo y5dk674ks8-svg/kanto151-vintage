@@ -128,6 +128,17 @@ export const ENGLISH_NAME_PASSES = Object.freeze([
   { bounds: [0.03, 0.02, 0.68, 0.13], mode: "6", scale: 4, contrast: true }
 ]);
 
+/** Trainer name line, below the "TRAINER" banner (measured on Base Set, Fossil, Gym Heroes scans). */
+export const TRAINER_NAME_PASSES = Object.freeze([
+  // Narrow first (short names on a textured frame), then wide for long names
+  // ("Brock's Training Method" was cut to "Brock's Training"); the HP of
+  // Mysterious Fossil sits right of 0.8.
+  { bounds: [0.08, 0.165, 0.55, 0.235], mode: "7", scale: 3 },
+  { bounds: [0.08, 0.165, 0.8, 0.235], mode: "7", scale: 3 },
+  { bounds: [0.08, 0.165, 0.55, 0.235], mode: "7", scale: 4, contrast: true },
+  { bounds: [0.08, 0.165, 0.8, 0.235], mode: "7", scale: 4, contrast: true }
+]);
+
 /**
  * Footer collector-number passes, in order of measured usefulness. Reading
  * stops as soon as two passes agree on a fraction with a printed set total
@@ -289,6 +300,19 @@ export function selectCollectorNumberRead(reads, options = {}) {
     entry.supporters.push(reads[index]);
     counts.set(vote, entry);
   });
+  // A crop whose total came out garbled ("87/ 32") still read the number in
+  // front of the slash. When exactly one valid fraction was read, such a
+  // crop with the same number supports it (real Pokédex photo: "87/102" +
+  // "87/ 32"). It never creates a fraction on its own.
+  if (counts.size === 1) {
+    const [[only, entry]] = [...counts.entries()];
+    const numerator = only.split("/")[0];
+    votes.forEach((vote, index) => {
+      if (vote) return;
+      const partial = [...String(reads[index].text ?? "").matchAll(/(\d{1,3})\s*[\/|]\s*\d{1,3}/g)].map(match => String(Number(match[1])));
+      if (partial.length === 1 && partial[0] === numerator) { entry.count++; entry.supporters.push(reads[index]); entry.partial = (entry.partial ?? 0) + 1; }
+    });
+  }
   const ranked = [...counts.entries()].sort((a, b) => b[1].count - a[1].count);
   const winner = ranked[0];
   const hasIndependentConsensus = winner?.[1].count >= 2;
@@ -322,6 +346,21 @@ export function selectCollectorNumberRead(reads, options = {}) {
       dissent: ranked.slice(1).reduce((sum, [, entry]) => sum + entry.count, 0)
     };
   }
+  // One clear read and nothing else that parses: accept it only when its
+  // set total is a real catalog total and Tesseract was reasonably sure
+  // (real photo: Pokédex "87/102" read once at confidence 56, other crops
+  // were noise). Fusion still needs a second independent signal (name or
+  // artwork) before it confirms a card, so one read alone confirms nothing.
+  if (ranked.length === 1 && winner[1].count === 1 && options.knownTotals) {
+    const read = winner[1].supporters[0];
+    const total = Number(winner[0].split("/")[1]);
+    const knownTotal = typeof options.knownTotals.has === "function" ? options.knownTotals.has(total) : false;
+    const numerator = winner[0].split("/")[0];
+    const contradicting = reads.some(other => [...String(other.text ?? "").matchAll(/(\d{1,3})\s*[\/|]\s*\d{1,3}/g)].some(match => String(Number(match[1])) !== numerator));
+    if (knownTotal && !contradicting && Number.isFinite(read.confidence) && read.confidence >= 50) {
+      return { text: winner[0], confidence: read.confidence, agreement: 1, votes: voteSummary, dissent: 0, singleRead: true };
+    }
+  }
   return {
     text: reads.map(read => read.text).filter(Boolean).join("\n"),
     confidence: null,
@@ -349,7 +388,12 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     ? [{ bounds: [0.07, 0.055, 0.46, 0.115], mode: "7", scale: 4 }]
     : ENGLISH_NAME_PASSES;
   const namePasses = [];
-  for (const [index, attempt] of nameAttempts.entries()) {
+  // Trainer cards print "TRAINER" where a Pokémon name would be; their name
+  // sits on the line below. Once a pass reads TRAINER, read that line instead.
+  const attempts = [...nameAttempts];
+  let trainerLayout = false;
+  for (let index = 0; index < attempts.length; index++) {
+    const attempt = attempts[index];
     const nameCrop = cropRegion(cardCanvas, attempt.bounds, attempt.scale, { contrast: attempt.contrast });
     try {
       const params = { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0", tessedit_char_whitelist: "" };
@@ -360,8 +404,27 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
       nameCrop.width = 0;
       nameCrop.height = 0;
     }
+    if (language !== "ja" && !trainerLayout && /TRA[I1L|]N|RAINE|AINER/i.test(namePasses[namePasses.length - 1]?.text ?? "")) {
+      trainerLayout = true;
+      attempts.splice(index + 1, attempts.length, ...TRAINER_NAME_PASSES);
+      namePasses.length = 0; // banner reads are not names
+      continue;
+    }
     // Early stop: two passes already agree on a catalog name.
     if (nameIsSettled && namePasses.length >= 2 && nameIsSettled(namePasses)) break;
+  }
+  // No Pokémon name found (and no TRAINER read): the banner may have been
+  // clipped, so also try the trainer name line before giving up.
+  if (language !== "ja" && !trainerLayout && nameIsSettled && !nameIsSettled(namePasses)) {
+    for (const attempt of TRAINER_NAME_PASSES) {
+      const nameCrop = cropRegion(cardCanvas, attempt.bounds, attempt.scale, { contrast: attempt.contrast });
+      try {
+        namePasses.push(await recognize(nameWorker, nameCrop, { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0", tessedit_char_whitelist: "" }, "Trainernaam herkennen"));
+      } catch (error) {
+        namePasses.push({ text: "", confidence: null, error: error.message });
+      } finally { nameCrop.width = 0; nameCrop.height = 0; }
+      if (nameIsSettled(namePasses)) break;
+    }
   }
   const name = language === "ja"
     ? (namePasses[0] ?? { text: "", confidence: null })
@@ -414,6 +477,7 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     numberText: number.text,
     numberConfidence: number.confidence,
     numberPasses: number.passes,
+    numberSingleRead: Boolean(number.singleRead),
     numberVotes: number.votes ?? [],
     numberDissent: number.dissent ?? 0,
     numberError: number.error ?? null
