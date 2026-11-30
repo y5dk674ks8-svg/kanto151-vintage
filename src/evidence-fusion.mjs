@@ -42,7 +42,8 @@ export const SIGNAL_LABELS = Object.freeze({
   name: "naam",
   number: "kaartnummer",
   total: "settotaal",
-  visual: "afbeelding"
+  visual: "afbeelding",
+  symbol: "setsymbool"
 });
 
 // "Brock's Diglett", "Dark Dugtrio", "Lt. Surge's ..." print an owner/prefix

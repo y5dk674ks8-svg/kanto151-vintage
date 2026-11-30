@@ -2,6 +2,7 @@ import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.m
 import { fuseCandidates, decideIdentity, knownPrintedTotals, compareFused } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
+import { measureTrainerSymbol, applyTrainerSymbol } from "./trainer-symbol.mjs";
 
 const vocabularyCache = new WeakMap();
 function vocabularyFor(records) {
@@ -237,6 +238,16 @@ export async function recognizeCardPhoto({
     }
     fused.sort(compareFused);
   }
+  // Trainer cards: the set symbol in the text box separates Base Set from
+  // its reprints when the footer number is unreadable.
+  let trainerSymbol = null;
+  if (fused[0]?.record?.cardIdentity?.category === "Trainer" && typeof detection.canvas?.getContext === "function") {
+    try {
+      const context = detection.canvas.getContext("2d", { willReadFrequently: true });
+      trainerSymbol = measureTrainerSymbol(context.getImageData(0, 0, detection.canvas.width, detection.canvas.height));
+      if (applyTrainerSymbol(fused, trainerSymbol)) fused.sort(compareFused);
+    } catch { trainerSymbol = null; }
+  }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
   const footerEvidence = footerEvidenceFrom(sharedNumber?.passes ?? [], knownTotals);
   const identification = fused.length || recordsByLanguage.size
@@ -275,6 +286,7 @@ export async function recognizeCardPhoto({
     candidates: candidates.slice(0, 60),
     legacyCandidates: legacyCandidates.slice(0, 60),
     identification,
+    trainerSymbol,
     visual: visual ? {
       top: visual.top ? { recordId: visual.top.recordId, score: visual.top.score, z: visual.top.z, artGroup: visual.top.artGroup } : null,
       artMargin: visual.artMargin,
