@@ -256,9 +256,9 @@ test("friends via share link, wishlist, trade list, condition and value history"
   assert.match(html, /<option value="friends">Mis ik, vriend heeft<\/option>/);
 });
 
-test("scanner suggests a condition the user can change", () => {
-  assert.match(script, /id="conditionhint"/);
-  assert.match(script, /row\.condition=r\.condition\?\.suggestion/);
+test("condition is chosen by hand, also per row in batch mode", () => {
+  assert.match(script, /batchRows\['\+i\+'\]\.condition=this\.value/);
+  assert.doesNotMatch(script, /conditionhint/);
 });
 
 test("trainer cards: name read below the TRAINER banner", async () => {

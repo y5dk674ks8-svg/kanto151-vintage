@@ -2,7 +2,6 @@ import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.m
 import { fuseCandidates, decideIdentity, knownPrintedTotals, compareFused } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
-import { estimateCondition } from "./condition-estimator.mjs";
 
 const vocabularyCache = new WeakMap();
 function vocabularyFor(records) {
@@ -248,15 +247,6 @@ export async function recognizeCardPhoto({
     }
   }
 
-  // Condition hints (centering, white edges/corners): a suggestion only.
-  let condition = null;
-  if (typeof detection.canvas?.getContext === "function") {
-    try {
-      const context = detection.canvas.getContext("2d", { willReadFrequently: true });
-      condition = estimateCondition(context.getImageData(0, 0, detection.canvas.width, detection.canvas.height), { detectionMethod: detection.method });
-    } catch (error) { condition = { suggestion: null, reasons: [], limits: ["Conditie niet bepaald: " + error.message] }; }
-  }
-
   // Legacy text-only ranking stays available for comparison and fallback.
   const legacyCandidates = results.flatMap(result => result.candidates.map(candidate => ({
     ...candidate,
@@ -275,7 +265,6 @@ export async function recognizeCardPhoto({
     candidates: candidates.slice(0, 60),
     legacyCandidates: legacyCandidates.slice(0, 60),
     identification,
-    condition,
     visual: visual ? {
       top: visual.top ? { recordId: visual.top.recordId, score: visual.top.score, z: visual.top.z, artGroup: visual.top.artGroup } : null,
       artMargin: visual.artMargin,

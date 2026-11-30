@@ -121,7 +121,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-09';
+const SCANNER_BUILD='2026.11.30-10';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -543,9 +543,6 @@ async function applyScanIdentification(result,candidates){
  const pick=printing.printingId||(printing.firstEdition===false?printing.candidates?.[0]:null);
  if(regvariant&&pick&&[...regvariant.options].some(o=>o.value===pick))regvariant.value=pick;
  const printingText=printing.firstEdition===true?'Drukvariant: <b>1st Edition</b> (stempel herkend) — automatisch geselecteerd.':printing.firstEdition===false?(printing.printingId?'Drukvariant: geen 1st Edition-stempel gezien — <b>Unlimited</b> automatisch geselecteerd.'+(printing.misprintAlternatives?.length?' (Een zeldzame misdrukvariant staat ook in de lijst.)':''):'Geen 1st Edition-stempel gezien. Kies zelf of het Unlimited of Shadowless is.'):'Controleer de drukvariant (bijvoorbeeld 1st Edition, Shadowless of Unlimited).';
- // Condition: preselect the scanner's suggestion and say why (user decides).
- const cond=window.lastScanResult?.condition;const regcond=document.getElementById('regcondition');
- if(regcond&&cond){if(cond.suggestion&&CONDITIONS.includes(cond.suggestion))regcond.value=cond.suggestion;regcond.insertAdjacentHTML('afterend','<p class="muted" id="conditionhint" style="font-size:13px">'+(cond.suggestion?'Voorstel van de scanner: <b>'+esc(cond.suggestion)+'</b> (zekerheid '+esc(cond.confidence)+'). ':'Geen conditievoorstel. ')+esc([...(cond.reasons||[]),...(cond.limits||[])].join(' '))+'</p>')}
  // Scanned card next to the catalog example, so the user compares both.
  let scanThumb='';try{const src=window.lastScanVisualCanvas;if(src){const t=document.createElement('canvas');t.width=340;t.height=Math.round(340*src.height/src.width);t.getContext('2d').drawImage(src,0,0,t.width,t.height);scanThumb=t.toDataURL('image/jpeg',.8)}}catch(e){}
  // Only the user's own scan: the catalog image is often a 1st Edition scan and confused testers.
@@ -610,7 +607,6 @@ async function batchScan(files){
     const idx=row.candidates.findIndex(c=>c.recordId===id.candidateRecordId);row.chosen=idx>=0?idx:0;
     const pr=id.printing||{};row.printingId=pr.printingId||defaultPrintingId(row.candidates[row.chosen]);
     row.firstEdition=pr.firstEdition;
-    row.condition=r.condition?.suggestion||'Onbekend';
     row.dex=id.pokemon?.dexIds?.length===1?id.pokemon.dexIds[0]:null;
     row.include=row.status==='confirmed';
    }
@@ -628,7 +624,7 @@ function renderBatch(){
   const rec=batchRecord(row);
   const cands=row.status!=='confirmed'&&row.candidates.length?'<select onchange="batchRows['+i+'].chosen=Number(this.value);batchRows['+i+'].printingId=defaultPrintingId(batchRecord(batchRows['+i+']));renderBatch()">'+row.candidates.map((c,k)=>'<option value="'+k+'"'+(k===row.chosen?' selected':'')+'>'+esc(c.cardIdentity?.name+' · '+(c.set?.name||'')+' · '+(c.collectorNumber?.raw||'–'))+'</option>').join('')+'</select>':'';
   const prints=rec?'<select onchange="batchRows['+i+'].printingId=this.value">'+(rec.printings||[]).map(p=>'<option value="'+esc(p.printingId)+'"'+(p.printingId===row.printingId?' selected':'')+'>'+esc(printingLabel(rec,p))+'</option>').join('')+'</select>':'';
-  const conds=rec?'<label style="font-size:13px">Conditie (voorstel)</label><select onchange="batchRows['+i+'].condition=this.value">'+CONDITIONS.map(x=>'<option'+(x===(row.condition||'Onbekend')?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'';
+  const conds=rec?'<label style="font-size:13px">Conditie</label><select onchange="batchRows['+i+'].condition=this.value">'+CONDITIONS.map(x=>'<option'+(x===(row.condition||'Onbekend')?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'';
   const pNote=row.firstEdition===true?'1st Edition-stempel gezien':row.firstEdition===false?'geen 1st Edition-stempel gezien':'';
   return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan" style="width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+conds+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
  }).join('');
