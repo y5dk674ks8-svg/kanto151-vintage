@@ -74,3 +74,10 @@ test("identified symbol supports its own set and contradicts the reprint", async
   applySymbolIdentity([a, b], { setId: "base5" });
   assert.ok(a.support.includes("symbol") && b.contradict.includes("symbol"));
 });
+
+test("'one other printing' needs the candidate to be supported by artwork or name already", () => {
+  const a = cand("base1", 5), b = cand("base4", 2);
+  a.artGroup = b.artGroup = "g1"; b.support = [];
+  applyTrainerSymbol([a, b], { state: "present" });
+  assert.ok(!b.support.includes("symbol"));
+});

@@ -247,7 +247,9 @@ export async function recognizeCardPhoto({
       const pixels = context.getImageData(0, 0, detection.canvas.width, detection.canvas.height);
       trainerSymbol = measureTrainerSymbol(pixels);
       const templates = typeof catalog.loadTrainerSymbols === "function" ? await catalog.loadTrainerSymbols() : null;
-      trainerSymbol.identity = trainerSymbol.state === "present" ? identifySymbol(pixels, templates) : null;
+      // A decisive shape match counts even when the presence check was unsure
+      // (a shifted warp puts part of the symbol outside the presence region).
+      trainerSymbol.identity = trainerSymbol.state !== "absent" ? identifySymbol(pixels, templates) : null;
       const changed = trainerSymbol.identity?.setId
         ? applySymbolIdentity(fused, trainerSymbol.identity)
         : applyTrainerSymbol(fused, trainerSymbol);

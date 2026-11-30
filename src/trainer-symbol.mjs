@@ -63,7 +63,7 @@ export function applyTrainerSymbol(fused, symbol, weight = 2) {
     const baseArt = new Set(fused.filter(c => c.record.set?.setId === "base1" && c.record.cardIdentity?.category === "Trainer" && c.artGroup).map(c => c.artGroup));
     for (const group of baseArt) {
       const others = fused.filter(c => c.artGroup === group && c.record.set?.setId !== "base1" && c.record.language !== "ja" && !String(c.record.recordId).startsWith("ja:"));
-      if (others.length === 1 && SYMBOL_SETS.has(others[0].record.set?.setId)) {
+      if (others.length === 1 && SYMBOL_SETS.has(others[0].record.set?.setId) && others[0].support.some(signal => signal === "visual" || signal === "name")) {
         others[0].score += weight; others[0].support.push("symbol"); others[0].evidence?.push("Setsymbool gezien; deze afbeelding bestaat buiten Base Set alleen in deze set"); changed = true;
       }
     }
@@ -93,8 +93,17 @@ function boxResize(values, h, w, n) {
   return out;
 }
 
-/** Normalised 24x24 symbol patch of a 744x1039 card, or null. */
+/** Normalised 24x24 symbol patch of a 744x1039 card, or null (largest blob). */
 export function extractSymbol(img, region = [0.68, 0.87, 0.85, 0.94], n = 24) {
+  return extractSymbolCandidates(img, region, n, true)[0] ?? null;
+}
+
+/**
+ * All symbol-like blobs in the region as normalised patches (largest first).
+ * A blob touching the region edge is skipped: it is cut off, or the text box
+ * frame / text above.
+ */
+export function extractSymbolCandidates(img, region = [0.68, 0.87, 0.85, 0.94], n = 24, largestOnly = false) {
   const { width: W, height: H, data } = img;
   const rx0 = Math.floor(W * region[0]), rx1 = Math.floor(W * region[1]);
   const ry0 = Math.floor(H * region[2]), ry1 = Math.floor(H * region[3]);
@@ -117,7 +126,7 @@ export function extractSymbol(img, region = [0.68, 0.87, 0.85, 0.94], n = 24) {
     }
   }
   const seen = new Uint8Array(w * h);
-  let best = null;
+  const blobs = [];
   for (let start = 0; start < w * h; start++) {
     if (!dd[start] || seen[start]) continue;
     const queue = [start]; seen[start] = 1;
@@ -136,9 +145,11 @@ export function extractSymbol(img, region = [0.68, 0.87, 0.85, 0.94], n = 24) {
     let area = 0;
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) area += d[y * w + x];
     if (area < 25) continue;
-    if (!best || area > best.area) best = { area, y0, y1, x0, x1 };
+    blobs.push({ area, y0, y1, x0, x1 });
   }
-  if (!best) return null;
+  blobs.sort((a, b) => b.area - a.area);
+  return (largestOnly ? blobs.slice(0, 1) : blobs.slice(0, 6)).map(best => toPatch(best)).filter(Boolean);
+  function toPatch(best) {
   const bw = best.x1 - best.x0, bh = best.y1 - best.y0;
   const crop = new Float64Array(bw * bh);
   for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
@@ -152,18 +163,25 @@ export function extractSymbol(img, region = [0.68, 0.87, 0.85, 0.94], n = 24) {
   if (!norm) return null;
   for (let k = 0; k < t.length; k++) t[k] /= norm;
   return t;
+  }
 }
 
 /** Best-matching set symbol, or null when not decisive. */
+// Wider than the template region: a slightly shifted perspective correction
+// put real symbols partly outside it (Jungle Poké Ball, worn Base Set 2
+// Energy Retrieval). Every blob is matched; the best match counts.
+export const SEARCH_REGION = Object.freeze([0.62, 0.93, 0.80, 0.955]);
+
 export function identifySymbol(img, templates) {
   if (!templates?.templates) return null;
-  const patch = extractSymbol(img, templates.region, templates.size);
-  if (!patch) return null;
-  const scores = Object.entries(templates.templates).map(([setId, t]) => {
+  const patches = extractSymbolCandidates(img, SEARCH_REGION, templates.size);
+  if (!patches.length) return null;
+  const scoreOf = patch => Object.entries(templates.templates).map(([setId, t]) => {
     let dot = 0, norm = 0;
     for (let k = 0; k < patch.length; k++) { const v = t.values[k] / templates.scale; dot += patch[k] * v; norm += v * v; }
     return { setId, score: dot / Math.sqrt(norm || 1) };
   }).sort((a, b) => b.score - a.score);
+  const scores = patches.map(scoreOf).sort((a, b) => b[0].score - a[0].score)[0];
   const [top, second] = scores;
   const decisive = top.score >= MATCH_MIN && top.score - (second?.score ?? 0) >= MATCH_MARGIN;
   return { setId: decisive ? top.setId : null, score: Math.round(top.score * 100) / 100, runnerUp: second ? { setId: second.setId, score: Math.round(second.score * 100) / 100 } : null };
