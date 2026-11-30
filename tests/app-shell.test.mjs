@@ -251,6 +251,7 @@ test("friends via share link, wishlist, trade list, condition and value history"
   assert.match(script, /function toggleWish\(key\)/);
   assert.match(script, /async function copyTradeList\(\)/);
   assert.match(script, /const CONDITIONS=\[/);
+  assert.match(script, /async function renderFriendCards\(id\)/);
   assert.match(script, /function recordValueSnapshot\(avg,trend\)/);
   assert.match(html, /<option value="friends">Mis ik, vriend heeft<\/option>/);
 });
