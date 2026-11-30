@@ -121,7 +121,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-04';
+const SCANNER_BUILD='2026.11.30-05';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -259,9 +259,25 @@ async function refreshFriendFromClipboard(){
  catch(e){const code=prompt('Plak hier de link of code van je vriend:');if(!code)return;try{st.textContent=await addFriendFromCode(code)}catch(err){st.textContent=err.message}}
 }
 function removeFriend(id){const f=lsGet(FRIENDKEY,{});if(!f[id]||!confirm(f[id].name+' verwijderen?'))return;delete f[id];lsSet(FRIENDKEY,f);renderFriends();renderSetView().catch(()=>{})}
+let friendOpen=null;
+function toggleFriendView(id){friendOpen=friendOpen===id?null:id;renderFriends()}
+async function renderFriendCards(id){
+ const el=document.getElementById('friendcards');const fr=lsGet(FRIENDKEY,{})[id];if(!el||!fr)return;
+ const records=await loadSetViewRecords();const byKey=new Map(records.map(r=>[wishKey(r),r]));
+ const mine=new Map();for(const c of state.cards){const k=c.setId+'|'+Number(c.cardNo);mine.set(k,(mine.get(k)||0)+1)}
+ const sets=new Map();
+ for(const [k,n] of Object.entries(fr.cards)){const r=byKey.get(k);if(!r)continue;const sn=r.set.name;if(!sets.has(sn))sets.set(sn,[]);sets.get(sn).push({r,n,k})}
+ let missing=0,doubles=0;
+ const html=[...sets].map(([sn,list])=>{list.sort((a,b)=>Number(a.r.collectorNumber.raw)-Number(b.r.collectorNumber.raw));
+  return '<div style="margin-top:10px"><b>'+esc(sn)+'</b> <small>('+list.length+')</small>'+list.map(({r,n,k})=>{const miss=!mine.has(k);if(miss)missing++;if(miss&&n>1)doubles++;
+   return '<div style="display:flex;gap:6px;align-items:center;padding:3px 0;color:var(--ink,#1a1a1a)"><span style="flex:1">#'+esc(r.collectorNumber.raw)+' · '+esc(r.cardIdentity.name)+(n>1?' <b>'+n+'×</b>':'')+'</span>'+(miss?'<span style="background:#c8102e;color:#fff;border-radius:8px;padding:1px 6px;font-size:12px">'+(n>1?'jij mist · dubbel':'jij mist')+'</span>':'')+'</div>'}).join('')+'</div>'}).join('');
+ el.innerHTML=(sets.size?'<p><label><input type="checkbox" id="friendonlymissing" onchange="document.querySelectorAll(\'#friendcards [data-own]\').forEach(x=>x.hidden=this.checked)"> Alleen wat ik mis</label></p><p>'+missing+' kaarten die jij mist, waarvan '+doubles+' dubbel bij '+esc(fr.name)+'.</p>'+html:'Geen kaarten.');
+ el.querySelectorAll('#friendcards div[style*="padding:3px"]').forEach(d=>{if(!d.textContent.includes('jij mist'))d.setAttribute('data-own','')});
+}
 function renderFriends(){
  const el=document.getElementById('friendlist');if(!el)return;const f=lsGet(FRIENDKEY,{});const ids=Object.keys(f);
- el.innerHTML=ids.length?ids.map(id=>'<div class="cardentry"><div style="flex:1"><b>'+esc(f[id].name)+'</b><small>'+Object.values(f[id].cards).reduce((a,b)=>a+b,0)+' kaarten · stand van '+esc(f[id].at||'?')+'</small></div><button class="btn light" onclick="removeFriend(\''+id+'\')">Verwijder</button></div>').join(''):'<p class="muted">Nog geen vrienden toegevoegd.</p>';
+ el.innerHTML=ids.length?ids.map(id=>'<div class="cardentry"><div style="flex:1"><b>'+esc(f[id].name)+'</b><small>'+Object.values(f[id].cards).reduce((a,b)=>a+b,0)+' kaarten · stand van '+esc(f[id].at||'?')+'</small></div><button class="btn light" onclick="toggleFriendView(\''+id+'\')">'+(friendOpen===id?'Sluit':'Bekijk')+'</button> <button class="btn light" onclick="removeFriend(\''+id+'\')">Verwijder</button></div>'+(friendOpen===id?'<div id="friendcards" class="muted">Laden…</div>':'')).join(''):'<p class="muted">Nog geen vrienden toegevoegd.</p>';
+ if(friendOpen)renderFriendCards(friendOpen).catch(e=>{const c=document.getElementById('friendcards');if(c)c.textContent='Laden mislukt: '+e.message});
 }
 // open a shared link: #vriend=...
 async function handleFriendHash(){const h=location.hash;if(!h.startsWith('#vriend='))return;history.replaceState(null,'',location.pathname);try{const msg=await addFriendFromCode(h);alert(msg)}catch(e){alert('Vriendcode niet gelezen: '+e.message)}}
