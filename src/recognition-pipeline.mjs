@@ -275,6 +275,8 @@ export async function recognizeCardPhoto({
     visualError,
     rankingMethod: fused.length ? "evidence-fusion" : "legacy-text",
     visualCanvas: detection.canvas,
+    // Full-resolution perspective-corrected card (also used for the footer number), for a zoomable view.
+    detailCanvas: detection.numberCanvas ?? detection.canvas,
     autoConfirmed: false
   };
 }

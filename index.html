@@ -121,7 +121,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-10';
+const SCANNER_BUILD='2026.11.30-11';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -546,7 +546,7 @@ async function applyScanIdentification(result,candidates){
  // Scanned card next to the catalog example, so the user compares both.
  let scanThumb='';try{const src=window.lastScanVisualCanvas;if(src){const t=document.createElement('canvas');t.width=340;t.height=Math.round(340*src.height/src.width);t.getContext('2d').drawImage(src,0,0,t.width,t.height);scanThumb=t.toDataURL('image/jpeg',.8)}}catch(e){}
  // Only the user's own scan: the catalog image is often a 1st Edition scan and confused testers.
- const fig=box.querySelector('figure');if(scanThumb){const html='<figure style="float:right;width:170px;margin:0 0 8px 10px"><img src="'+scanThumb+'" style="width:170px;object-fit:contain;border-radius:8px" alt="Jouw scan"><figcaption class="muted" style="font-size:11px">Jouw scan</figcaption></figure>';if(fig)fig.outerHTML=html;else box.querySelector('.panel')?.insertAdjacentHTML('afterbegin',html)}
+ const fig=box.querySelector('figure');if(scanThumb){const html='<figure style="float:right;width:170px;margin:0 0 8px 10px"><img src="'+scanThumb+'" onclick="zoomImage(window.lastScanBig||this.src)" style="width:170px;object-fit:contain;border-radius:8px;cursor:zoom-in" alt="Jouw scan (tik om te vergroten)"><figcaption class="muted" style="font-size:11px">Jouw scan · tik om te vergroten</figcaption></figure>';if(fig)fig.outerHTML=html;else box.querySelector('.panel')?.insertAdjacentHTML('afterbegin',html)}
  box.insertAdjacentHTML('afterbegin','<div class="notice" id="autoidentified"><b>Automatisch herkend: '+esc(c.cardIdentity?.name)+' · '+esc(c.set?.name)+' · '+esc(c.collectorNumber?.raw)+(id.number?.value?' ('+esc(id.number.value)+')':'')+'</b><br>Pokémon, set en kaartnummer zijn ingevuld. '+printingText+' Controleer en druk op <b>Bewaar kaart</b>.<div class="actions"><button class="btn light" onclick="show(\'scanner\')">Andere kaart kiezen</button></div></div>');
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -583,12 +583,14 @@ async function recognizePhotoFile(file){
   window.kanto151Catalog=window.kanto151Catalog||new KantoCatalog({baseUrl:'./catalog/'});
   const result=await recognizeCardPhoto({sourceCanvas:canvas,fullResolutionCanvas:full,language:document.getElementById('scanlang')?.value||'auto',catalog:window.kanto151Catalog});
   // Thumbnail of the whole photo, shown when no card outline was found.
-  result.photoThumb=result.status==='needs-better-photo'?thumbFrom(canvas):'';
+  result.photoThumb=result.status==='needs-better-photo'?thumbFrom(canvas):'';result.photoBig=result.status==='needs-better-photo'?thumbFrom(canvas,1200,.85):'';
   full.width=full.height=canvas.width=canvas.height=0;
   return result;
  }finally{bitmap.close?.()}
 }
-function thumbFrom(canvas){try{const t=document.createElement('canvas');t.width=200;t.height=Math.round(200*canvas.height/canvas.width);t.getContext('2d').drawImage(canvas,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}catch(e){return ''}}
+function thumbFrom(canvas,w=200,q=.75){try{const t=document.createElement('canvas');t.width=Math.min(w,canvas.width);t.height=Math.round(t.width*canvas.height/canvas.width);t.getContext('2d').drawImage(canvas,0,0,t.width,t.height);return t.toDataURL('image/jpeg',q)}catch(e){return ''}}
+// Full-screen view of a scan: tap a thumbnail, pinch to zoom, tap to close.
+function zoomImage(src){if(!src)return;const o=document.createElement('div');o.id='zoomview';o.setAttribute('role','dialog');o.setAttribute('aria-label','Scan vergroot');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:auto;touch-action:pinch-zoom';o.innerHTML='<img src="'+src+'" alt="Jouw scan, vergroot" style="max-width:100%;max-height:100%;object-fit:contain"><button aria-label="Sluiten" style="position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;font-size:22px;font-weight:700">×</button>';o.addEventListener('click',()=>o.remove());document.body.appendChild(o)}
 async function batchScan(files){
  if(!files.length)return;
  batchRows=[];document.getElementById('preview').innerHTML='';
@@ -598,9 +600,9 @@ async function batchScan(files){
   const row={name:file.name,thumb:'',status:'error',candidates:[],chosen:0,printingId:null,dex:null,include:false,error:''};
   try{
    const r=await recognizePhotoFile(file);
-   if(r.status==='needs-better-photo'){row.status='nodetect';row.error=r.reason;row.thumb=r.photoThumb||''}
+   if(r.status==='needs-better-photo'){row.status='nodetect';row.error=r.reason;row.thumb=r.photoThumb||'';row.big=r.photoBig||''}
    else{
-    row.thumb=r.visualCanvas?thumbFrom(r.visualCanvas):'';
+    row.thumb=r.visualCanvas?thumbFrom(r.visualCanvas):'';row.big=(r.detailCanvas||r.visualCanvas)?thumbFrom(r.detailCanvas||r.visualCanvas,1400,.88):'';
     const id=r.identification||{};
     row.status=id.status==='confirmed'?'confirmed':r.candidates.length?'uncertain':'none';
     row.candidates=r.candidates.filter(c=>c.language==='en'||c.language==='ja').slice(0,5).map(c=>c.record);
@@ -626,7 +628,7 @@ function renderBatch(){
   const prints=rec?'<select onchange="batchRows['+i+'].printingId=this.value">'+(rec.printings||[]).map(p=>'<option value="'+esc(p.printingId)+'"'+(p.printingId===row.printingId?' selected':'')+'>'+esc(printingLabel(rec,p))+'</option>').join('')+'</select>':'';
   const conds=rec?'<label style="font-size:13px">Conditie</label><select onchange="batchRows['+i+'].condition=this.value">'+CONDITIONS.map(x=>'<option'+(x===(row.condition||'Onbekend')?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'';
   const pNote=row.firstEdition===true?'1st Edition-stempel gezien':row.firstEdition===false?'geen 1st Edition-stempel gezien':'';
-  return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" alt="Jouw scan" style="width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+conds+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
+  return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" onclick="zoomImage(batchRows['+i+'].big||batchRows['+i+'].thumb)" alt="Jouw scan (tik om te vergroten)" style="cursor:zoom-in;width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+conds+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
  }).join('');
  const count=batchRows.filter(r=>r.status==='confirmed').length;
  document.getElementById('scanresult').innerHTML='<div class="panel"><b>Meerdere kaarten</b><p class="muted">'+count+' van '+batchRows.length+' automatisch herkend. Controleer per kaart de druk; onzekere kaarten staan uit tot je ze aanvinkt.</p>'+rows+'<div class="actions"><button class="btn green" onclick="commitBatch()">Voeg geselecteerde kaarten toe</button></div></div>';
@@ -682,7 +684,7 @@ async function scanPhoto(file){
    document.getElementById('scanresult').innerHTML='<div class="notice"><b>Maak een nieuwe foto</b><p>'+esc(result.reason)+'</p>Leg één kaart volledig in beeld, recht en scherp, zonder andere kaarten eromheen.</div>';
    return;
   }
-  window.lastScanVisualCanvas=result.visualCanvas;
+  window.lastScanVisualCanvas=result.visualCanvas;window.lastScanBig=(result.detailCanvas||result.visualCanvas)?thumbFrom(result.detailCanvas||result.visualCanvas,1400,.88):'';
   // Evidence fusion already combined name, number, set total and the offline
   // visual index. Re-sorting by visual score alone would let a reprint with
   // identical artwork outrank the card on the photo, so only the legacy

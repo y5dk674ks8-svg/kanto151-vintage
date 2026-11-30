@@ -265,3 +265,9 @@ test("trainer cards: name read below the TRAINER banner", async () => {
   const { TRAINER_NAME_PASSES } = await import("../src/ocr-adapter.mjs");
   assert.ok(TRAINER_NAME_PASSES.length >= 1);
 });
+
+test("scan thumbnails open a full-screen, full-resolution view", () => {
+  assert.match(script, /function zoomImage\(src\)/);
+  assert.match(script, /zoomImage\(batchRows\['\+i\+'\]\.big/);
+  assert.match(script, /window\.lastScanBig=/);
+});
