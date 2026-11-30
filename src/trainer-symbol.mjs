@@ -15,6 +15,9 @@ export const ABSENT_MAX = 0.008;
 export const PRESENT_MIN = 0.06;
 // Base-era sets whose trainers share artwork with Base Set.
 export const SYMBOL_SETS = new Set(["base1", "base2", "base3", "base4", "base5", "lc"]);
+// Gym symbols are printed lighter (often "unknown" in the presence check), so
+// they take part only once a template decisively identified a symbol.
+export const IDENTIFY_SETS = new Set([...SYMBOL_SETS, "gym1", "gym2"]);
 
 export function measureTrainerSymbol(img) {
   const { width: W, height: H, data } = img;
@@ -64,6 +67,118 @@ export function applyTrainerSymbol(fused, symbol, weight = 2) {
         others[0].score += weight; others[0].support.push("symbol"); others[0].evidence?.push("Setsymbool gezien; deze afbeelding bestaat buiten Base Set alleen in deze set"); changed = true;
       }
     }
+  }
+  return changed;
+}
+
+// ---- Which symbol: template match (catalog/trainer-symbols.json, built by
+// tools/build-symbol-templates.py with the SAME preprocessing as below).
+// Measured on real photos: Team Rocket 0.99, Base Set 2 0.99/0.98, Fossil
+// 1st Edition 0.97 (runner-up <= 0.43); a worn Fossil photo 0.40 (no
+// decision). A set counts only at >= 0.85 with a margin of >= 0.3.
+export const MATCH_MIN = 0.85;
+export const MATCH_MARGIN = 0.3;
+
+function boxResize(values, h, w, n) {
+  const out = new Float64Array(n * n);
+  for (let i = 0; i < n; i++) {
+    const y0 = Math.floor(i * h / n), y1 = Math.max(y0 + 1, Math.ceil((i + 1) * h / n));
+    for (let j = 0; j < n; j++) {
+      const x0 = Math.floor(j * w / n), x1 = Math.max(x0 + 1, Math.ceil((j + 1) * w / n));
+      let sum = 0, count = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { sum += values[y * w + x]; count++; }
+      out[i * n + j] = sum / count;
+    }
+  }
+  return out;
+}
+
+/** Normalised 24x24 symbol patch of a 744x1039 card, or null. */
+export function extractSymbol(img, region = [0.68, 0.87, 0.85, 0.94], n = 24) {
+  const { width: W, height: H, data } = img;
+  const rx0 = Math.floor(W * region[0]), rx1 = Math.floor(W * region[1]);
+  const ry0 = Math.floor(H * region[2]), ry1 = Math.floor(H * region[3]);
+  const w = rx1 - rx0, h = ry1 - ry0;
+  const v = new Float64Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = ((ry0 + y) * W + rx0 + x) * 4;
+    v[y * w + x] = Math.max(data[i], data[i + 1], data[i + 2]);
+  }
+  const sorted = Float64Array.from(v).sort();
+  const ref = sorted.length % 2 ? sorted[sorted.length >> 1] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+  const d = new Uint8Array(w * h);
+  for (let k = 0; k < v.length; k++) d[k] = v[k] < ref * 0.6 ? 1 : 0;
+  const dd = Uint8Array.from(d);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!d[y * w + x]) continue;
+    for (let s = 1; s <= 3; s++) {
+      if (y + s < h) dd[(y + s) * w + x] = 1; if (y - s >= 0) dd[(y - s) * w + x] = 1;
+      if (x + s < w) dd[y * w + x + s] = 1; if (x - s >= 0) dd[y * w + x - s] = 1;
+    }
+  }
+  const seen = new Uint8Array(w * h);
+  let best = null;
+  for (let start = 0; start < w * h; start++) {
+    if (!dd[start] || seen[start]) continue;
+    const queue = [start]; seen[start] = 1;
+    let y0 = h, y1 = 0, x0 = w, x1 = 0;
+    for (let q = 0; q < queue.length; q++) {
+      const p = queue[q], py = (p / w) | 0, px = p % w;
+      if (py < y0) y0 = py; if (py > y1) y1 = py; if (px < x0) x0 = px; if (px > x1) x1 = px;
+      for (const [ny, nx] of [[py + 1, px], [py - 1, px], [py, px + 1], [py, px - 1]]) {
+        if (ny < 0 || ny >= h || nx < 0 || nx >= w) continue;
+        const k = ny * w + nx;
+        if (dd[k] && !seen[k]) { seen[k] = 1; queue.push(k); }
+      }
+    }
+    y1++; x1++;
+    if (y1 >= h - 1 || y0 <= 1 || x1 - x0 > w * 0.8) continue;
+    let area = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) area += d[y * w + x];
+    if (area < 25) continue;
+    if (!best || area > best.area) best = { area, y0, y1, x0, x1 };
+  }
+  if (!best) return null;
+  const bw = best.x1 - best.x0, bh = best.y1 - best.y0;
+  const crop = new Float64Array(bw * bh);
+  for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+    crop[y * bw + x] = Math.min(1, Math.max(0, (ref - v[(best.y0 + y) * w + best.x0 + x]) / ref));
+  }
+  const t = boxResize(crop, bh, bw, n);
+  const mean = t.reduce((a, b) => a + b, 0) / t.length;
+  let norm = 0;
+  for (let k = 0; k < t.length; k++) { t[k] -= mean; norm += t[k] * t[k]; }
+  norm = Math.sqrt(norm);
+  if (!norm) return null;
+  for (let k = 0; k < t.length; k++) t[k] /= norm;
+  return t;
+}
+
+/** Best-matching set symbol, or null when not decisive. */
+export function identifySymbol(img, templates) {
+  if (!templates?.templates) return null;
+  const patch = extractSymbol(img, templates.region, templates.size);
+  if (!patch) return null;
+  const scores = Object.entries(templates.templates).map(([setId, t]) => {
+    let dot = 0, norm = 0;
+    for (let k = 0; k < patch.length; k++) { const v = t.values[k] / templates.scale; dot += patch[k] * v; norm += v * v; }
+    return { setId, score: dot / Math.sqrt(norm || 1) };
+  }).sort((a, b) => b.score - a.score);
+  const [top, second] = scores;
+  const decisive = top.score >= MATCH_MIN && top.score - (second?.score ?? 0) >= MATCH_MARGIN;
+  return { setId: decisive ? top.setId : null, score: Math.round(top.score * 100) / 100, runnerUp: second ? { setId: second.setId, score: Math.round(second.score * 100) / 100 } : null };
+}
+
+/** A decisively identified symbol supports that set and contradicts the others. */
+export function applySymbolIdentity(fused, identity, weight = 2) {
+  if (!identity?.setId) return false;
+  let changed = false;
+  for (const candidate of fused) {
+    const record = candidate.record;
+    if (record.cardIdentity?.category !== "Trainer" || !IDENTIFY_SETS.has(record.set?.setId) || String(record.recordId).startsWith("ja:")) continue;
+    if (record.set.setId === identity.setId) { candidate.score += weight; candidate.support.push("symbol"); candidate.evidence?.push("Setsymbool herkend"); }
+    else { candidate.score -= weight; candidate.contradict.push("symbol"); candidate.evidence?.push("Setsymbool hoort bij een andere set"); }
+    changed = true;
   }
   return changed;
 }

@@ -47,3 +47,30 @@ test("symbol present but two reprints share the artwork: no printing is singled 
   applyTrainerSymbol([a, b, c], { state: "present" });
   assert.ok(!b.support.includes("symbol") && !c.support.includes("symbol"));
 });
+
+test("committed symbol templates: a template matches itself decisively", async () => {
+  const fs = await import("node:fs");
+  const { identifySymbol } = await import("../src/trainer-symbol.mjs");
+  const templates = JSON.parse(fs.readFileSync(new URL("../catalog/trainer-symbols.json", import.meta.url)));
+  assert.deepEqual(Object.keys(templates.templates).sort(), ["base2", "base3", "base4", "base5", "gym1", "gym2", "lc"]);
+  // Paint the Team Rocket template as dark ink into an otherwise light card.
+  const W = 744, H = 1039, data = new Uint8ClampedArray(W * H * 4).fill(210);
+  const t = templates.templates.base5.values, n = templates.size, max = Math.max(...t);
+  const x0 = Math.floor(W * 0.75), y0 = Math.floor(H * 0.87), cell = 2;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const ink = Math.max(0, t[i * n + j]) / max;
+    for (let dy = 0; dy < cell; dy++) for (let dx = 0; dx < cell; dx++) {
+      const k = ((y0 + i * cell + dy) * W + x0 + j * cell + dx) * 4;
+      data[k] = data[k + 1] = data[k + 2] = 210 - ink * 190;
+    }
+  }
+  const identity = identifySymbol({ width: W, height: H, data }, templates);
+  assert.equal(identity.setId, "base5");
+});
+
+test("identified symbol supports its own set and contradicts the reprint", async () => {
+  const { applySymbolIdentity } = await import("../src/trainer-symbol.mjs");
+  const a = cand("base5", 5), b = cand("lc", 5);
+  applySymbolIdentity([a, b], { setId: "base5" });
+  assert.ok(a.support.includes("symbol") && b.contradict.includes("symbol"));
+});

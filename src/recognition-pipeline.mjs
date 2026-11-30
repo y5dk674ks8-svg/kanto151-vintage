@@ -2,7 +2,7 @@ import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.m
 import { fuseCandidates, decideIdentity, knownPrintedTotals, compareFused } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
-import { measureTrainerSymbol, applyTrainerSymbol } from "./trainer-symbol.mjs";
+import { measureTrainerSymbol, applyTrainerSymbol, identifySymbol, applySymbolIdentity } from "./trainer-symbol.mjs";
 
 const vocabularyCache = new WeakMap();
 function vocabularyFor(records) {
@@ -244,8 +244,14 @@ export async function recognizeCardPhoto({
   if (fused[0]?.record?.cardIdentity?.category === "Trainer" && typeof detection.canvas?.getContext === "function") {
     try {
       const context = detection.canvas.getContext("2d", { willReadFrequently: true });
-      trainerSymbol = measureTrainerSymbol(context.getImageData(0, 0, detection.canvas.width, detection.canvas.height));
-      if (applyTrainerSymbol(fused, trainerSymbol)) fused.sort(compareFused);
+      const pixels = context.getImageData(0, 0, detection.canvas.width, detection.canvas.height);
+      trainerSymbol = measureTrainerSymbol(pixels);
+      const templates = typeof catalog.loadTrainerSymbols === "function" ? await catalog.loadTrainerSymbols() : null;
+      trainerSymbol.identity = trainerSymbol.state === "present" ? identifySymbol(pixels, templates) : null;
+      const changed = trainerSymbol.identity?.setId
+        ? applySymbolIdentity(fused, trainerSymbol.identity)
+        : applyTrainerSymbol(fused, trainerSymbol);
+      if (changed) fused.sort(compareFused);
     } catch { trainerSymbol = null; }
   }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;

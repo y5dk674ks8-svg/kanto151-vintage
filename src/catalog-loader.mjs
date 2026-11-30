@@ -255,6 +255,21 @@ export class KantoCatalog {
     return this.setMetadata;
   }
 
+  /** Trainer set-symbol templates (catalog/trainer-symbols.json); optional. */
+  async loadTrainerSymbols() {
+    if (this.trainerSymbols !== undefined) return this.trainerSymbols;
+    const cached = await cacheGet("trainer-symbols").catch(() => null);
+    try {
+      const response = await this.fetchImpl(this.baseUrl + "trainer-symbols.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      this.trainerSymbols = await response.json();
+      await cachePut("trainer-symbols", this.trainerSymbols).catch(() => undefined);
+    } catch {
+      this.trainerSymbols = cached ?? null;
+    }
+    return this.trainerSymbols;
+  }
+
   async clearMemoryCache() {
     this.setMetadata = undefined;
     this.loadedSets.clear();
