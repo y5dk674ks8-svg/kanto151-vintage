@@ -1,5 +1,5 @@
 {
-  "build": "2026.11.30-06",
+  "build": "2026.11.30-07",
   "date": "2026-11-30",
-  "notes": "Conditievoorstel bij scannen: centrering en witte randen/hoeken."
+  "notes": "Conditievoorstel bij scannen; trainers worden nu ook op naam herkend."
 }

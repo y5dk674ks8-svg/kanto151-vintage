@@ -128,6 +128,12 @@ export const ENGLISH_NAME_PASSES = Object.freeze([
   { bounds: [0.03, 0.02, 0.68, 0.13], mode: "6", scale: 4, contrast: true }
 ]);
 
+/** Trainer name line, below the "TRAINER" banner (measured on Base Set, Fossil, Gym Heroes scans). */
+export const TRAINER_NAME_PASSES = Object.freeze([
+  { bounds: [0.07, 0.16, 0.72, 0.23], mode: "7", scale: 4, contrast: true },
+  { bounds: [0.05, 0.15, 0.74, 0.24], mode: "6", scale: 4 }
+]);
+
 /**
  * Footer collector-number passes, in order of measured usefulness. Reading
  * stops as soon as two passes agree on a fraction with a printed set total
@@ -349,7 +355,12 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     ? [{ bounds: [0.07, 0.055, 0.46, 0.115], mode: "7", scale: 4 }]
     : ENGLISH_NAME_PASSES;
   const namePasses = [];
-  for (const [index, attempt] of nameAttempts.entries()) {
+  // Trainer cards print "TRAINER" where a Pokémon name would be; their name
+  // sits on the line below. Once a pass reads TRAINER, read that line instead.
+  const attempts = [...nameAttempts];
+  let trainerLayout = false;
+  for (let index = 0; index < attempts.length; index++) {
+    const attempt = attempts[index];
     const nameCrop = cropRegion(cardCanvas, attempt.bounds, attempt.scale, { contrast: attempt.contrast });
     try {
       const params = { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0", tessedit_char_whitelist: "" };
@@ -359,6 +370,12 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
     } finally {
       nameCrop.width = 0;
       nameCrop.height = 0;
+    }
+    if (language !== "ja" && !trainerLayout && /TRA[I1L|]N|RAINE|AINER/i.test(namePasses[namePasses.length - 1]?.text ?? "")) {
+      trainerLayout = true;
+      attempts.splice(index + 1, attempts.length, ...TRAINER_NAME_PASSES);
+      namePasses.length = 0; // banner reads are not names
+      continue;
     }
     // Early stop: two passes already agree on a catalog name.
     if (nameIsSettled && namePasses.length >= 2 && nameIsSettled(namePasses)) break;

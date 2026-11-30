@@ -55,3 +55,13 @@ test("Japanese names resolve through canonical species names", () => {
   assert.equal(result.status, "single");
   assert.ok(result.dexIds.includes(50));
 });
+
+test("trainer names (no species) reach consensus on their card name", () => {
+  const vocabulary = buildNameVocabulary([
+    { cardIdentity: { name: "Pokédex" }, pokemonDexIds: [], pokemonNames: [] },
+    { cardIdentity: { name: "Bill" }, pokemonDexIds: [], pokemonNames: [] }
+  ]);
+  const result = resolveNameFromReads([{ text: "Pokédex" }, { text: "Pokedex" }], vocabulary);
+  assert.equal(result.status, "consensus");
+  assert.equal(result.name, "Pokédex");
+});

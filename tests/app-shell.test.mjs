@@ -260,3 +260,8 @@ test("scanner suggests a condition the user can change", () => {
   assert.match(script, /id="conditionhint"/);
   assert.match(script, /row\.condition=r\.condition\?\.suggestion/);
 });
+
+test("trainer cards: name read below the TRAINER banner", async () => {
+  const { TRAINER_NAME_PASSES } = await import("../src/ocr-adapter.mjs");
+  assert.ok(TRAINER_NAME_PASSES.length >= 1);
+});

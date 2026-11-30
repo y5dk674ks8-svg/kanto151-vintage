@@ -101,8 +101,9 @@ export function resolveNameFromReads(reads, vocabulary) {
   const [top, second] = ranked;
   // Same species reached through different strings ("Diglett" vs "Dlglett"
   // resolving to card name and species name) still counts as agreement.
-  const speciesKey = entry => entry.dexIds.slice().sort().join("+");
-  const speciesSupport = ranked.filter(item => speciesKey(item.entry) === speciesKey(top.entry) && speciesKey(top.entry))
+  // Trainer cards have no species: their card name is their identity.
+  const speciesKey = entry => entry.dexIds.length ? entry.dexIds.slice().sort().join("+") : "card:" + entry.key;
+  const speciesSupport = ranked.filter(item => speciesKey(item.entry) === speciesKey(top.entry))
     .reduce((sum, item) => sum + item.count, 0);
   const competing = ranked.filter(item => speciesKey(item.entry) !== speciesKey(top.entry))
     .reduce((max, item) => Math.max(max, item.count), 0);
