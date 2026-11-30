@@ -121,7 +121,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.30-14';
+const SCANNER_BUILD='2026.11.30-15';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -609,6 +609,7 @@ async function batchScan(files){
     const idx=row.candidates.findIndex(c=>c.recordId===id.candidateRecordId);row.chosen=idx>=0?idx:0;
     const pr=id.printing||{};row.printingId=pr.printingId||defaultPrintingId(row.candidates[row.chosen]);
     row.firstEdition=pr.firstEdition;
+    {const top=r.candidates?.[0];const oc=r.results?.[0]?.ocr||{};row.debug=[id.status,top?top.record.recordId:'-',top?'['+(top.support||[]).join('+')+(top.contradict?.length?' tegen:'+top.contradict.join('+'):'')+']':'','naam:'+(oc.nameResolution?.name||'-'),'nr:'+(id.number?.value||'-'),'symbool:'+(r.trainerSymbol?(r.trainerSymbol.identity?.setId||r.trainerSymbol.state)+(r.trainerSymbol.identity?' '+r.trainerSymbol.identity.score:''):'-')].join(' ')}
     row.dex=id.pokemon?.dexIds?.length===1?id.pokemon.dexIds[0]:null;
     row.include=row.status==='confirmed';
    }
@@ -617,6 +618,7 @@ async function batchScan(files){
  }
  status.textContent=files.length+' foto(\'s) verwerkt. Controleer de lijst en voeg de geselecteerde kaarten toe.';
 }
+async function copyBatchDetails(){const text='Kanto 151 build '+SCANNER_BUILD+'\n'+batchRows.map(r=>r.name+': '+(r.debug||r.status+' '+(r.error||''))).join('\n');try{await navigator.clipboard.writeText(text);alert('Details gekopieerd ('+batchRows.length+' foto\'s). Plak ze in de chat.')}catch(e){prompt('Kopieer deze tekst:',text)}}
 function batchRecord(row){return row.candidates[row.chosen]||null}
 // Regular printing first: not 1st Edition, not reverse, no special/misprint tag.
 function defaultPrintingId(rec){const ps=rec?.printings||[];const isFirst=p=>p.variant?.edition==='1st Edition';const pick=ps.find(p=>!isFirst(p)&&p.variant?.finish!=='reverse'&&!p.variant?.other)||ps.find(p=>!isFirst(p))||ps[0];return pick?.printingId||null}
@@ -631,7 +633,7 @@ function renderBatch(){
   return '<div class="cardentry" style="align-items:flex-start">'+(row.thumb?'<img src="'+row.thumb+'" onclick="zoomImage(batchRows['+i+'].big||batchRows['+i+'].thumb)" alt="Jouw scan (tik om te vergroten)" style="cursor:zoom-in;width:96px;height:auto;border-radius:6px">':'')+'<div style="flex:1;min-width:0"><small>'+esc(row.name)+' · '+(badge[row.status]||'')+'</small>'+(rec?'<b>'+esc(rec.cardIdentity?.name)+'</b><small>'+esc(rec.set?.name)+' · '+esc(rec.collectorNumber?.raw||'')+(pNote?' · '+pNote:'')+'</small>':'<small>'+esc(row.error||'')+'</small>')+cands+prints+conds+(rec&&!row.added?'<label><input type="checkbox" '+(row.include?'checked':'')+' onchange="batchRows['+i+'].include=this.checked"> Toevoegen</label>':row.added?'<small><b>Toegevoegd</b></small>':'')+'</div></div>';
  }).join('');
  const count=batchRows.filter(r=>r.status==='confirmed').length;
- document.getElementById('scanresult').innerHTML='<div class="panel"><b>Meerdere kaarten</b><p class="muted">'+count+' van '+batchRows.length+' automatisch herkend. Controleer per kaart de druk; onzekere kaarten staan uit tot je ze aanvinkt.</p>'+rows+'<div class="actions"><button class="btn green" onclick="commitBatch()">Voeg geselecteerde kaarten toe</button></div></div>';
+ document.getElementById('scanresult').innerHTML='<div class="panel"><b>Meerdere kaarten</b> <small class="muted">build '+SCANNER_BUILD+'</small><div class="actions"><button class="btn light" onclick="copyBatchDetails()">Kopieer details</button></div><p class="muted">'+count+' van '+batchRows.length+' automatisch herkend. Controleer per kaart de druk; onzekere kaarten staan uit tot je ze aanvinkt.</p>'+rows+'<div class="actions"><button class="btn green" onclick="commitBatch()">Voeg geselecteerde kaarten toe</button></div></div>';
 }
 function commitBatch(){
  let added=0;
