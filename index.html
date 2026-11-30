@@ -119,7 +119,7 @@ main>section>.muted,main>section>p.muted,main>section>div.muted{color:#ffe3e7}
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.11.29-31';
+const SCANNER_BUILD='2026.11.30-03';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -192,7 +192,8 @@ function printingPrice(record,p){
  const cm=p?.sourceDetailedVariants?.pricing?.cardmarket;if(!cm)return null;
  const v=cm.avg30??cm.avg7??cm.avg??cm.trend;if(!Number.isFinite(v)||v<=0)return null;
  const shared=(record.printings||[]).some(o=>o!==p&&o.sourceDetailedVariants?.pricing?.cardmarket?.idProduct&&o.sourceDetailedVariants.pricing.cardmarket.idProduct===cm.idProduct&&o.variant?.edition!==p.variant?.edition);
- return {eur:v,shared,updated:cm.updated};
+ const ok=x=>Number.isFinite(x)&&x>0?x:null;
+ return {eur:v,trend:ok(cm.trend),low:ok(cm.low),shared,updated:cm.updated};
 }
 function ownedEntries(record){return state.cards.filter(c=>(c.lang||'en')==='en'&&c.setId===record.set?.setId&&String(Number(c.cardNo))===String(Number(record.collectorNumber?.raw)))}
 function priceOfOwned(record,c){const p=(record.printings||[]).find(x=>x.printingId===c.printingId)||(record.printings||[]).find(x=>x.variant?.edition!=='1st Edition')||record.printings?.[0];return printingPrice(record,p)}
@@ -203,16 +204,26 @@ async function copySetMissing(){
  const text=set+' — nog te zoeken ('+list.length+')\n'+list.map(r=>'#'+r.collectorNumber?.raw+' '+r.cardIdentity?.name+(r.cardIdentity?.category==='Trainer'?' (trainer)':'')).join('\n');
  try{await navigator.clipboard.writeText(text);st.innerHTML='<b>'+list.length+' kaarten gekopieerd.</b> Tip: plak in Notities, selecteer alles en tik op de checklist-knop voor afvinkbolletjes.'}catch(e){st.textContent='Kopiëren mislukt: '+e.message}
 }
+// Value indication per owned card in the plain list (same source as the
+// set overview: Cardmarket 30-day average for the chosen printing).
+function fillInventoryPrices(byKey){
+ for(const el of document.querySelectorAll('#inventorylist .cardvalue')){
+  const c=state.cards.find(x=>x.uid===el.dataset.uid);if(!c)continue;
+  const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);
+  el.innerHTML=pr?'Gem. 30 dgn: <b>'+euro(pr.eur)+'</b>'+(pr.trend?' · trend '+euro(pr.trend):'')+(pr.low?' · laagste '+euro(pr.low):'')+(pr.shared?' *':''):'Geen prijsdata';
+ }
+}
 async function renderSetView(){
  const sel=document.getElementById('setview'),box=document.getElementById('setviewbox'),valueEl=document.getElementById('collectionvalue');
  let records;try{records=await loadSetViewRecords()}catch(e){valueEl.textContent='Catalogus niet beschikbaar: '+e.message;return}
  if(sel.options.length<=1){const names=new Map(records.map(r=>[r.set.setId,r.set.name]));for(const id of SETVIEW_SETS)if(names.has(id))sel.insertAdjacentHTML('beforeend','<option value="'+id+'">'+esc(names.get(id))+'</option>')}
  // Collection value over all owned English cards
  let total=0,priced=0,unpriced=0;const byKey=new Map(records.map(r=>[r.set.setId+'|'+Number(r.collectorNumber?.raw),r]));
- for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;priced++}else unpriced++}
- valueEl.innerHTML='Waarde-indicatie verzameling: <b>'+euro(total)+'</b> ('+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'). Cardmarket 30-dagen gemiddelde, alle condities; peildatum catalogus.';
+ let tTrend=0,tLow=0;
+ for(const c of state.cards){const r=byKey.get(c.setId+'|'+Number(c.cardNo));const pr=r&&priceOfOwned(r,c);if(pr){total+=pr.eur;tTrend+=pr.trend??pr.eur;tLow+=pr.low??pr.eur;priced++}else unpriced++}
+ valueEl.innerHTML='Waarde-indicatie verzameling: gem. 30 dgn <b>'+euro(total)+'</b> · trend <b>'+euro(tTrend)+'</b> · laagste <b>'+euro(tLow)+'</b><br>'+priced+' kaart(en) met prijs'+(unpriced?', '+unpriced+' zonder':'')+'. Cardmarket, alle condities; ontbreekt trend of laagste prijs bij een kaart, dan telt het gemiddelde mee.';
  const setId=sel.value;
- if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';filterInventoryList();return}
+ if(!setId){box.style.display='none';document.getElementById('inventorylist').style.display='';fillInventoryPrices(byKey);filterInventoryList();return}
  document.getElementById('inventorylist').style.display='none';box.style.display='';
  const filter=document.getElementById('setfilter').value;
  const list=records.filter(r=>r.set.setId===setId).sort((a,b)=>Number(a.collectorNumber?.raw)-Number(b.collectorNumber?.raw));
@@ -235,7 +246,7 @@ function filterInventoryList(){
  const rows=[...document.querySelectorAll('#inventorylist .cardentry')];const cards=state.cards.slice().reverse();
  rows.forEach((row,i)=>{const c=cards[i];if(!c)return;const text=(c.cardName||c.name||'').toLowerCase()+' '+(c.setName||'').toLowerCase();const dupe=counts.get(key(c))>1;row.style.display=(!q||text.includes(q))&&(f!=='dupes'||dupe)&&f!=='missing'?'':'none'});
 }
-function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>${c.dex?'#'+String(c.dex).padStart(3,'0')+' '+(NAMES[c.dex-1]||c.name):'Trainer · '+esc(c.name||'')}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
+function renderInventory(){if(document.getElementById('setview'))renderSetView().catch(()=>{});let el=document.getElementById('inventorylist');if(!state.cards.length){el.textContent='Nog geen kaarten geregistreerd.';return}el.innerHTML=state.cards.slice().reverse().map((c,ri)=>`<div class="cardentry">${c.image?`<img src="${c.image}/low.webp" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>${c.dex?'#'+String(c.dex).padStart(3,'0')+' '+(NAMES[c.dex-1]||c.name):'Trainer · '+esc(c.name||'')}</b><small>${esc(c.cardName||'Kaart')} · ${esc(c.setName||'Set onbekend')} · ${esc(c.lang==='ja'?'Japans':'Engels')} · ${esc(c.cardNo||'')}</small><small><b>Druk: ${esc(c.variant||'niet opgegeven')}</b>${c.image?' · afbeelding is een catalogusvoorbeeld':''}</small><small class="cardvalue" data-uid="${esc(c.uid)}"></small></div><button class="btn warn" onclick="removeCard('${c.uid}')">Verwijder</button></div>`).join('')}
 // ---- Home progress per set (Pokémon + Trainers; Energy not in catalog).
 const HOME_SETS=[['dex','Pokédex 151'],['base1','Base Set'],['base2','Jungle'],['base3','Fossil'],['base5','Team Rocket'],['gym1','Gym Heroes'],['gym2','Gym Challenge'],['base4','Base Set 2'],['lc','Legendary Coll.'],['neo1','Neo Genesis'],['neo2','Neo Discovery'],['neo3','Neo Revelation'],['neo4','Neo Destiny']];
 let homeSet=(()=>{try{return localStorage.getItem('kanto151_homeset')||'dex'}catch(e){return 'dex'}})();
