@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-30T04:18:10.422Z",
+  "retrievedAt": "2026-11-30T04:21:44.111Z",
   "source": "TCGdex REST API v2",
   "scope": {
     "languages": [
@@ -21,7 +21,7 @@
       "sourceCardsInDateScopeSets": 1426,
       "kantoCardRecords": 882,
       "kantoRecordsMissingImage": 7,
-      "nonKantoPokemonRecordsInDateScopeSets": 283,
+      "nonKantoPokemonRecordsInDateScopeSets": 278,
       "selectedSets": [
         {
           "setId": "miscp",
@@ -813,7 +813,99 @@
     151
   ],
   "missingKantoDexIds": [],
-  "sourceFetchWarnings": [],
+  "sourceFetchWarnings": [
+    {
+      "language": "en",
+      "type": "set-detail-cache-fallback",
+      "setId": "sv10",
+      "setName": "Destined Rivals",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/sets/sv10"
+    },
+    {
+      "language": "en",
+      "type": "set-detail-cache-fallback",
+      "setId": "A3a",
+      "setName": "Extradimensional Crisis",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/sets/A3a"
+    },
+    {
+      "language": "en",
+      "type": "set-detail-cache-fallback",
+      "setId": "A3b",
+      "setName": "Eevee Grove",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/sets/A3b"
+    },
+    {
+      "language": "en",
+      "type": "set-detail-cache-fallback",
+      "setId": "sv10.5w",
+      "setName": "White Flare",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/sets/sv10.5w"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-31",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-31"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-30",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-30"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-33",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-33"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-32",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-32"
+    },
+    {
+      "language": "en",
+      "type": "card-fetch-failed",
+      "setId": "basep",
+      "cardId": "basep-34",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/en/cards/basep-34"
+    },
+    {
+      "language": "ja",
+      "type": "set-detail-cache-fallback",
+      "setId": "PCG8",
+      "setName": "きせきの結晶",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/sets/PCG8"
+    },
+    {
+      "language": "ja",
+      "type": "set-detail-cache-fallback",
+      "setId": "PCG9",
+      "setName": "さいはての攻防",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/sets/PCG9"
+    },
+    {
+      "language": "ja",
+      "type": "set-detail-cache-fallback",
+      "setId": "PCG10",
+      "setName": "ワールドチャンピオンズパック",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/sets/PCG10"
+    },
+    {
+      "language": "ja",
+      "type": "set-detail-cache-fallback",
+      "setId": "L1a",
+      "setName": "ハートゴールドコレクション",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/sets/L1a"
+    }
+  ],
   "gapCount": 1197,
   "gapTypes": {
     "missing-image": 919,
@@ -1122,7 +1214,7 @@
       "status": "secondary-seed-unverified"
     }
   ],
-  "sourceFetchWarningCount": 0,
+  "sourceFetchWarningCount": 13,
   "validation": {
     "recordCount": 1794,
     "duplicateSourceVariantEntriesRemoved": 38,
