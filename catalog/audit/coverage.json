@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-12-01T12:00:18.598Z",
+  "retrievedAt": "2026-12-01T12:06:06.028Z",
   "source": "TCGdex REST API v2",
   "scope": {
     "languages": [
@@ -813,7 +813,43 @@
     151
   ],
   "missingKantoDexIds": [],
-  "sourceFetchWarnings": [],
+  "sourceFetchWarnings": [
+    {
+      "language": "ja",
+      "type": "card-fetch-failed",
+      "setId": "PMCG6",
+      "cardId": "PMCG6-081",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/cards/PMCG6-081"
+    },
+    {
+      "language": "ja",
+      "type": "card-fetch-failed",
+      "setId": "PMCG6",
+      "cardId": "PMCG6-083",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/cards/PMCG6-083"
+    },
+    {
+      "language": "ja",
+      "type": "card-fetch-failed",
+      "setId": "PMCG6",
+      "cardId": "PMCG6-082",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/cards/PMCG6-082"
+    },
+    {
+      "language": "ja",
+      "type": "card-fetch-failed",
+      "setId": "PMCG6",
+      "cardId": "PMCG6-084",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/cards/PMCG6-084"
+    },
+    {
+      "language": "ja",
+      "type": "card-fetch-failed",
+      "setId": "PMCG6",
+      "cardId": "PMCG6-085",
+      "detail": "Error: HTTP 503 for https://api.tcgdex.net/v2/ja/cards/PMCG6-085"
+    }
+  ],
   "gapCount": 1197,
   "gapTypes": {
     "missing-image": 919,
@@ -1122,7 +1158,7 @@
       "status": "secondary-seed-unverified"
     }
   ],
-  "sourceFetchWarningCount": 0,
+  "sourceFetchWarningCount": 5,
   "validation": {
     "recordCount": 1794,
     "duplicateSourceVariantEntriesRemoved": 38,
