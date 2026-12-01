@@ -209,3 +209,81 @@ export function applySymbolIdentity(fused, identity, weight = 2) {
   }
   return changed;
 }
+
+// ---- Pokémon cards: set symbol right of the length/weight strip.
+// Reprints share artwork and background, so a small grayscale patch of that
+// area differs exactly by the symbol. Compared with per-record reference
+// patches (catalog/visual/symbol-patches-en.json, tools/build-symbol-patches.py)
+// for groups without a Base Set card. Real photos: 6/6 correct, margin
+// 0.10-0.24; decision only at score >= 0.8 with margin >= 0.08.
+export const PATCH_MIN = 0.8;
+export const PATCH_MARGIN = 0.08;
+
+export function symbolPatch(img, region, pw, ph, dx = 0, dy = 0) {
+  const { width: W, height: H, data } = img;
+  const x0 = Math.floor(W * (region[0] + dx)), x1 = Math.floor(W * (region[1] + dx));
+  const y0 = Math.floor(H * (region[2] + dy)), y1 = Math.floor(H * (region[3] + dy));
+  const w = x1 - x0, h = y1 - y0;
+  if (x0 < 0 || y0 < 0 || x1 > W || y1 > H || w < pw || h < ph) return null;
+  const g = new Float64Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = ((y0 + y) * W + x0 + x) * 4;
+    g[y * w + x] = (data[i] * 299 + data[i + 1] * 587 + data[i + 2] * 114) / 1000;
+  }
+  const out = new Float64Array(pw * ph);
+  for (let i = 0; i < ph; i++) {
+    const ya = Math.floor(i * h / ph), yb = Math.max(ya + 1, Math.ceil((i + 1) * h / ph));
+    for (let j = 0; j < pw; j++) {
+      const xa = Math.floor(j * w / pw), xb = Math.max(xa + 1, Math.ceil((j + 1) * w / pw));
+      let s = 0, n = 0;
+      for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) { s += g[y * w + x]; n++; }
+      out[i * pw + j] = s / n;
+    }
+  }
+  const mean = out.reduce((a, b) => a + b, 0) / out.length;
+  let norm = 0;
+  for (let k = 0; k < out.length; k++) { out[k] -= mean; norm += out[k] * out[k]; }
+  norm = Math.sqrt(norm);
+  if (!norm) return null;
+  for (let k = 0; k < out.length; k++) out[k] /= norm;
+  return out;
+}
+
+/** Best NCC of the scan against one reference patch, over small shifts. */
+function patchScore(img, data, ref) {
+  let best = -1;
+  const step = 0.006;
+  for (let sx = -2; sx <= 2; sx++) for (let sy = -2; sy <= 2; sy++) {
+    const p = symbolPatch(img, data.region, data.width, data.height, sx * step, sy * step);
+    if (!p) continue;
+    let dot = 0, rn = 0;
+    for (let k = 0; k < p.length; k++) { const v = ref[k] / data.scale; dot += p[k] * v; rn += v * v; }
+    best = Math.max(best, dot / Math.sqrt(rn || 1));
+  }
+  return best;
+}
+
+/**
+ * Among Pokémon candidates that share the top candidate's artwork, pick the
+ * printing whose symbol area matches the scan; supports it and contradicts
+ * the others. Returns the scores, or null when not applicable.
+ */
+export function applyPokemonSymbol(fused, img, data, weight = 2) {
+  const top = fused[0];
+  if (!data?.patches || !top || top.record.cardIdentity?.category === "Trainer" || !top.artGroup) return null;
+  const group = fused.filter(c => c.artGroup === top.artGroup && data.patches[c.record.recordId]);
+  const sets = new Set(group.map(c => c.record.set?.setId));
+  if (group.length < 2 || sets.size < 2) return null;
+  const scores = group.map(c => ({ c, s: patchScore(img, data, data.patches[c.record.recordId]) })).sort((a, b) => b.s - a.s);
+  const [first, second] = scores;
+  const result = { scores: scores.map(x => ({ recordId: x.c.record.recordId, score: Math.round(x.s * 100) / 100 })), decided: null };
+  if (first.s >= PATCH_MIN && first.s - second.s >= PATCH_MARGIN) {
+    const winSet = first.c.record.set.setId;
+    for (const { c } of scores) {
+      if (c.record.set.setId === winSet) { c.score += weight; c.support.push("symbol"); c.evidence?.push("Setsymbool past bij deze set"); }
+      else { c.score -= weight; c.contradict.push("symbol"); c.evidence?.push("Setsymbool past bij een andere set"); }
+    }
+    result.decided = first.c.record.recordId;
+  }
+  return result;
+}

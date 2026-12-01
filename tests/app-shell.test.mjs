@@ -271,3 +271,32 @@ test("scan thumbnails open a full-screen, full-resolution view", () => {
   assert.match(script, /zoomImage\(batchRows\['\+i\+'\]\.big/);
   assert.match(script, /window\.lastScanBig=/);
 });
+
+test("redesign: LCD home with value, per-set list, tiles, ball Pokédex with friend filter, batch tabs, sort", () => {
+  assert.match(html, /id="homevalue"/);
+  assert.match(html, /class="hometiles"/);
+  assert.match(script, /async function renderHomeProgress\(\)/);
+  assert.match(html, /data-f="friends"/);
+  assert.match(script, /function signalChips\(sig\)/);
+  assert.match(script, /function setBatchTab\(t\)/);
+  assert.match(html, /id="invsort"/);
+  assert.match(html, /<span>Vrienden<\/span>/);
+});
+
+test("own scan photo is stored per card and opens from Mijn kaarten and the Pokédex", () => {
+  assert.match(script, /async function savePhoto\(uid,dataUrl\)/);
+  assert.match(script, /async function showCardPhotos\(uids\)/);
+  assert.match(script, /savePhoto\(state\.cards\[state\.cards\.length-1\]\.uid,row\.big\|\|row\.thumb\)/);
+  assert.match(script, /window\.pendingScanPhoto=\{cardId,big:window\.lastScanBig\|\|null\}/);
+  assert.match(script, /showDexPhotos\(/);
+});
+
+test("card detail with edit, backup with photos, learned name aliases, live camera, welcome", () => {
+  assert.match(script, /async function openCardDetail\(uid\)/);
+  assert.match(script, /function editCardRecord\(uid,recordId\)/);
+  assert.match(script, /async function exportData\(withPhotos=false\)/);
+  assert.match(script, /function learnAlias\(info,cardName\)/);
+  assert.match(script, /async function openLiveCamera\(\)/);
+  assert.match(html, /Welkom bij Kanto 151/);
+  assert.match(html, /niet verbonden aan Nintendo/);
+});

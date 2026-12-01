@@ -26,12 +26,12 @@ def box_resize(a, n):
             out[i, j] = a[y0:y1, x0:x1].mean()
     return out
 
-def extract(v):
+def extract(v, dark=0.6):
     """v: 2-D array of max(R,G,B) in 0..255 for a 744x1039 card."""
     H, W = v.shape
     r = v[int(H * REGION[2]):int(H * REGION[3]), int(W * REGION[0]):int(W * REGION[1])].astype(float)
     ref = np.median(r)
-    d = r < ref * 0.6
+    d = r < ref * dark
     dd = d.copy()
     for s in range(1, 4):
         dd[s:, :] |= d[:-s, :]; dd[:-s, :] |= d[s:, :]; dd[:, s:] |= d[:, :-s]; dd[:, :-s] |= d[:, s:]

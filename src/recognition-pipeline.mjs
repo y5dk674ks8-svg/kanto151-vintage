@@ -2,12 +2,17 @@ import { recognizeCardText, interpretCollectorNumberRead } from "./ocr-adapter.m
 import { fuseCandidates, decideIdentity, knownPrintedTotals, compareFused } from "./evidence-fusion.mjs";
 import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
 import { suggestPrinting } from "./printing-detector.mjs";
-import { measureTrainerSymbol, applyTrainerSymbol, identifySymbol, applySymbolIdentity } from "./trainer-symbol.mjs";
+import { measureTrainerSymbol, applyTrainerSymbol, identifySymbol, applySymbolIdentity, applyPokemonSymbol } from "./trainer-symbol.mjs";
 
 const vocabularyCache = new WeakMap();
+// Learned name aliases (e.g. Dutch names), set by the app: [{alias, name}].
 function vocabularyFor(records) {
-  if (!vocabularyCache.has(records)) vocabularyCache.set(records, buildNameVocabulary(records));
-  return vocabularyCache.get(records);
+  const aliases = Array.isArray(globalThis.kanto151NameAliases) ? globalThis.kanto151NameAliases : [];
+  const cached = vocabularyCache.get(records);
+  if (cached && cached.aliasCount === aliases.length) return cached.vocabulary;
+  const vocabulary = buildNameVocabulary(records, aliases);
+  vocabularyCache.set(records, { vocabulary, aliasCount: aliases.length });
+  return vocabulary;
 }
 
 const MAX_VINTAGE_SET_TOTAL = 250;
@@ -256,6 +261,18 @@ export async function recognizeCardPhoto({
       if (changed) fused.sort(compareFused);
     } catch { trainerSymbol = null; }
   }
+  // Pokémon reprints (same artwork): compare the symbol area per printing.
+  let pokemonSymbol = null;
+  if (fused[0] && fused[0].record?.cardIdentity?.category !== "Trainer" && typeof detection.canvas?.getContext === "function" && typeof catalog.loadSymbolPatches === "function") {
+    try {
+      const patches = await catalog.loadSymbolPatches();
+      if (patches) {
+        const context = detection.canvas.getContext("2d", { willReadFrequently: true });
+        pokemonSymbol = applyPokemonSymbol(fused, context.getImageData(0, 0, detection.canvas.width, detection.canvas.height), patches);
+        if (pokemonSymbol?.decided) fused.sort(compareFused);
+      }
+    } catch { pokemonSymbol = null; }
+  }
   const parsedNumber = results.find(result => result.parsedNumber)?.parsedNumber ?? null;
   const footerEvidence = footerEvidenceFrom(sharedNumber?.passes ?? [], knownTotals);
   const identification = fused.length || recordsByLanguage.size
@@ -295,6 +312,7 @@ export async function recognizeCardPhoto({
     legacyCandidates: legacyCandidates.slice(0, 60),
     identification,
     trainerSymbol,
+    pokemonSymbol,
     visual: visual ? {
       top: visual.top ? { recordId: visual.top.recordId, score: visual.top.score, z: visual.top.z, artGroup: visual.top.artGroup } : null,
       artMargin: visual.artMargin,

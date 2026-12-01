@@ -92,3 +92,11 @@ test("'unknown' with a symbol-like shape stays undecided", () => {
   const a = cand("base1", 5), b = cand("base4", 5);
   assert.equal(applyTrainerSymbol([a, b], { state: "unknown", darkFraction: 0.05, identity: { setId: null, score: 0.8 } }), false);
 });
+
+test("Pokémon symbol patches: committed data covers reprint groups without Base Set", async () => {
+  const fs = await import("node:fs");
+  const data = JSON.parse(fs.readFileSync(new URL("../catalog/visual/symbol-patches-en.json", import.meta.url)));
+  assert.ok(Object.keys(data.patches).length > 100);
+  assert.ok(data.patches["en:base2-40"] && data.patches["en:base4-53"] && data.patches["en:lc-55"]);
+  assert.ok(!Object.keys(data.patches).some(id => id.startsWith("en:base1-")));
+});
