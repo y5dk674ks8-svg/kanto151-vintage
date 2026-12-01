@@ -255,6 +255,17 @@ export class KantoCatalog {
     return this.setMetadata;
   }
 
+  /** Pokémon symbol-area patches for reprinted artwork; optional. */
+  async loadSymbolPatches() {
+    if (this.symbolPatches !== undefined) return this.symbolPatches;
+    try {
+      const response = await this.fetchImpl(this.baseUrl + "visual/symbol-patches-en.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      this.symbolPatches = await response.json();
+    } catch { this.symbolPatches = null; }
+    return this.symbolPatches;
+  }
+
   /** Trainer set-symbol templates (catalog/trainer-symbols.json); optional. */
   async loadTrainerSymbols() {
     if (this.trainerSymbols !== undefined) return this.trainerSymbols;

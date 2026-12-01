@@ -151,7 +151,7 @@ header{grid-template-columns:auto auto 1fr}header h1{font-size:19px;letter-spaci
 #livecam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lcguide{position:absolute;left:50%;top:46%;width:min(72vw,52vh);aspect-ratio:63/88;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.85);border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 .lcguide.found{border:3px solid var(--lcd-ink)}
-.lctop{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
+.lctop{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:10px}.lctorch{display:flex;align-items:center;justify-content:center;color:var(--ink)}.lctorch.on{background:var(--yellow)}.lctorch[hidden]{display:none}
 .lcbtn{width:44px;height:44px;border-radius:22px;border:0;background:#fff;font-size:22px;font-weight:700}
 .lcbottom{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px}
 .lcstatus{background:var(--lcd);color:var(--lcd-ink);font:19px VT323,monospace;padding:6px 12px;border-radius:10px;border:2px solid #0f1813;text-align:center}
@@ -220,7 +220,7 @@ header{grid-template-columns:auto auto 1fr}header h1{font-size:19px;letter-spaci
 <script>
 // Single source of truth for the visible build number; version.json on the
 // server carries the newest one. A test keeps both in sync.
-const SCANNER_BUILD='2026.12.01-03';
+const SCANNER_BUILD='2026.12.01-04';
 // The preview label only shows on the test deployments, not in production.
 if(!/scanner-rebuild|test\.-offline|127\.0\.0\.1|localhost/.test(location.href)){const b=document.querySelector('.preview-badge');if(b)b.remove()}
 document.getElementById('buildid').textContent=SCANNER_BUILD;
@@ -836,17 +836,19 @@ let live=null;
 async function openLiveCamera(){
  if(!navigator.mediaDevices?.getUserMedia){alert('Live camera wordt door deze browser niet ondersteund. Gebruik "Maak foto".');return}
  const o=document.createElement('div');o.id='livecam';o.setAttribute('role','dialog');o.setAttribute('aria-label','Live camera');
- o.innerHTML='<video playsinline muted autoplay></video><div class="lcguide" aria-hidden="true"></div><div class="lctop"><button class="lcbtn" aria-label="Sluiten" onclick="closeLiveCamera()">×</button></div><div class="lcbottom"><div class="lcstatus" id="lcstatus" role="status">Camera starten…</div><button class="lcshutter" aria-label="Nu vastleggen" onclick="captureLive()"></button></div>';
+ o.innerHTML='<video playsinline muted autoplay></video><div class="lcguide" aria-hidden="true"></div><div class="lctop"><button class="lcbtn lctorch" id="lctorch" hidden aria-pressed="false" aria-label="Lamp aan of uit" onclick="toggleTorch()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button><button class="lcbtn" aria-label="Sluiten" onclick="closeLiveCamera()">×</button></div><div class="lcbottom"><div class="lcstatus" id="lcstatus" role="status">Camera starten…</div><button class="lcshutter" aria-label="Nu vastleggen" onclick="captureLive()"></button></div>';
  document.body.appendChild(o);
  try{
   const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false});
   const v=o.querySelector('video');v.srcObject=stream;await v.play().catch(()=>{});
   live={stream,video:v,timer:null,hist:[],busy:false};
+  try{const track=stream.getVideoTracks()[0];const caps=track.getCapabilities?track.getCapabilities():{};if(caps.torch){live.track=track;document.getElementById('lctorch').hidden=false}}catch(e){}
   document.getElementById('lcstatus').textContent='Houd de kaart binnen het kader, recht van boven.';
   await window.KantoCardVision.loadOpenCV();
   live.timer=setInterval(liveTick,600);
  }catch(e){document.getElementById('lcstatus').textContent='Camera niet beschikbaar: '+(e.name==='NotAllowedError'?'geen toestemming. Sta de camera toe in je instellingen.':e.message)}
 }
+async function toggleTorch(){if(!live?.track)return;live.torch=!live.torch;try{await live.track.applyConstraints({advanced:[{torch:live.torch}]});const b=document.getElementById('lctorch');b.setAttribute('aria-pressed',String(live.torch));b.classList.toggle('on',live.torch)}catch(e){live.torch=false;document.getElementById('lcstatus').textContent='Lamp kon niet aan: '+e.message}}
 function closeLiveCamera(){if(live){clearInterval(live.timer);live.stream.getTracks().forEach(t=>t.stop())}live=null;document.getElementById('livecam')?.remove()}
 async function liveTick(){
  if(!live||live.busy||!live.video.videoWidth)return;live.busy=true;
