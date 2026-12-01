@@ -1,5 +1,5 @@
 {
-  "build": "2026.12.01-01",
+  "build": "2026.12.01-02",
   "date": "2026-12-01",
-  "notes": "Nieuw ontwerp: Pokédex-scherm met waarde, per-set voortgang, vrienden-matches, Pokédex met filter Vriend heeft, overzichtelijk scannen van meerdere kaarten met uitleg, sorteren in Mijn kaarten."
+  "notes": "Nieuw ontwerp; tik in Mijn kaarten of de Pokédex op een kaart om je eigen foto te zien."
 }

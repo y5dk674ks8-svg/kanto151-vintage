@@ -282,3 +282,11 @@ test("redesign: LCD home with value, per-set list, tiles, ball Pokédex with fri
   assert.match(html, /id="invsort"/);
   assert.match(html, /<span>Vrienden<\/span>/);
 });
+
+test("own scan photo is stored per card and opens from Mijn kaarten and the Pokédex", () => {
+  assert.match(script, /async function savePhoto\(uid,dataUrl\)/);
+  assert.match(script, /async function showCardPhotos\(uids\)/);
+  assert.match(script, /savePhoto\(state\.cards\[state\.cards\.length-1\]\.uid,row\.big\|\|row\.thumb\)/);
+  assert.match(script, /window\.pendingScanPhoto=\{cardId,big:window\.lastScanBig\|\|null\}/);
+  assert.match(script, /showDexPhotos\(/);
+});
