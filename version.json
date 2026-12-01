@@ -1,5 +1,5 @@
 {
-  "build": "2026.12.01-02",
+  "build": "2026.12.01-03",
   "date": "2026-12-01",
-  "notes": "Nieuw ontwerp; tik in Mijn kaarten of de Pokédex op een kaart om je eigen foto te zien."
+  "notes": "Kaartdetail met prijzen per druk en kaart aanpassen, live camera, back-up met foto's, Nederlandse kaartnamen, welkomstscherm."
 }

@@ -290,3 +290,13 @@ test("own scan photo is stored per card and opens from Mijn kaarten and the PokÃ
   assert.match(script, /window\.pendingScanPhoto=\{cardId,big:window\.lastScanBig\|\|null\}/);
   assert.match(script, /showDexPhotos\(/);
 });
+
+test("card detail with edit, backup with photos, learned name aliases, live camera, welcome", () => {
+  assert.match(script, /async function openCardDetail\(uid\)/);
+  assert.match(script, /function editCardRecord\(uid,recordId\)/);
+  assert.match(script, /async function exportData\(withPhotos=false\)/);
+  assert.match(script, /function learnAlias\(info,cardName\)/);
+  assert.match(script, /async function openLiveCamera\(\)/);
+  assert.match(html, /Welkom bij Kanto 151/);
+  assert.match(html, /niet verbonden aan Nintendo/);
+});

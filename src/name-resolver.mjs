@@ -14,12 +14,25 @@ import { normalizeCardText, textSimilarity } from "./catalog-loader.mjs";
  * could be read as "Kadabra".
  */
 
-export function buildNameVocabulary(records) {
+// Dutch card names seen on real Dutch vintage cards (the catalog has no
+// Dutch data). Only names verified on a physical card are listed here;
+// further names are learned from the user's own choices (see aliases).
+export const VERIFIED_NL_ALIASES = Object.freeze([
+  { alias: "PokéBal", name: "Poké Ball" },
+  { alias: "Volledige Genezing", name: "Full Heal" },
+  { alias: "Pokémon-Handelaar", name: "Pokémon Trader" }
+]);
+
+/**
+ * @param aliases [{alias, name}]: another printed name (e.g. Dutch) for the
+ *   card name `name`; resolves to `name` so the rest of the pipeline is unchanged.
+ */
+export function buildNameVocabulary(records, aliases = []) {
   const entries = new Map();
-  const add = (name, dexIds, kind) => {
+  const add = (name, dexIds, kind, display = name) => {
     const key = normalizeCardText(name);
     if (key.length < 3) return;
-    const entry = entries.get(key) ?? { name, key, dexIds: new Set(), kind };
+    const entry = entries.get(key) ?? { name: display, key, dexIds: new Set(), kind };
     for (const dex of dexIds ?? []) entry.dexIds.add(dex);
     if (kind === "card") entry.kind = "card";
     entries.set(key, entry);
@@ -30,6 +43,11 @@ export function buildNameVocabulary(records) {
       add(names.en, [names.dexId], "species");
       add(names.ja, [names.dexId], "species");
     }
+  }
+  for (const { alias, name } of [...VERIFIED_NL_ALIASES, ...aliases]) {
+    const targets = records.filter(record => record.cardIdentity?.name === name);
+    if (!targets.length || normalizeCardText(alias) === normalizeCardText(name)) continue;
+    add(alias, targets.flatMap(record => record.pokemonDexIds ?? []), "alias", name);
   }
   return [...entries.values()].map(entry => ({ ...entry, dexIds: [...entry.dexIds] }));
 }

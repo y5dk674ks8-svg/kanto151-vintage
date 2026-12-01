@@ -5,9 +5,14 @@ import { suggestPrinting } from "./printing-detector.mjs";
 import { measureTrainerSymbol, applyTrainerSymbol, identifySymbol, applySymbolIdentity } from "./trainer-symbol.mjs";
 
 const vocabularyCache = new WeakMap();
+// Learned name aliases (e.g. Dutch names), set by the app: [{alias, name}].
 function vocabularyFor(records) {
-  if (!vocabularyCache.has(records)) vocabularyCache.set(records, buildNameVocabulary(records));
-  return vocabularyCache.get(records);
+  const aliases = Array.isArray(globalThis.kanto151NameAliases) ? globalThis.kanto151NameAliases : [];
+  const cached = vocabularyCache.get(records);
+  if (cached && cached.aliasCount === aliases.length) return cached.vocabulary;
+  const vocabulary = buildNameVocabulary(records, aliases);
+  vocabularyCache.set(records, { vocabulary, aliasCount: aliases.length });
+  return vocabulary;
 }
 
 const MAX_VINTAGE_SET_TOTAL = 250;

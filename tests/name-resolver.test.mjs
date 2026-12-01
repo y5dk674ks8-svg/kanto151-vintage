@@ -74,3 +74,15 @@ test("a cut-off read votes for the full name it is a prefix of, not for a shorte
   const result = resolveNameFromReads([{ text: "Brock's Training" }, { text: "Brock's Training Method" }, { text: "Brock's Training" }], vocabulary);
   assert.equal(result.name, "Brock's Training Method");
 });
+
+test("Dutch names resolve to the English card name (verified list and learned aliases)", () => {
+  const records = [
+    { cardIdentity: { name: "Full Heal" }, pokemonDexIds: [], pokemonNames: [] },
+    { cardIdentity: { name: "Potion" }, pokemonDexIds: [], pokemonNames: [] }
+  ];
+  const vocabulary = buildNameVocabulary(records, [{ alias: "Drankje", name: "Potion" }]);
+  assert.equal(resolveNameFromReads([{ text: "Volledige Genezing" }, { text: "Volledige Genezing" }], vocabulary).name, "Full Heal");
+  assert.equal(resolveNameFromReads([{ text: "Drankje" }, { text: "Drankje" }], vocabulary).name, "Potion");
+  // an alias for a card that is not in the catalog adds nothing
+  assert.equal(buildNameVocabulary(records, [{ alias: "Onbekend", name: "Nope" }]).length, buildNameVocabulary(records).length);
+});
