@@ -300,3 +300,13 @@ test("card detail with edit, backup with photos, learned name aliases, live came
   assert.match(html, /Welkom bij Kanto 151/);
   assert.match(html, /niet verbonden aan Nintendo/);
 });
+
+test("printing dropdown is wide and prominent (single and batch)", () => {
+  assert.match(html, /#regvariant,select\.bprint\{width:100%;min-height:56px;font:800 18px/);
+  assert.doesNotMatch(script, /enhancePrintSelect/);
+});
+
+test("short printing labels put the distinguishing part first", () => {
+  assert.match(script, /function shortPrintLabel\(edition,finish,extra\)/);
+  assert.match(script, /'1999-2000 ©'/);
+});
