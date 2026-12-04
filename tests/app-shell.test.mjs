@@ -300,3 +300,9 @@ test("card detail with edit, backup with photos, learned name aliases, live came
   assert.match(html, /Welkom bij Kanto 151/);
   assert.match(html, /niet verbonden aan Nintendo/);
 });
+
+test("printing is chosen with large buttons (single and batch)", () => {
+  assert.match(script, /function enhancePrintSelect\(sel\)/);
+  assert.match(script, /enhancePrintSelect\(document\.getElementById\('regvariant'\)\)/);
+  assert.match(script, /querySelectorAll\('#scanresult select\.bprint'\)\.forEach\(enhancePrintSelect\)/);
+});
