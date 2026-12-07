@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-92",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-92",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Broken Ground Gym",
@@ -64,15 +64,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.726Z",
        "unit": "EUR",
        "idProduct": 274744,
-       "avg": 16.27,
-       "low": 5,
-       "trend": 20.77,
-       "avg1": 15,
-       "avg7": 19.4,
-       "avg30": 16.5,
+       "avg": 19.11,
+       "low": 4.99,
+       "trend": 18.25,
+       "avg1": 8,
+       "avg7": 16.78,
+       "avg30": 17.12,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 3,
@@ -82,22 +82,22 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 83990,
         "lowPrice": 36.46,
         "midPrice": 76.99,
-        "highPrice": 699.56,
+        "highPrice": 697.44,
         "marketPrice": 51.21,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 83990,
-        "lowPrice": 20.07,
-        "midPrice": 34,
+        "lowPrice": 24.5,
+        "midPrice": 35,
         "highPrice": 96.95,
-        "marketPrice": 31.41,
-        "directLowPrice": null
+        "marketPrice": 32.3,
+        "directLowPrice": 31.33
        }
       }
      }
@@ -140,15 +140,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.726Z",
        "unit": "EUR",
        "idProduct": 274744,
-       "avg": 16.27,
-       "low": 5,
-       "trend": 20.77,
-       "avg1": 15,
-       "avg7": 19.4,
-       "avg30": 16.5,
+       "avg": 19.11,
+       "low": 4.99,
+       "trend": 18.25,
+       "avg1": 8,
+       "avg7": 16.78,
+       "avg30": 17.12,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 3,
@@ -158,22 +158,22 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 83990,
         "lowPrice": 36.46,
         "midPrice": 76.99,
-        "highPrice": 699.56,
+        "highPrice": 697.44,
         "marketPrice": 51.21,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 83990,
-        "lowPrice": 20.07,
-        "midPrice": 34,
+        "lowPrice": 24.5,
+        "midPrice": 35,
         "highPrice": 96.95,
-        "marketPrice": 31.41,
-        "directLowPrice": null
+        "marketPrice": 32.3,
+        "directLowPrice": 31.33
        }
       }
      }
@@ -202,7 +202,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-93",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-93",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "EXP.ALL",
@@ -261,20 +261,20 @@
       "cardmarket": null,
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 85367,
         "lowPrice": 8,
-        "midPrice": 9.99,
+        "midPrice": 9.98,
         "highPrice": 39.98,
-        "marketPrice": 8.73,
+        "marketPrice": 8.4,
         "directLowPrice": 9.98
        },
        "unlimited": {
         "productId": 85367,
-        "lowPrice": 3.99,
+        "lowPrice": 4,
         "midPrice": 6.25,
-        "highPrice": 96.25,
+        "highPrice": 95.94,
         "marketPrice": 6.52,
         "directLowPrice": null
        }
@@ -320,20 +320,20 @@
       "cardmarket": null,
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 85367,
         "lowPrice": 8,
-        "midPrice": 9.99,
+        "midPrice": 9.98,
         "highPrice": 39.98,
-        "marketPrice": 8.73,
+        "marketPrice": 8.4,
         "directLowPrice": 9.98
        },
        "unlimited": {
         "productId": 85367,
-        "lowPrice": 3.99,
+        "lowPrice": 4,
         "midPrice": 6.25,
-        "highPrice": 96.25,
+        "highPrice": 95.94,
         "marketPrice": 6.52,
         "directLowPrice": null
        }
@@ -364,7 +364,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-94",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-94",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Impostor Professor Oak's Invention",
@@ -422,15 +422,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.274Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274746,
        "avg": 3.26,
        "low": 1.2,
-       "trend": 5.8,
-       "avg1": 9,
-       "avg7": 6.71,
-       "avg30": 5.06,
+       "trend": 5.71,
+       "avg1": 5.23,
+       "avg7": 6.24,
+       "avg30": 5.14,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 4,
@@ -440,7 +440,7 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 86272,
         "lowPrice": 5.24,
@@ -452,9 +452,9 @@
        "unlimited": {
         "productId": 86272,
         "lowPrice": 4,
-        "midPrice": 5.58,
+        "midPrice": 5.68,
         "highPrice": 96.95,
-        "marketPrice": 5.67,
+        "marketPrice": 5.72,
         "directLowPrice": 34.49
        }
       }
@@ -498,15 +498,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.274Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274746,
        "avg": 3.26,
        "low": 1.2,
-       "trend": 5.8,
-       "avg1": 9,
-       "avg7": 6.71,
-       "avg30": 5.06,
+       "trend": 5.71,
+       "avg1": 5.23,
+       "avg7": 6.24,
+       "avg30": 5.14,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 4,
@@ -516,7 +516,7 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 86272,
         "lowPrice": 5.24,
@@ -528,9 +528,9 @@
        "unlimited": {
         "productId": 86272,
         "lowPrice": 4,
-        "midPrice": 5.58,
+        "midPrice": 5.68,
         "highPrice": 96.95,
-        "marketPrice": 5.67,
+        "marketPrice": 5.72,
         "directLowPrice": 34.49
        }
       }
@@ -560,7 +560,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-95",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-95",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Radio Tower",
@@ -618,15 +618,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274747,
-       "avg": 5.81,
+       "avg": 10.46,
        "low": 2.9,
-       "trend": 7.45,
-       "avg1": 8.95,
-       "avg7": 10.05,
-       "avg30": 7.47,
+       "trend": 9.61,
+       "avg1": 21.5,
+       "avg7": 9.68,
+       "avg30": 8.11,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 1.5,
@@ -636,21 +636,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 88497,
-        "lowPrice": 13.79,
+        "lowPrice": 11.37,
         "midPrice": 19.95,
-        "highPrice": 112.86,
-        "marketPrice": 10.9,
+        "highPrice": 112.5,
+        "marketPrice": 11.14,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 88497,
-        "lowPrice": 7,
-        "midPrice": 8.27,
-        "highPrice": 103.06,
-        "marketPrice": 8.64,
+        "lowPrice": 7.46,
+        "midPrice": 9.46,
+        "highPrice": 102.73,
+        "marketPrice": 8.65,
         "directLowPrice": null
        }
       }
@@ -694,15 +694,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274747,
-       "avg": 5.81,
+       "avg": 10.46,
        "low": 2.9,
-       "trend": 7.45,
-       "avg1": 8.95,
-       "avg7": 10.05,
-       "avg30": 7.47,
+       "trend": 9.61,
+       "avg1": 21.5,
+       "avg7": 9.68,
+       "avg30": 8.11,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 1.5,
@@ -712,21 +712,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 88497,
-        "lowPrice": 13.79,
+        "lowPrice": 11.37,
         "midPrice": 19.95,
-        "highPrice": 112.86,
-        "marketPrice": 10.9,
+        "highPrice": 112.5,
+        "marketPrice": 11.14,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 88497,
-        "lowPrice": 7,
-        "midPrice": 8.27,
-        "highPrice": 103.06,
-        "marketPrice": 8.64,
+        "lowPrice": 7.46,
+        "midPrice": 9.46,
+        "highPrice": 102.73,
+        "marketPrice": 8.65,
         "directLowPrice": null
        }
       }
@@ -756,7 +756,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-96",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-96",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Thought Wave Machine (Rocket's Secret Machine)",
@@ -814,15 +814,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.274Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274748,
        "avg": 7.51,
        "low": 2,
-       "trend": 6.22,
-       "avg1": 5.74,
-       "avg7": 7.69,
-       "avg30": 8.71,
+       "trend": 7.53,
+       "avg1": 9.75,
+       "avg7": 8.26,
+       "avg30": 8.06,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -832,21 +832,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 89898,
-        "lowPrice": 22.99,
-        "midPrice": 95.99,
+        "lowPrice": 21,
+        "midPrice": 161.98,
         "highPrice": 332.31,
-        "marketPrice": 43.49,
+        "marketPrice": 44.57,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 89898,
-        "lowPrice": 11.8,
-        "midPrice": 13.65,
-        "highPrice": 117.76,
-        "marketPrice": 13.21,
+        "lowPrice": 10.5,
+        "midPrice": 13.99,
+        "highPrice": 117.39,
+        "marketPrice": 13.32,
         "directLowPrice": null
        }
       }
@@ -890,15 +890,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.274Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274748,
        "avg": 7.51,
        "low": 2,
-       "trend": 6.22,
-       "avg1": 5.74,
-       "avg7": 7.69,
-       "avg30": 8.71,
+       "trend": 7.53,
+       "avg1": 9.75,
+       "avg7": 8.26,
+       "avg30": 8.06,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -908,21 +908,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 89898,
-        "lowPrice": 22.99,
-        "midPrice": 95.99,
+        "lowPrice": 21,
+        "midPrice": 161.98,
         "highPrice": 332.31,
-        "marketPrice": 43.49,
+        "marketPrice": 44.57,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 89898,
-        "lowPrice": 11.8,
-        "midPrice": 13.65,
-        "highPrice": 117.76,
-        "marketPrice": 13.21,
+        "lowPrice": 10.5,
+        "midPrice": 13.99,
+        "highPrice": 117.39,
+        "marketPrice": 13.32,
         "directLowPrice": null
        }
       }
@@ -952,7 +952,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-97",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-97",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Counterattack Claws",
@@ -1010,15 +1010,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274749,
-       "avg": 1.36,
+       "avg": 0.99,
        "low": 0.2,
-       "trend": 0.52,
-       "avg1": 0.89,
-       "avg7": 0.74,
-       "avg30": 1.24,
+       "trend": 0.7,
+       "avg1": 1.5,
+       "avg7": 1.03,
+       "avg30": 1.17,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1028,12 +1028,12 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 84448,
         "lowPrice": 2,
         "midPrice": 4,
-        "highPrice": 33.06,
+        "highPrice": 32.94,
         "marketPrice": 3.34,
         "directLowPrice": null
        },
@@ -1041,7 +1041,7 @@
         "productId": 84448,
         "lowPrice": 0.35,
         "midPrice": 0.79,
-        "highPrice": 19.64,
+        "highPrice": 19.56,
         "marketPrice": 0.77,
         "directLowPrice": null
        }
@@ -1086,15 +1086,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274749,
-       "avg": 1.36,
+       "avg": 0.99,
        "low": 0.2,
-       "trend": 0.52,
-       "avg1": 0.89,
-       "avg7": 0.74,
-       "avg30": 1.24,
+       "trend": 0.7,
+       "avg1": 1.5,
+       "avg7": 1.03,
+       "avg30": 1.17,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1104,12 +1104,12 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 84448,
         "lowPrice": 2,
         "midPrice": 4,
-        "highPrice": 33.06,
+        "highPrice": 32.94,
         "marketPrice": 3.34,
         "directLowPrice": null
        },
@@ -1117,7 +1117,7 @@
         "productId": 84448,
         "lowPrice": 0.35,
         "midPrice": 0.79,
-        "highPrice": 19.64,
+        "highPrice": 19.56,
         "marketPrice": 0.77,
         "directLowPrice": null
        }
@@ -1148,7 +1148,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-98",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-98",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Energy Amplifier",
@@ -1206,15 +1206,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274750,
-       "avg": 1.53,
+       "avg": 2.08,
        "low": 0.02,
-       "trend": 2.35,
-       "avg1": 1.42,
-       "avg7": 1.38,
-       "avg30": 1.61,
+       "trend": 2.27,
+       "avg1": 0.75,
+       "avg7": 1.44,
+       "avg30": 1.62,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0.25,
@@ -1224,21 +1224,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 85208,
         "lowPrice": 0.73,
-        "midPrice": 3.08,
-        "highPrice": 30.26,
-        "marketPrice": 2.57,
+        "midPrice": 3.22,
+        "highPrice": 30.15,
+        "marketPrice": 2.61,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 85208,
         "lowPrice": 0.4,
         "midPrice": 1.03,
-        "highPrice": 19.64,
-        "marketPrice": 1.07,
+        "highPrice": 19.56,
+        "marketPrice": 1.08,
         "directLowPrice": null
        }
       }
@@ -1282,15 +1282,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274750,
-       "avg": 1.53,
+       "avg": 2.08,
        "low": 0.02,
-       "trend": 2.35,
-       "avg1": 1.42,
-       "avg7": 1.38,
-       "avg30": 1.61,
+       "trend": 2.27,
+       "avg1": 0.75,
+       "avg7": 1.44,
+       "avg30": 1.62,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0.25,
@@ -1300,21 +1300,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 85208,
         "lowPrice": 0.73,
-        "midPrice": 3.08,
-        "highPrice": 30.26,
-        "marketPrice": 2.57,
+        "midPrice": 3.22,
+        "highPrice": 30.15,
+        "marketPrice": 2.61,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 85208,
         "lowPrice": 0.4,
         "midPrice": 1.03,
-        "highPrice": 19.64,
-        "marketPrice": 1.07,
+        "highPrice": 19.56,
+        "marketPrice": 1.08,
         "directLowPrice": null
        }
       }
@@ -1344,7 +1344,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-99",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-99",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Energy Stadium",
@@ -1402,15 +1402,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274751,
-       "avg": 3.8,
+       "avg": 2.07,
        "low": 0.1,
-       "trend": 0.22,
-       "avg1": 0.43,
-       "avg7": 1.02,
-       "avg30": 3.25,
+       "trend": 0.02,
+       "avg1": 0.7,
+       "avg7": 0.78,
+       "avg30": 2.93,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1420,22 +1420,22 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 85251,
         "lowPrice": 4,
         "midPrice": 7.55,
-        "highPrice": 44.66,
-        "marketPrice": 7.3,
+        "highPrice": 44.51,
+        "marketPrice": 7.12,
         "directLowPrice": 7.99
        },
        "unlimited": {
         "productId": 85251,
-        "lowPrice": 0.5,
-        "midPrice": 1.5,
-        "highPrice": 16.94,
-        "marketPrice": 1.9,
-        "directLowPrice": 1.04
+        "lowPrice": 0.49,
+        "midPrice": 1.58,
+        "highPrice": 16.23,
+        "marketPrice": 1.83,
+        "directLowPrice": 1.03
        }
       }
      }
@@ -1478,15 +1478,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274751,
-       "avg": 3.8,
+       "avg": 2.07,
        "low": 0.1,
-       "trend": 0.22,
-       "avg1": 0.43,
-       "avg7": 1.02,
-       "avg30": 3.25,
+       "trend": 0.02,
+       "avg1": 0.7,
+       "avg7": 0.78,
+       "avg30": 2.93,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1496,22 +1496,22 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 85251,
         "lowPrice": 4,
         "midPrice": 7.55,
-        "highPrice": 44.66,
-        "marketPrice": 7.3,
+        "highPrice": 44.51,
+        "marketPrice": 7.12,
         "directLowPrice": 7.99
        },
        "unlimited": {
         "productId": 85251,
-        "lowPrice": 0.5,
-        "midPrice": 1.5,
-        "highPrice": 16.94,
-        "marketPrice": 1.9,
-        "directLowPrice": 1.04
+        "lowPrice": 0.49,
+        "midPrice": 1.58,
+        "highPrice": 16.23,
+        "marketPrice": 1.83,
+        "directLowPrice": 1.03
        }
       }
      }
@@ -1540,7 +1540,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-100",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-100",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Lucky Stadium",
@@ -1598,15 +1598,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274752,
-       "avg": 7.19,
-       "low": 1,
-       "trend": 3.09,
-       "avg1": 6.9,
-       "avg7": 4.11,
-       "avg30": 5.81,
+       "avg": 3.93,
+       "low": 1.49,
+       "trend": 0.44,
+       "avg1": 3.93,
+       "avg7": 5.4,
+       "avg30": 6.27,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1616,21 +1616,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 86893,
         "lowPrice": 8.59,
         "midPrice": 48.99,
         "highPrice": 492.99,
-        "marketPrice": 37.65,
+        "marketPrice": 35.76,
         "directLowPrice": 48.98
        },
        "unlimited": {
         "productId": 86893,
         "lowPrice": 3.91,
-        "midPrice": 6.44,
+        "midPrice": 6.91,
         "highPrice": 42.49,
-        "marketPrice": 7.05,
+        "marketPrice": 7.06,
         "directLowPrice": null
        }
       }
@@ -1674,15 +1674,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.704Z",
        "unit": "EUR",
        "idProduct": 274752,
-       "avg": 7.19,
-       "low": 1,
-       "trend": 3.09,
-       "avg1": 6.9,
-       "avg7": 4.11,
-       "avg30": 5.81,
+       "avg": 3.93,
+       "low": 1.49,
+       "trend": 0.44,
+       "avg1": 3.93,
+       "avg7": 5.4,
+       "avg30": 6.27,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1692,21 +1692,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 86893,
         "lowPrice": 8.59,
         "midPrice": 48.99,
         "highPrice": 492.99,
-        "marketPrice": 37.65,
+        "marketPrice": 35.76,
         "directLowPrice": 48.98
        },
        "unlimited": {
         "productId": 86893,
         "lowPrice": 3.91,
-        "midPrice": 6.44,
+        "midPrice": 6.91,
         "highPrice": 42.49,
-        "marketPrice": 7.05,
+        "marketPrice": 7.06,
         "directLowPrice": null
        }
       }
@@ -1736,7 +1736,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-101",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-101",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Magnifier",
@@ -1794,15 +1794,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274753,
-       "avg": 1.74,
+       "avg": 1.72,
        "low": 0.2,
-       "trend": 1.58,
-       "avg1": 2.48,
-       "avg7": 1.33,
-       "avg30": 1.78,
+       "trend": 1.22,
+       "avg1": 2.49,
+       "avg7": 1.75,
+       "avg30": 1.9,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1812,20 +1812,20 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 87122,
         "lowPrice": 0.84,
-        "midPrice": 3,
-        "highPrice": 34.26,
-        "marketPrice": 3.31,
+        "midPrice": 3.18,
+        "highPrice": 34.14,
+        "marketPrice": 3.19,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 87122,
-        "lowPrice": 0.4,
-        "midPrice": 1.1,
-        "highPrice": 19.64,
+        "lowPrice": 0.5,
+        "midPrice": 1.16,
+        "highPrice": 19.56,
         "marketPrice": 1.16,
         "directLowPrice": null
        }
@@ -1870,15 +1870,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.214Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274753,
-       "avg": 1.74,
+       "avg": 1.72,
        "low": 0.2,
-       "trend": 1.58,
-       "avg1": 2.48,
-       "avg7": 1.33,
-       "avg30": 1.78,
+       "trend": 1.22,
+       "avg1": 2.49,
+       "avg7": 1.75,
+       "avg30": 1.9,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -1888,20 +1888,20 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 87122,
         "lowPrice": 0.84,
-        "midPrice": 3,
-        "highPrice": 34.26,
-        "marketPrice": 3.31,
+        "midPrice": 3.18,
+        "highPrice": 34.14,
+        "marketPrice": 3.19,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 87122,
-        "lowPrice": 0.4,
-        "midPrice": 1.1,
-        "highPrice": 19.64,
+        "lowPrice": 0.5,
+        "midPrice": 1.16,
+        "highPrice": 19.56,
         "marketPrice": 1.16,
         "directLowPrice": null
        }
@@ -1932,7 +1932,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-102",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-102",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Pokémon Personality Test",
@@ -1989,15 +1989,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274754,
-       "avg": 6.8,
-       "low": 2.25,
-       "trend": 7.92,
-       "avg1": 8.98,
-       "avg7": 9.34,
-       "avg30": 7.63,
+       "avg": 9.04,
+       "low": 2,
+       "trend": 9.96,
+       "avg1": 4.95,
+       "avg7": 11.13,
+       "avg30": 8.31,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2045,15 +2045,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.325Z",
+       "updated": "2026-12-06T15:42:06.718Z",
        "unit": "EUR",
        "idProduct": 274754,
-       "avg": 6.8,
-       "low": 2.25,
-       "trend": 7.92,
-       "avg1": 8.98,
-       "avg7": 9.34,
-       "avg30": 7.63,
+       "avg": 9.04,
+       "low": 2,
+       "trend": 9.96,
+       "avg1": 4.95,
+       "avg7": 11.13,
+       "avg30": 8.31,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2088,7 +2088,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-103",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-103",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Team Rocket's Evil Deeds",
@@ -2146,15 +2146,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.708Z",
        "unit": "EUR",
        "idProduct": 274755,
-       "avg": 3.8,
-       "low": 0.8,
-       "trend": 2.92,
-       "avg1": 6.74,
-       "avg7": 3.67,
-       "avg30": 3.95,
+       "avg": 6.79,
+       "low": 0.76,
+       "trend": 6.33,
+       "avg1": 22.05,
+       "avg7": 10.15,
+       "avg30": 5.36,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2164,22 +2164,22 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 89850,
-        "lowPrice": 5.02,
-        "midPrice": 7.49,
-        "highPrice": 72.46,
+        "lowPrice": 5.1,
+        "midPrice": 7.42,
+        "highPrice": 72.22,
         "marketPrice": 7.53,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 89850,
         "lowPrice": 2.4,
-        "midPrice": 3.92,
-        "highPrice": 32.76,
-        "marketPrice": 4.51,
-        "directLowPrice": null
+        "midPrice": 3.88,
+        "highPrice": 32.64,
+        "marketPrice": 4.63,
+        "directLowPrice": 30.15
        }
       }
      }
@@ -2222,15 +2222,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.708Z",
        "unit": "EUR",
        "idProduct": 274755,
-       "avg": 3.8,
-       "low": 0.8,
-       "trend": 2.92,
-       "avg1": 6.74,
-       "avg7": 3.67,
-       "avg30": 3.95,
+       "avg": 6.79,
+       "low": 0.76,
+       "trend": 6.33,
+       "avg1": 22.05,
+       "avg7": 10.15,
+       "avg30": 5.36,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2240,22 +2240,22 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 89850,
-        "lowPrice": 5.02,
-        "midPrice": 7.49,
-        "highPrice": 72.46,
+        "lowPrice": 5.1,
+        "midPrice": 7.42,
+        "highPrice": 72.22,
         "marketPrice": 7.53,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 89850,
         "lowPrice": 2.4,
-        "midPrice": 3.92,
-        "highPrice": 32.76,
-        "marketPrice": 4.51,
-        "directLowPrice": null
+        "midPrice": 3.88,
+        "highPrice": 32.64,
+        "marketPrice": 4.63,
+        "directLowPrice": 30.15
        }
       }
      }
@@ -2284,7 +2284,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-104",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-104",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Heal Powder",
@@ -2342,15 +2342,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.708Z",
        "unit": "EUR",
        "idProduct": 274756,
-       "avg": 0.81,
+       "avg": 0.7,
        "low": 0.02,
-       "trend": 1.1,
-       "avg1": 0.6,
+       "trend": 0.98,
+       "avg1": 1.9,
        "avg7": 0.68,
-       "avg30": 0.74,
+       "avg30": 0.75,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2360,20 +2360,20 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 86039,
-        "lowPrice": 0.56,
+        "lowPrice": 0.5,
         "midPrice": 1.3,
-        "highPrice": 10.69,
-        "marketPrice": 1.2,
-        "directLowPrice": 1.49
+        "highPrice": 10.49,
+        "marketPrice": 1.19,
+        "directLowPrice": 1.44
        },
        "unlimited": {
         "productId": 86039,
         "lowPrice": 0.1,
         "midPrice": 0.4,
-        "highPrice": 10.69,
+        "highPrice": 10.49,
         "marketPrice": 0.39,
         "directLowPrice": 0.38
        }
@@ -2418,15 +2418,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.708Z",
        "unit": "EUR",
        "idProduct": 274756,
-       "avg": 0.81,
+       "avg": 0.7,
        "low": 0.02,
-       "trend": 1.1,
-       "avg1": 0.6,
+       "trend": 0.98,
+       "avg1": 1.9,
        "avg7": 0.68,
-       "avg30": 0.74,
+       "avg30": 0.75,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2436,20 +2436,20 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 86039,
-        "lowPrice": 0.56,
+        "lowPrice": 0.5,
         "midPrice": 1.3,
-        "highPrice": 10.69,
-        "marketPrice": 1.2,
-        "directLowPrice": 1.49
+        "highPrice": 10.49,
+        "marketPrice": 1.19,
+        "directLowPrice": 1.44
        },
        "unlimited": {
         "productId": 86039,
         "lowPrice": 0.1,
         "midPrice": 0.4,
-        "highPrice": 10.69,
+        "highPrice": 10.49,
         "marketPrice": 0.39,
         "directLowPrice": 0.38
        }
@@ -2480,7 +2480,7 @@
    "provider": "TCGdex",
    "sourceCardId": "neo4-105",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/neo4-105",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Mail from Bill",
@@ -2538,15 +2538,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.708Z",
        "unit": "EUR",
        "idProduct": 274757,
-       "avg": 0.76,
+       "avg": 1.35,
        "low": 0.05,
-       "trend": 1.62,
-       "avg1": 0.45,
-       "avg7": 2.55,
-       "avg30": 1.25,
+       "trend": 1.74,
+       "avg1": 2.55,
+       "avg7": 1.24,
+       "avg30": 1.27,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2556,21 +2556,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 87123,
-        "lowPrice": 0.82,
+        "lowPrice": 0.78,
         "midPrice": 1.99,
-        "highPrice": 19.64,
-        "marketPrice": 1.67,
+        "highPrice": 19.56,
+        "marketPrice": 1.66,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 87123,
         "lowPrice": 0.2,
-        "midPrice": 0.49,
-        "highPrice": 16.44,
-        "marketPrice": 0.44,
+        "midPrice": 0.47,
+        "highPrice": 16.29,
+        "marketPrice": 0.46,
         "directLowPrice": 0.37
        }
       }
@@ -2614,15 +2614,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.708Z",
        "unit": "EUR",
        "idProduct": 274757,
-       "avg": 0.76,
+       "avg": 1.35,
        "low": 0.05,
-       "trend": 1.62,
-       "avg1": 0.45,
-       "avg7": 2.55,
-       "avg30": 1.25,
+       "trend": 1.74,
+       "avg1": 2.55,
+       "avg7": 1.24,
+       "avg30": 1.27,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0,
@@ -2632,21 +2632,21 @@
       },
       "tcgplayer": {
        "unit": "USD",
-       "updated": "2026-11-29T16:33:33.718Z",
+       "updated": "2026-12-06T15:42:08.363Z",
        "1st-edition": {
         "productId": 87123,
-        "lowPrice": 0.82,
+        "lowPrice": 0.78,
         "midPrice": 1.99,
-        "highPrice": 19.64,
-        "marketPrice": 1.67,
+        "highPrice": 19.56,
+        "marketPrice": 1.66,
         "directLowPrice": null
        },
        "unlimited": {
         "productId": 87123,
         "lowPrice": 0.2,
-        "midPrice": 0.49,
-        "highPrice": 16.44,
-        "marketPrice": 0.44,
+        "midPrice": 0.47,
+        "highPrice": 16.29,
+        "marketPrice": 0.46,
         "directLowPrice": 0.37
        }
       }

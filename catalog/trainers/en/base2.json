@@ -6,7 +6,7 @@
    "provider": "TCGdex",
    "sourceCardId": "base2-64",
    "sourceUrl": "https://api.tcgdex.net/v2/en/cards/base2-64",
-   "retrievedAt": "2026-11-30T04:43:15.405Z"
+   "retrievedAt": "2026-12-07T04:42:04.082Z"
   },
   "cardIdentity": {
    "name": "Poké Ball",
@@ -63,15 +63,15 @@
      "variantId": "endfynwn4n10gzq",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.690Z",
        "unit": "EUR",
        "idProduct": 273861,
-       "avg": 1.23,
+       "avg": 1.16,
        "low": 0.02,
-       "trend": 0.02,
-       "avg1": 0.39,
-       "avg7": 0.43,
-       "avg30": 1.16,
+       "trend": 0.37,
+       "avg1": 0.18,
+       "avg7": 0.4,
+       "avg30": 0.44,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0.3,
@@ -119,15 +119,15 @@
      "variantId": "2fnyg4g532wu2uft0spaa3eefrz",
      "pricing": {
       "cardmarket": {
-       "updated": "2026-11-29T16:33:32.241Z",
+       "updated": "2026-12-06T15:42:06.690Z",
        "unit": "EUR",
        "idProduct": 273861,
-       "avg": 1.23,
+       "avg": 1.16,
        "low": 0.02,
-       "trend": 0.02,
-       "avg1": 0.39,
-       "avg7": 0.43,
-       "avg30": 1.16,
+       "trend": 0.37,
+       "avg1": 0.18,
+       "avg7": 0.4,
+       "avg30": 0.44,
        "avg-holo": null,
        "low-holo": null,
        "trend-holo": 0.3,
